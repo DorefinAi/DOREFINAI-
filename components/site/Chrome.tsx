@@ -63,7 +63,7 @@ export function SiteFooter() {
               <Mark />
               Dorefin AI
             </a>
-            <p className="body-6 muted" style={{ maxWidth: 360 }}>AI products for newsroom desks and digital publishing teams. Jaipur, India.</p>
+            <p className="body-6 muted" style={{ maxWidth: 360 }}>AI automation systems and focused AI products for modern businesses. Designed and built in Jaipur, India.</p>
           </div>
           <nav className="footer-col" aria-labelledby="footer-site">
             <h2 className="caption-3" id="footer-site">Site</h2>
@@ -71,7 +71,7 @@ export function SiteFooter() {
             <a className="body-6" href="/how-it-works">How it works</a>
             <a className="body-6" href="/about">About</a>
             <a className="body-6" href="/contact#faq">FAQ</a>
-            <a className="body-6" href="/contact">Book a demo call</a>
+            <a className="body-6" href="/contact">Map a workflow</a>
           </nav>
           <div className="footer-col">
             <h2 className="caption-3">Contact</h2>

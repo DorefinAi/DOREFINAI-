@@ -437,6 +437,17 @@ em, i, cite { font-style: normal; }
   margin-top: var(--s-400);
 }
 
+.hero-kicker {
+  margin-bottom: var(--s-300);
+  color: var(--ink-2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .hero-cta { flex-direction: row; justify-content: center; }
+}
+
 .proof-line {
   max-width: 680px;
   color: var(--ink-2);
@@ -568,6 +579,11 @@ em, i, cite { font-style: normal; }
 .pain-list i { color: var(--ink-3); }
 .gain-list i { color: var(--emphasis); }
 .card--dark .gain-list i { color: inherit; }
+
+.offer-card { display: flex; flex-direction: column; gap: var(--s-300); }
+.offer-card .card-label { margin-bottom: 0; }
+.offer-card .gain-list { margin-block: var(--s-50); }
+.offer-card .text-link { margin-top: auto; align-self: flex-start; }
 
 /* ---------- Products ---------- */
 .products { display: grid; gap: var(--s-300); }

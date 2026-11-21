@@ -5,7 +5,7 @@ export const defaultContent = {
   company: {
     name: "Dorefin AI",
     legalName: "Dorefin AI Pvt Ltd",
-    tagline: "Purpose-built AI products for the industries that matter.",
+    tagline: "AI automation systems and focused products for modern businesses.",
     email: "arathore@dorefinai.com",
     careersEmail: "arathore@dorefinai.com",
     phone: "+91 9019193141",
@@ -357,7 +357,7 @@ export const defaultContent = {
         "Exploring what AI can do for your team? Want to hear when our products open up? Just have a question? Reach out. We answer every message personally. No bots, no ticket numbers.",
     },
     formHeading: "Send us a message",
-    interests: ["Vartmaan AI", "Socia AI", "Both", "General Inquiry"],
+    interests: ["Custom AI automation", "Vartmaan AI", "Socia AI", "Both", "General Inquiry"],
     submitLabel: "Send message",
     confirmation:
       "Thank you for reaching out! We’ll get back to you within 24 hours. If it’s urgent, call us directly at +91 9019193141.",

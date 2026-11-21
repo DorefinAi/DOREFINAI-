@@ -5,9 +5,9 @@ import { Geist } from "next/font/google";
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Dorefin AI | AI products for newsrooms and digital teams", template: "%s | Dorefin AI" },
+  title: { default: "Dorefin AI | AI automation systems for modern businesses", template: "%s | Dorefin AI" },
   description:
-    "Dorefin AI builds purpose-built AI products for media and digital teams: Vartmaan AI for newsrooms and Socia AI for digital content. Based in Jaipur, India.",
+    "Dorefin AI designs AI automation systems and focused products that turn repetitive business workflows into reliable, human-controlled operations.",
 };
 
 // "dorefin-theme" is the key the public site (public/site/app.js) saves; "theme" is the admin's older key.
