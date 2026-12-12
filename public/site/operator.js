@@ -36,10 +36,31 @@
     });
   }
 
+  /* ---------- Hero mouse parallax ---------- */
+  const hero = document.querySelector(".ox-hero");
+  const heroImg = document.querySelector(".ox-hero-media img");
+  if (hero && heroImg && !reduced.matches) {
+    hero.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = hero.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      heroImg.style.setProperty("--px", `${(nx * -18).toFixed(1)}px`);
+      heroImg.style.setProperty("--py", `${(ny * -14).toFixed(1)}px`);
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      heroImg.style.setProperty("--px", "0px");
+      heroImg.style.setProperty("--py", "0px");
+    });
+  }
+
   /* ---------- Hero word scrambler / cycler ---------- */
   const cycler = document.querySelector("[data-cycle]");
   if (cycler) {
-    const words = (cycler.getAttribute("data-cycle") || "ENGINEERING,AUTOMATION,AI SYSTEMS").split(",").map((s) => s.trim()).filter(Boolean);
+    const words = (cycler.getAttribute("data-cycle") || "ENGINEERING,AUTOMATION,AI SYSTEMS")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/\\";
     let idx = 0;
 
@@ -48,8 +69,9 @@
         cycler.textContent = target;
         return;
       }
+      cycler.classList.add("is-scrambling");
       let frame = 0;
-      const total = 16;
+      const total = 15;
       const timer = setInterval(() => {
         frame++;
         const resolved = Math.floor((frame / total) * target.length);
@@ -61,17 +83,22 @@
         cycler.textContent = out;
         if (frame >= total) {
           cycler.textContent = target;
+          cycler.classList.remove("is-scrambling");
           clearInterval(timer);
         }
-      }, 36);
+      }, 34);
     };
 
     if (words.length > 1 && !reduced.matches) {
-      setInterval(() => {
+      const advance = () => {
         if (document.hidden) return;
         idx = (idx + 1) % words.length;
         scrambleTo(words[idx]);
-      }, 2800);
+      };
+      setTimeout(() => {
+        advance();
+        setInterval(advance, 2500);
+      }, 950);
     }
   }
 
@@ -100,8 +127,8 @@
       }
       const rect = statement.getBoundingClientRect();
       const vh = window.innerHeight;
-      const start = vh * 0.88;
-      const end = vh * 0.34;
+      const start = vh * 0.9;
+      const end = vh * 0.36;
       const p = Math.max(0, Math.min(1, (start - rect.top) / (start - end + rect.height * 0.45)));
       const lit = Math.round(p * spans.length);
       spans.forEach((s, i) => s.classList.toggle("is-lit", i < lit));
@@ -115,6 +142,164 @@
     window.addEventListener("resize", schedule, { passive: true });
     reduced.addEventListener("change", paint);
     paint();
+  }
+
+  /* ---------- Rolling digit odometer setup ({ENGINEERING STANDARD}) ---------- */
+  document.querySelectorAll("[data-odo]").forEach((el) => {
+    const value = (el.getAttribute("data-odo") || "").trim();
+    const wrap = document.createElement("span");
+    wrap.className = "ox-odo";
+    wrap.setAttribute("aria-label", el.textContent.trim());
+    el.setAttribute("aria-hidden", "false");
+    el.textContent = "";
+
+    let delay = 0;
+    for (const ch of value) {
+      if (/\d/.test(ch)) {
+        const slot = document.createElement("span");
+        slot.className = "ox-odo-slot";
+        const reel = document.createElement("span");
+        reel.className = "ox-odo-reel";
+        reel.style.setProperty("--digit", ch);
+        reel.style.setProperty("--od", `${delay}ms`);
+        for (let d = 0; d <= 9; d++) {
+          const num = document.createElement("span");
+          num.textContent = String(d);
+          reel.appendChild(num);
+        }
+        slot.appendChild(reel);
+        wrap.appendChild(slot);
+        delay += 90;
+      } else {
+        const em = document.createElement("em");
+        em.textContent = ch;
+        wrap.appendChild(em);
+      }
+    }
+    el.appendChild(wrap);
+  });
+
+  /* ---------- Scroll reveals + count-up + bar staggers ---------- */
+  document.querySelectorAll(".ox-bars").forEach((bars) => {
+    Array.from(bars.children).forEach((bar, i) => {
+      bar.style.setProperty("--bd", `${i * 75}ms`);
+    });
+  });
+
+  const revealGroups = [
+    ".ox-head",
+    ".ox-who-card",
+    ".ox-work-card",
+    ".ox-bento-card",
+    ".ox-metric",
+    ".ox-proof-card",
+    ".ox-tier",
+    ".ox-note-card",
+    ".ox-contact-card",
+    ".ox-faq details"
+  ];
+
+  const revealTargets = [];
+  revealGroups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      const siblings = Array.from(el.parentElement ? el.parentElement.children : []);
+      const idx = Math.max(0, siblings.indexOf(el));
+      el.classList.add("ox-reveal");
+      el.style.setProperty("--delay", `${Math.min(idx, 4) * 85}ms`);
+      revealTargets.push(el);
+    });
+  });
+
+  const animateCountUp = (el) => {
+    const target = parseFloat(el.getAttribute("data-countup") || "0");
+    if (!target || reduced.matches) return;
+    const suffix = el.getAttribute("data-suffix") || "%";
+    const start = performance.now();
+    const dur = 1200;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = (target * eased).toFixed(1);
+      const parts = current.split(".");
+      el.innerHTML = `${parts[0]}<span>.</span>${parts[1]}${suffix}`;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if ("IntersectionObserver" in window && !reduced.matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        const countEl = entry.target.querySelector("[data-countup]");
+        if (countEl) animateCountUp(countEl);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealTargets.forEach((el) => observer.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add("is-in"));
+  }
+
+  /* ---------- Live pipeline chip pulse in {WHY DOREFIN} ---------- */
+  const bentoDiagrams = document.querySelectorAll(".ox-bento-diagram");
+  if (bentoDiagrams.length && !reduced.matches) {
+    let step = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      bentoDiagrams.forEach((diagram) => {
+        const rows = Array.from(diagram.querySelectorAll(".ox-bento-chip-row"));
+        rows.forEach((row, i) => row.classList.toggle("is-pulse", i === step % rows.length));
+      });
+      step++;
+    }, 1250);
+  }
+
+  /* ---------- Sticky service card stack depth + impact parallax ---------- */
+  const serviceCards = Array.from(document.querySelectorAll(".ox-service-card"));
+  const impactSection = document.querySelector(".ox-impact");
+
+  if (!reduced.matches && (serviceCards.length > 1 || impactSection)) {
+    let scrollRaf = 0;
+    const updateScrollFx = () => {
+      scrollRaf = 0;
+      if (window.innerWidth >= 900 && serviceCards.length > 1) {
+        serviceCards.forEach((card, i) => {
+          const next = serviceCards[i + 1];
+          if (!next) {
+            card.style.setProperty("--stack-scale", "1");
+            card.style.setProperty("--stack-dim", "1");
+            return;
+          }
+          const cardTop = card.getBoundingClientRect().top;
+          const nextTop = next.getBoundingClientRect().top;
+          const gap = nextTop - cardTop;
+          const progress = Math.max(0, Math.min(1, 1 - gap / 420));
+          card.style.setProperty("--stack-scale", (1 - progress * 0.05).toFixed(3));
+          card.style.setProperty("--stack-dim", (1 - progress * 0.32).toFixed(3));
+        });
+      } else {
+        serviceCards.forEach((card) => {
+          card.style.setProperty("--stack-scale", "1");
+          card.style.setProperty("--stack-dim", "1");
+        });
+      }
+
+      if (impactSection) {
+        const rect = impactSection.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
+        impactSection.style.setProperty("--impact-y", `${(center * -42).toFixed(1)}px`);
+      }
+    };
+
+    const onScroll = () => {
+      if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScrollFx);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateScrollFx();
   }
 
   /* ---------- Interactive delivery / case carousel ---------- */
@@ -148,16 +333,25 @@
     const roleEl = carousel.querySelector("[data-carousel-role]");
     const dots = Array.from(carousel.querySelectorAll("[data-carousel-dot]"));
     let active = 0;
+    let paused = false;
 
     const show = (next) => {
-      active = (next + items.length) % items.length;
+      const target = (next + items.length) % items.length;
+      if (target === active) return;
+      active = target;
       const item = items[active];
-      quoteEl.textContent = item.quote;
-      authorEl.textContent = item.author;
-      roleEl.textContent = item.role;
-      dots.forEach((dot, i) => dot.setAttribute("aria-current", i === active ? "true" : "false"));
+      carousel.classList.add("is-swapping");
+      setTimeout(() => {
+        quoteEl.textContent = item.quote;
+        authorEl.textContent = item.author;
+        roleEl.textContent = item.role;
+        dots.forEach((dot, i) => dot.setAttribute("aria-current", i === active ? "true" : "false"));
+        carousel.classList.remove("is-swapping");
+      }, reduced.matches ? 0 : 180);
     };
 
+    carousel.addEventListener("pointerenter", () => { paused = true; });
+    carousel.addEventListener("pointerleave", () => { paused = false; });
     carousel.addEventListener("click", (e) => {
       const dot = e.target.closest("[data-carousel-dot]");
       if (dot) {
@@ -167,6 +361,12 @@
       }
       show(active + 1);
     });
+
+    if (!reduced.matches) {
+      setInterval(() => {
+        if (!paused && !document.hidden) show(active + 1);
+      }, 5200);
+    }
   }
 
   /* ---------- Product screenshot tabs (/products) ---------- */
