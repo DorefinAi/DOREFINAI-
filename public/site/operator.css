@@ -2058,455 +2058,373 @@ textarea.ox-input {
   100% { transform: translateX(4%) scale(1.06); opacity: 1; }
 }
 
-/* ---------- Inner Page Signature Centerpieces ---------- */
-.ox-page-split {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(32px, 5vw, 64px);
-  align-items: center;
+/* ---------- Inner Page Editorial Centerpieces (Anti-Slop) ---------- */
+
+/* 1. /products — Full-Width Interactive Visual Plate Stage */
+.ox-gallery {
+  padding-bottom: clamp(72px, 9vw, 120px);
+  background: #000000;
 }
 
-@media (min-width: 960px) {
-  .ox-page-split {
-    grid-template-columns: 0.95fr 1.05fr;
-  }
-}
-
-/* 1. /products — Interactive 3D System Stage */
-.ox-stage-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
-}
-
-.ox-stage-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line-dark);
-  background: #0d0d0f;
-  color: var(--ink-dark-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
-}
-
-.ox-stage-tab:hover {
-  border-color: var(--line-dark-strong);
-  color: #ffffff;
-}
-
-.ox-stage-tab[aria-selected="true"] {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
-}
-
-.ox-stage-tab span {
-  color: var(--accent);
-}
-
-.ox-stage-viewport {
+.ox-gallery-frame {
   position: relative;
-  border-radius: 18px;
-  border: 1px solid var(--line-dark-strong);
-  background: radial-gradient(circle at 22% 18%, rgba(72, 115, 164, 0.24), #0b0c0e 66%);
-  padding: 18px;
-  box-shadow: 0 36px 80px -28px rgba(0, 0, 0, 0.85);
-  transform: perspective(1100px) rotateY(calc(var(--tx, 0) * 5deg)) rotateX(calc(var(--ty, 0) * -5deg));
-  transition: transform 0.22s ease-out, border-color 0.3s ease;
-}
-
-.ox-stage-viewport:hover {
-  border-color: rgba(252, 81, 2, 0.55);
-}
-
-.ox-stage-chrome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line-dark);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-dark-muted);
-}
-
-.ox-live-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--mint);
-}
-
-.ox-live-dot::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
-  animation: ox-pulse-dot 1.8s ease-in-out infinite;
-}
-
-@keyframes ox-pulse-dot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.65; }
-}
-
-.ox-stage-media {
-  position: relative;
-  margin-top: 14px;
-  aspect-ratio: 16 / 10;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--line-dark);
-  background: #060607;
+  background: #08090b;
+  aspect-ratio: 16 / 9;
 }
 
-.ox-stage-media img {
+.ox-gallery-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.25s ease, transform 0.6s var(--ease);
+  transition: opacity 0.3s var(--ease), transform 0.7s var(--ease);
 }
 
-.ox-stage-viewport.is-swapping .ox-stage-media img {
-  opacity: 0.35;
-  transform: scale(0.98);
+.ox-gallery-frame.is-swapping img {
+  opacity: 0.25;
+  transform: scale(1.02);
 }
 
-.ox-stage-hud {
-  margin-top: 14px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  align-items: center;
-}
-
-.ox-stage-hud strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.ox-stage-hud p {
-  margin-top: 3px;
-  font-size: 13px;
-  color: var(--ink-dark-muted);
-}
-
-.ox-stage-badge {
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(252, 81, 2, 0.45);
-  background: rgba(252, 81, 2, 0.1);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #ffffff;
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* 2. /how-it-works — Interactive Live Pipeline Simulator */
-.ox-sim {
-  border-radius: 18px;
-  border: 1px solid var(--line-dark-strong);
-  background: #0b0c0e;
-  padding: 22px;
-  box-shadow: 0 36px 80px -28px rgba(0, 0, 0, 0.85);
-}
-
-.ox-sim-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line-dark);
-}
-
-.ox-sim-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.ox-sim-preset {
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--line-dark);
-  background: transparent;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-dark-muted);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.ox-sim-preset[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-
-.ox-sim-nodes {
-  margin-top: 18px;
+.ox-gallery-caption {
+  margin-top: 22px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 18px;
+  align-items: start;
 }
 
-@media (min-width: 620px) {
-  .ox-sim-nodes {
+@media (min-width: 820px) {
+  .ox-gallery-caption {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.ox-gallery-caption h2 {
+  font-size: clamp(24px, 2.8vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.ox-gallery-caption p {
+  margin-top: 8px;
+  max-width: 620px;
+  font-size: 15px;
+  color: var(--ink-dark-muted);
+}
+
+.ox-gallery-rail {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line-dark);
+}
+
+@media (min-width: 820px) {
+  .ox-gallery-rail {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
-.ox-sim-node {
+.ox-gallery-tab {
   position: relative;
   text-align: left;
-  padding: 14px;
-  border-radius: 12px;
-  border: 1px solid var(--line-dark);
-  background: #121316;
+  padding: 20px 16px 20px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-dark-muted);
   cursor: pointer;
-  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: color 0.25s ease;
 }
 
-.ox-sim-node:hover {
-  border-color: var(--line-dark-strong);
-  transform: translateY(-2px);
+.ox-gallery-tab::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 16px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
 }
 
-.ox-sim-node[aria-current="step"] {
-  border-color: var(--accent);
-  background: linear-gradient(180deg, rgba(252, 81, 2, 0.16), #141211);
+.ox-gallery-tab[aria-selected="true"] {
+  color: #ffffff;
 }
 
-.ox-sim-node small {
+.ox-gallery-tab[aria-selected="true"]::before {
+  transform: scaleX(1);
+}
+
+.ox-gallery-tab small {
   display: block;
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--accent);
+  letter-spacing: 0.08em;
 }
 
-.ox-sim-node strong {
+.ox-gallery-tab strong {
   display: block;
   margin-top: 6px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
-.ox-sim-node span {
-  display: block;
-  margin-top: 4px;
-  font-size: 11px;
-  color: var(--ink-dark-muted);
+.ox-editorial-list {
+  display: grid;
+  grid-template-columns: 1fr;
 }
 
-.ox-sim-bus {
-  margin-top: 16px;
-  height: 2px;
-  background: var(--line-dark);
-  position: relative;
-  overflow: hidden;
-  border-radius: 999px;
+.ox-editorial-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-block: 32px;
+  border-top: 1px solid var(--line-light);
 }
 
-.ox-sim-bus::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -35%;
-  width: 35%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, var(--accent), #ffffff);
-  animation: ox-bus-sweep 2.1s linear infinite;
+.ox-editorial-row:last-child {
+  border-bottom: 1px solid var(--line-light);
 }
 
-@keyframes ox-bus-sweep {
-  to { left: 100%; }
+@media (min-width: 820px) {
+  .ox-editorial-row {
+    grid-template-columns: 110px 0.9fr 1.1fr;
+    gap: 32px;
+    align-items: baseline;
+  }
 }
 
-.ox-sim-terminal {
-  margin-top: 16px;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid var(--line-dark);
-  background: #060708;
+.ox-editorial-row span {
   font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--accent);
 }
 
-.ox-sim-terminal-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-  font-size: 10px;
-  color: var(--ink-dark-subtle);
-  text-transform: uppercase;
+.ox-editorial-row h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
-.ox-sim-terminal-meta em {
-  color: var(--mint);
+.ox-editorial-row p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-light-muted);
 }
 
-/* 3. /about — Jaipur Studio Telemetry & Coordinates Card */
-.ox-coords-card {
-  position: relative;
-  border-radius: 18px;
+/* 2. /how-it-works — Sticky Editorial Phase Spine */
+.ox-spine-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+@media (min-width: 900px) {
+  .ox-spine-grid {
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 80px;
+    align-items: start;
+  }
+}
+
+.ox-spine-sticky {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .ox-spine-sticky {
+    position: sticky;
+    top: 124px;
+  }
+}
+
+.ox-spine-num {
+  font-size: clamp(88px, 12vw, 168px);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--ink-light);
+  transition: transform 0.35s var(--ease);
+}
+
+.ox-spine-num span {
+  color: var(--accent);
+}
+
+.ox-spine-label {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-light);
+}
+
+.ox-spine-chapters {
+  display: grid;
+  gap: 48px;
+}
+
+.ox-chapter {
+  padding-top: 32px;
+  border-top: 1px solid var(--line-light);
+  opacity: 0.45;
+  transition: opacity 0.4s var(--ease);
+}
+
+.ox-chapter.is-active {
+  opacity: 1;
+}
+
+.ox-chapter small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.ox-chapter h3 {
+  margin-top: 12px;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink-light);
+}
+
+.ox-chapter p {
+  margin-top: 14px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-light-muted);
+}
+
+.ox-chapter-img {
+  margin-top: 24px;
+  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--line-dark-strong);
-  background: #0d0e11;
-  box-shadow: 0 36px 80px -28px rgba(0, 0, 0, 0.85);
+  border: 1px solid var(--line-light);
+  aspect-ratio: 16 / 9;
 }
 
-.ox-coords-media {
-  position: relative;
-  height: 220px;
-  overflow: hidden;
-}
-
-.ox-coords-media img {
+.ox-chapter-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(1.06);
-  animation: ox-hero-breathe 14s ease-in-out infinite alternate;
 }
 
-.ox-coords-media::after {
+/* 3. /about — Atmospheric Hero Banner + Scroll-Lit Manifesto */
+.ox-about-hero {
+  position: relative;
+  padding-top: clamp(140px, 16vw, 210px);
+  padding-bottom: clamp(72px, 10vw, 120px);
+  background: #000000;
+  overflow: hidden;
+}
+
+.ox-about-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ox-about-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+  animation: ox-hero-breathe 16s ease-in-out infinite alternate;
+}
+
+.ox-about-hero-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #0d0e11);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.78));
 }
 
-.ox-coords-body {
-  padding: 24px;
-  display: grid;
-  gap: 16px;
+.ox-about-hero .wrap {
+  position: relative;
+  z-index: 2;
 }
 
-.ox-coords-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line-dark);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-dark-muted);
+.ox-manifesto {
+  background: #ffffff;
+  color: var(--ink-light);
+  padding-block: clamp(76px, 10vw, 140px);
 }
 
-.ox-coords-row strong {
-  color: #ffffff;
-  font-weight: 500;
+.ox-manifesto-text {
+  max-width: 980px;
+  font-size: clamp(30px, 4.4vw, 60px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
 }
 
-/* 4. /contact — Split Studio Stage & Scope Preview */
+.ox-manifesto-text .reveal-w {
+  color: #dadada;
+  transition: color 0.35s ease;
+}
+
+.ox-manifesto-text .reveal-w.is-lit {
+  color: #0a0a0a;
+}
+
+/* 4. /contact — Clean Editorial Split */
 .ox-contact-grid {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(32px, 5vw, 60px);
+  gap: clamp(32px, 5vw, 68px);
   align-items: start;
 }
 
 @media (min-width: 960px) {
   .ox-contact-grid {
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 0.85fr 1.15fr;
   }
 }
 
 .ox-contact-stage {
   display: grid;
   gap: 24px;
-  padding-top: 8px;
+  padding-top: 12px;
 }
 
 .ox-contact-stage h1 {
-  font-size: clamp(40px, 5.2vw, 72px);
+  font-size: clamp(42px, 5.4vw, 76px);
   font-weight: 600;
   line-height: 0.94;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
 }
 
-.ox-scope-preview {
-  padding: 22px;
-  border-radius: 16px;
-  border: 1px solid var(--line-dark-strong);
-  background: rgba(13, 13, 16, 0.86);
-  backdrop-filter: blur(12px);
+.ox-contact-direct {
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark-strong);
   display: grid;
-  gap: 14px;
-}
-
-.ox-scope-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ox-scope-chip {
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line-dark);
-  background: transparent;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-dark-muted);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.ox-scope-chip[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-
-.ox-scope-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line-dark);
+  font-size: 14px;
+  color: var(--ink-dark-muted);
 }
 
-.ox-scope-stats small {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--ink-dark-subtle);
-  text-transform: uppercase;
+.ox-contact-direct a {
+  color: #ffffff;
+  font-weight: 500;
 }
 
-.ox-scope-stats strong {
-  display: block;
-  margin-top: 4px;
-  font-size: 16px;
-  font-weight: 600;
+.ox-contact-direct a:hover {
+  color: var(--accent);
 }
 
 .ox-contact-grid .ox-contact-card {

@@ -8,52 +8,36 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="section page-hero" aria-labelledby="about-title">
-        <div className="wrap ox-page-split">
+      <section className="ox-about-hero" aria-labelledby="about-title">
+        <div className="ox-about-hero-bg" aria-hidden="true">
+          <img src="/site/images/impact-monolith.jpg" alt="" />
+        </div>
+        <div className="wrap">
           <div className="section-head" style={{ marginBottom: 0 }}>
             <p className="eyebrow caption-3">{"{ABOUT DOREFIN AI}"}</p>
             <h1 className="heading-2 m-heading-4" id="about-title">{about.header.heading}</h1>
-            <p className="body-3 muted">{about.header.intro}</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 28 }}>
-              <a className="ox-pill ox-pill--white" href="/contact">Work with our engineers</a>
-              <a className="ox-pill ox-pill--ghost-dark" href="/products">Explore solutions</a>
-            </div>
+            <p className="body-3 muted" style={{ maxWidth: 620, marginTop: 22 }}>{about.header.intro}</p>
           </div>
+        </div>
+      </section>
 
-          <aside className="ox-coords-card" aria-label="Jaipur engineering studio telemetry">
-            <div className="ox-coords-media">
-              <img src="/site/images/hero-studio.jpg" alt="Dorefin AI studio architectural prism" />
-            </div>
-            <div className="ox-coords-body">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-                <span className="ox-eyebrow" style={{ color: "var(--accent)" }}>JAIPUR STUDIO / HQ</span>
-                <span className="ox-live-dot" style={{ fontFamily: "var(--font-mono)", fontSize: 11 }}>PILOT SLOTS OPEN</span>
-              </div>
-              <div className="ox-coords-row">
-                <span>LOCAL STUDIO TIME</span>
-                <strong data-jaipur-clock>IST (UTC+05:30)</strong>
-              </div>
-              <div className="ox-coords-row">
-                <span>COORDINATES</span>
-                <strong>26.9124° N, 75.7873° E</strong>
-              </div>
-              <div className="ox-coords-row">
-                <span>LEGAL ENTITY</span>
-                <strong>CIN U62011RJ2026PTC118545</strong>
-              </div>
-            </div>
-          </aside>
+      <section className="ox-manifesto" aria-label="Engineering manifesto">
+        <div className="wrap">
+          <span className="ox-eyebrow" style={{ color: "var(--ink-light-muted)", marginBottom: 20 }}>{"{WHAT WE EXIST TO DO}"}</span>
+          <p className="ox-manifesto-text" data-word-reveal>
+            WE SOLVE DIFFICULT TECHNICAL PROBLEMS THAT OFF-THE-SHELF SOFTWARE LEAVES BEHIND.
+          </p>
         </div>
       </section>
 
       <section className="section section--alt" aria-labelledby="team-title">
         <div className="wrap">
-          <div className="section-head reveal">
+          <div className="section-head">
             <h2 className="heading-3 m-heading-4" id="team-title">A small, focused team in Jaipur.</h2>
-            <p className="body-3 muted">We ship products when they are ready, tested with the teams who will use them every day.</p>
+            <p className="body-3 muted">We ship production systems tested directly with the teams who depend on them every day.</p>
           </div>
           <div className="proof">
-            <article className="card founder reveal" aria-labelledby="founder-name">
+            <article className="card founder" aria-labelledby="founder-name">
               <div className="founder-id">
                 <span className="avatar heading-6" aria-hidden="true">AR</span>
                 <div>
@@ -61,7 +45,7 @@ export default async function AboutPage() {
                   <p className="caption-2 muted">Founder, Dorefin AI</p>
                 </div>
               </div>
-              <p className="body-3 muted">Built SaaS platforms across supply chain, fintech and DeFi, most of them around system integrations.</p>
+              <p className="body-3 muted">Built SaaS platforms across supply chain, fintech and DeFi, most of them around complex system integrations.</p>
               <ul className="facts">
                 <li><i className="ph ph-seal-check" aria-hidden="true"></i><span className="body-6">Registered as Dorefin AI Technologies Pvt Ltd, CIN U62011RJ2026PTC118545.</span></li>
                 <li><i className="ph ph-map-pin" aria-hidden="true"></i><span className="body-6">LIC Towers, Sector 2, Vidhyadhar Nagar, Jaipur 302019.</span></li>
@@ -71,8 +55,7 @@ export default async function AboutPage() {
               </a>
             </article>
 
-            {/* When a client team gives a real quote, it can go here. Do not invent one. */}
-            <article className="card card--dark band pilot reveal" aria-labelledby="pilot-title">
+            <article className="card card--dark band pilot" aria-labelledby="pilot-title">
               <p className="card-label caption-3">Custom Problem Solving</p>
               <h3 className="heading-5" id="pilot-title">Bring us a difficult technical requirement.</h3>
               <p className="body-3 muted">We partner with teams facing operational bottlenecks, messy integrations, or custom AI builds that off-the-shelf tools cannot handle.</p>
@@ -89,15 +72,15 @@ export default async function AboutPage() {
 
       <section className="section" aria-labelledby="mission-title">
         <div className="wrap">
-          <div className="section-head reveal">
+          <div className="section-head">
             <h2 className="heading-3 m-heading-4" id="mission-title">{about.mission.heading}</h2>
           </div>
           <div className="proof">
-            <article className="card card--dark band reveal">
+            <article className="card card--dark band">
               <p className="card-label caption-3">Mission</p>
               <p className="heading-6">{about.mission.mission}</p>
             </article>
-            <article className="card reveal">
+            <article className="card">
               <p className="card-label caption-3">Vision</p>
               <p className="heading-6">{about.mission.vision}</p>
             </article>
@@ -107,10 +90,10 @@ export default async function AboutPage() {
 
       <section className="section section--alt" aria-labelledby="story-title">
         <div className="wrap about-story">
-          <div className="section-head reveal">
+          <div className="section-head">
             <h2 className="heading-3 m-heading-4" id="story-title">{about.story.heading}</h2>
           </div>
-          <div className="prose reveal">
+          <div className="prose">
             {about.story.paragraphs.map((paragraph, index) => (
               <p key={index} className="body-3 muted">{paragraph}</p>
             ))}
@@ -120,12 +103,12 @@ export default async function AboutPage() {
 
       <section className="section" aria-labelledby="values-title">
         <div className="wrap">
-          <div className="section-head reveal">
+          <div className="section-head">
             <h2 className="heading-3 m-heading-4" id="values-title">{about.values.heading}</h2>
           </div>
           <ul className="values">
             {about.values.items.map((item, index) => (
-              <li key={index} className="reveal">
+              <li key={index}>
                 <h3 className="title-2">{item.title}</h3>
                 <p className="body-6 muted">{item.text}</p>
               </li>
@@ -136,11 +119,11 @@ export default async function AboutPage() {
 
       <section className="section section--alt" aria-labelledby="join-title">
         <div className="wrap">
-          <div className="section-head section-head--center reveal">
+          <div className="section-head section-head--center">
             <h2 className="heading-3 m-heading-4" id="join-title">{about.join.heading}</h2>
             <p className="body-3 muted">{about.join.body}</p>
             <p style={{ marginTop: "var(--s-300)" }}>
-              <a className="btn btn--primary button-md" href="/contact">Book a demo call</a>
+              <a className="btn btn--primary button-md" href="/contact">Start a technical conversation</a>
             </p>
           </div>
         </div>

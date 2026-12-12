@@ -298,7 +298,7 @@
   if (carousel) {
     const items = [
       {
-        quote: "\"We turned fragmented WhatsApp, email, and legacy ERP orders into an automated validation & dispatch flow—with human sign-off on exceptions only.\"",
+        quote: "\"We turned fragmented WhatsApp, email, and legacy ERP orders into an automated validation and dispatch flow, with human sign-off on exceptions only.\"",
         author: "Operations & ERP Rescue",
         role: "Cross-System Integration & Triage"
       },
@@ -313,7 +313,7 @@
         role: "End-to-End Product Architecture"
       },
       {
-        quote: "\"You work directly with senior systems engineers who have built across supply chain, fintech, and DeFi—zero fluff, clean IP handoff.\"",
+        quote: "\"You work directly with senior systems engineers who have built across supply chain, fintech, and DeFi. Zero fluff, clean IP handoff.\"",
         author: "Founder-Led Problem Solving",
         role: "Dorefin AI Technologies Pvt Ltd"
       }
@@ -394,233 +394,113 @@
     });
   }
 
-  /* ---------- 1. /products — Interactive 3D System Stage ---------- */
-  const stage = document.querySelector("[data-system-stage]");
-  if (stage) {
-    const views = {
-      custom: {
-        route: "dorefin / core / custom-solutions",
+  /* ---------- 1. /products — Full-Width Editorial Visual Plate Stage ---------- */
+  const gallery = document.querySelector("[data-gallery]");
+  if (gallery) {
+    const plates = {
+      systems: {
         img: "/site/images/service-systems.jpg",
-        alt: "Custom enterprise hardware & API orchestration module",
-        title: "Hard Problem Engineering & Custom Software",
-        desc: "Bespoke web platforms, internal consoles, and fault-tolerant backends built for complex technical requirements.",
-        badge: "100% IP OWNERSHIP"
+        alt: "Custom enterprise modular software and API architecture",
+        title: "Custom Internal Consoles & Backends",
+        desc: "When spreadsheets break or existing tools choke under load, we build fast internal platforms tailored to your rules.",
+        href: "/contact?product=Custom%20System%20Build",
+        cta: "Discuss a custom build"
       },
-      integrations: {
-        route: "dorefin / bridge / erp-api-bus",
+      bridges: {
         img: "/site/images/service-cloud.jpg",
         alt: "Cross-system cloud and ERP integration architecture",
-        title: "Cross-System Bridges & Legacy Rescue",
-        desc: "Connect disconnected ERPs, CRMs, WhatsApp, mailboxes, and SQL databases with zero rip-and-replace.",
-        badge: "ZERO DOWNTIME"
+        title: "Cross-System ERP & API Bridges",
+        desc: "Connect Tally, ERPs, CRMs, WhatsApp, email inboxes, and SQL databases cleanly without ripping out what already works.",
+        href: "/how-it-works",
+        cta: "See integration process"
       },
-      verticals: {
-        route: "dorefin / builds / vartmaan-and-socia",
+      vartmaan: {
         img: "/site/screens/vartmaan-overview.webp",
-        alt: "Vertical automation platform interface built by Dorefin AI",
-        title: "Vertical AI Platforms (Vartmaan & Socia)",
-        desc: "Two domain-specific AI systems we engineered from scratch—proving our end-to-end product execution.",
-        badge: "SHIPPED PLATFORMS"
+        alt: "Vartmaan AI multi-source intake platform overview",
+        title: "Vartmaan AI: Multi-Source Intake Engine",
+        desc: "A shipped vertical platform unifying WhatsApp, Outlook, FTP media drops, and RSS feeds into one human-reviewed queue.",
+        href: "/products#vartmaan-title",
+        cta: "Inspect Vartmaan details"
+      },
+      socia: {
+        img: "/site/screens/socia-dashboard.webp",
+        alt: "Socia AI automated multi-channel publishing dashboard",
+        title: "Socia AI: Automated Distribution Engine",
+        desc: "Turns approved outputs into format-specific posts across X, Instagram, Facebook, and YouTube with throughput analytics.",
+        href: "/products#social-title",
+        cta: "Inspect Socia details"
       }
     };
 
-    const viewport = stage.querySelector("[data-stage-viewport]");
-    const routeEl = stage.querySelector("[data-stage-route]");
-    const imgEl = stage.querySelector("[data-stage-img]");
-    const titleEl = stage.querySelector("[data-stage-title]");
-    const descEl = stage.querySelector("[data-stage-desc]");
-    const badgeEl = stage.querySelector("[data-stage-badge]");
-    const tabBtns = Array.from(stage.querySelectorAll("[data-stage-key]"));
+    const frame = gallery.querySelector("[data-gallery-frame]");
+    const imgEl = gallery.querySelector("[data-gallery-img]");
+    const titleEl = gallery.querySelector("[data-gallery-title]");
+    const descEl = gallery.querySelector("[data-gallery-desc]");
+    const ctaEl = gallery.querySelector("[data-gallery-cta]");
+    const tabs = Array.from(gallery.querySelectorAll("[data-gallery-key]"));
 
-    if (viewport) {
-      viewport.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse") return;
-        const r = viewport.getBoundingClientRect();
-        viewport.style.setProperty("--tx", (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
-        viewport.style.setProperty("--ty", (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
+    const selectPlate = (key, focus) => {
+      const p = plates[key];
+      if (!p) return;
+      tabs.forEach((t) => {
+        const on = t.getAttribute("data-gallery-key") === key;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
       });
-      viewport.addEventListener("pointerleave", () => {
-        viewport.style.setProperty("--tx", "0");
-        viewport.style.setProperty("--ty", "0");
-      });
-    }
-
-    const switchStage = (key) => {
-      const v = views[key];
-      if (!v) return;
-      tabBtns.forEach((b) => b.setAttribute("aria-selected", b.getAttribute("data-stage-key") === key ? "true" : "false"));
-      if (viewport) viewport.classList.add("is-swapping");
+      if (frame) frame.classList.add("is-swapping");
       setTimeout(() => {
-        if (routeEl) routeEl.textContent = v.route;
-        if (imgEl) { imgEl.src = v.img; imgEl.alt = v.alt; }
-        if (titleEl) titleEl.textContent = v.title;
-        if (descEl) descEl.textContent = v.desc;
-        if (badgeEl) badgeEl.textContent = v.badge;
-        if (viewport) viewport.classList.remove("is-swapping");
-      }, 140);
+        if (imgEl) { imgEl.src = p.img; imgEl.alt = p.alt; }
+        if (titleEl) titleEl.textContent = p.title;
+        if (descEl) descEl.textContent = p.desc;
+        if (ctaEl) { ctaEl.href = p.href; ctaEl.textContent = p.cta; }
+        if (frame) frame.classList.remove("is-swapping");
+      }, 170);
     };
 
-    tabBtns.forEach((btn) => btn.addEventListener("click", () => switchStage(btn.getAttribute("data-stage-key"))));
-  }
-
-  /* ---------- 2. /how-it-works — Interactive Live Pipeline Simulator ---------- */
-  const sim = document.querySelector("[data-pipeline-sim]");
-  if (sim) {
-    const presets = {
-      order: {
-        label: "WhatsApp -> ERP",
-        steps: [
-          { latency: "42ms", log: '> INGEST: WhatsApp msg #4912 ("Need 40 units SKU-B2, Jaipur depot") queued from webhook.' },
-          { latency: "280ms", log: '> AI PARSE: Extracted { sku: "SKU-B2", qty: 40, branch: "JPR-02", confidence: 0.97 }.' },
-          { latency: "WAIT", log: '> HUMAN GATE: Stock alert flagged on Ops Console — awaiting 1-click supervisor approval.' },
-          { latency: "115ms", log: '> ERP SYNC: Approved by Ops Lead -> Sales Order #SO-8841 committed to PostgreSQL & Tally.' }
-        ]
-      },
-      triage: {
-        label: "Ops & Ticket Triage",
-        steps: [
-          { latency: "52ms", log: '> INGEST: Multi-channel escalation (Email + Webhook + Attachment) unified into ticket queue.' },
-          { latency: "290ms", log: '> AI DIAGNOSE: Classified root cause [API Timeout · Priority P1], attached relevant account logs.' },
-          { latency: "WAIT", log: '> HUMAN GATE: Suggested remediation script & reply drafted — awaiting engineer approval.' },
-          { latency: "85ms", log: '> ACTION SYNC: Approved by On-Call Lead -> CRM updated, SLA timer logged, webhook resolved.' }
-        ]
-      },
-      invoice: {
-        label: "Vendor Invoice",
-        steps: [
-          { latency: "55ms", log: '> INGEST: PDF attachment pulled from accounts@ mailbox via Microsoft Graph listener.' },
-          { latency: "310ms", log: '> AI EXTRACT: Matched GSTIN, PO #2026-19, 4 line items, tax total ₹1,42,800 (0.98 conf).' },
-          { latency: "WAIT", log: '> HUMAN GATE: ₹4,200 variance vs PO flagged -> routed to Finance Manager for sign-off.' },
-          { latency: "110ms", log: '> LEDGER SYNC: Approved -> posted to accounting ledger with immutable audit trail attached.' }
-        ]
-      }
-    };
-
-    const presetBtns = Array.from(sim.querySelectorAll("[data-sim-preset]"));
-    const nodeBtns = Array.from(sim.querySelectorAll("[data-sim-step]"));
-    const latencyEl = sim.querySelector("[data-sim-latency]");
-    const outputEl = sim.querySelector("[data-sim-output]");
-
-    let activePreset = "order";
-    let activeStep = 0;
-    let manual = false;
-
-    const renderSim = () => {
-      const data = presets[activePreset] || presets.order;
-      const stepData = data.steps[activeStep] || data.steps[0];
-      presetBtns.forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-sim-preset") === activePreset ? "true" : "false"));
-      nodeBtns.forEach((b, i) => b.setAttribute("aria-current", i === activeStep ? "step" : "false"));
-      if (latencyEl) latencyEl.textContent = stepData.latency === "WAIT" ? "HUMAN APPROVAL PAUSE" : `LATENCY ${stepData.latency}`;
-      if (outputEl) outputEl.textContent = stepData.log;
-    };
-
-    presetBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activePreset = btn.getAttribute("data-sim-preset") || "order";
-        activeStep = 0;
-        manual = true;
-        renderSim();
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => selectPlate(tab.getAttribute("data-gallery-key"), false));
+      tab.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (next) {
+          e.preventDefault();
+          selectPlate(next.getAttribute("data-gallery-key"), true);
+        }
       });
     });
-
-    nodeBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeStep = Number(btn.getAttribute("data-sim-step")) || 0;
-        manual = true;
-        renderSim();
-      });
-    });
-
-    renderSim();
-    setInterval(() => {
-      if (manual || document.hidden) return;
-      activeStep = (activeStep + 1) % 4;
-      renderSim();
-    }, 2400);
   }
 
-  /* ---------- 3. /about — Live Jaipur Studio IST Clock ---------- */
-  const clockEl = document.querySelector("[data-jaipur-clock]");
-  if (clockEl) {
-    const tickClock = () => {
-      try {
-        clockEl.textContent = new Intl.DateTimeFormat("en-IN", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false
-        }).format(new Date()) + " IST";
-      } catch {
-        clockEl.textContent = "UTC+05:30 IST";
-      }
-    };
-    tickClock();
-    setInterval(tickClock, 1000);
-  }
+  /* ---------- 2. /how-it-works — Sticky Editorial Phase Spine ---------- */
+  const spine = document.querySelector("[data-spine]");
+  if (spine) {
+    const numEl = spine.querySelector("[data-spine-num]");
+    const labelEl = spine.querySelector("[data-spine-label]");
+    const chapters = Array.from(spine.querySelectorAll(".ox-chapter"));
 
-  /* ---------- 4. /contact — Interactive Scope Preview ---------- */
-  const scopePreview = document.querySelector("[data-scope-preview]");
-  if (scopePreview) {
-    const scopes = {
-      "Custom AI automation": {
-        title: "Custom Software & AI Integrations",
-        timeline: "2–4 weeks MVP",
-        deliverable: "Bespoke APIs, UI console & automated workflow"
-      },
-      "Workflow Sprint": {
-        title: "2-Week Workflow Proof Sprint",
-        timeline: "14 days fixed",
-        deliverable: "Audit + working prototype on your live tools"
-      },
-      "Custom System Build": {
-        title: "End-to-End Production System",
-        timeline: "4–6 weeks",
-        deliverable: "Full-stack app, ERP/CRM bridges & 100% IP"
-      },
-      "Dedicated Partner": {
-        title: "Ongoing Engineering Retainer",
-        timeline: "Weekly releases",
-        deliverable: "Continuous modules, AI tuning & SLA support"
-      },
-      "Vartmaan AI": {
-        title: "Vertical AI System / Vartmaan",
-        timeline: "1–2 weeks setup",
-        deliverable: "Multi-source intake, matching & human review console"
-      },
-      "Socia AI": {
-        title: "Distribution Automation / Socia",
-        timeline: "1–2 weeks setup",
-        deliverable: "Multi-channel content adaptation & analytics"
-      }
+    const setActiveChapter = (activeIndex) => {
+      chapters.forEach((ch, i) => ch.classList.toggle("is-active", i === activeIndex));
+      const current = chapters[activeIndex];
+      if (!current) return;
+      const num = current.getAttribute("data-phase-num") || "01";
+      const label = current.getAttribute("data-phase-label") || "";
+      if (numEl) numEl.innerHTML = `${num}<span>.</span>`;
+      if (labelEl) labelEl.textContent = label;
     };
 
-    const titleEl = scopePreview.querySelector("[data-scope-title]");
-    const timeEl = scopePreview.querySelector("[data-scope-time]");
-    const delivEl = scopePreview.querySelector("[data-scope-deliverable]");
-    const chips = Array.from(scopePreview.querySelectorAll("[data-scope-chip]"));
-    const selectEl = document.getElementById("f-product");
-
-    const syncScope = (val) => {
-      const info = scopes[val] || scopes["Custom AI automation"];
-      if (titleEl) titleEl.textContent = info.title;
-      if (timeEl) timeEl.textContent = info.timeline;
-      if (delivEl) delivEl.textContent = info.deliverable;
-      chips.forEach((c) => c.setAttribute("aria-pressed", c.getAttribute("data-scope-chip") === val ? "true" : "false"));
-    };
-
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const val = chip.getAttribute("data-scope-chip");
-        if (selectEl && val) selectEl.value = val;
-        syncScope(val);
-      });
-    });
-
-    if (selectEl) {
-      selectEl.addEventListener("change", () => syncScope(selectEl.value));
-      syncScope(selectEl.value);
+    if ("IntersectionObserver" in window && chapters.length) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = chapters.indexOf(entry.target);
+            if (idx >= 0) setActiveChapter(idx);
+          }
+        });
+      }, { rootMargin: "-35% 0px -45% 0px" });
+      chapters.forEach((ch) => obs.observe(ch));
     }
+    setActiveChapter(0);
   }
 
   /* ---------- Contact form preselection & /api/contact submission ---------- */

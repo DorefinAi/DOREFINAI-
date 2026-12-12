@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engineering Process | Dorefin AI</title>
-  <meta name="description" content="How Dorefin AI scopes, architects, integrates, and operates custom IT systems and AI workflows without disrupting your existing stack.">
+  <meta name="description" content="How Dorefin AI breaks down difficult technical requirements, proves the architecture, integrates with existing tools, and ships production software.">
   <link rel="canonical" href="https://dorefinai.com/how-it-works">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
@@ -49,110 +49,65 @@
       <li><a href="/about">About <span>04</span></a></li>
       <li><a href="/contact">Contact <span>05</span></a></li>
     </ul>
-    <a class="ox-pill ox-pill--white" href="/contact">Book an engineering call</a>
+    <a class="ox-pill ox-pill--white" href="/contact">Bring us a problem</a>
   </div>
 
   <main id="main">
+    <!-- Clean Editorial Hero -->
     <section class="page-hero ox-section--dark" aria-labelledby="how-title">
-      <div class="wrap ox-page-split">
-        <div>
-          <span class="ox-eyebrow">{HOW WE ENGINEER}</span>
-          <h1 class="ox-heading" id="how-title" style="margin-top: 16px;">
-            START WITH THE WORK.
-            <span>NOT THE HYPE.</span>
-          </h1>
-          <p class="body-3 muted" style="max-width: 500px; margin-top: 22px;">
-            Every custom system follows a deterministic pipeline: ingest from existing channels, parse with AI, pause at a human gate, and sync to production. Click any node or preset to inspect the live trace.
-          </p>
-        </div>
-
-        <div class="ox-sim" data-pipeline-sim aria-label="Interactive workflow pipeline simulator">
-          <div class="ox-sim-top">
-            <span class="ox-live-dot" style="font-family: var(--font-mono); font-size: 11px;">PIPELINE SIMULATOR</span>
-            <div class="ox-sim-presets">
-              <button class="ox-sim-preset" type="button" data-sim-preset="order" aria-pressed="true">WhatsApp -&gt; ERP</button>
-              <button class="ox-sim-preset" type="button" data-sim-preset="invoice" aria-pressed="false">Vendor Invoice</button>
-              <button class="ox-sim-preset" type="button" data-sim-preset="triage" aria-pressed="false">Ops Triage</button>
-            </div>
-          </div>
-
-          <div class="ox-sim-nodes">
-            <button class="ox-sim-node" type="button" data-sim-step="0" aria-current="step">
-              <small>01</small>
-              <strong>Ingest</strong>
-              <span>Existing channels</span>
-            </button>
-            <button class="ox-sim-node" type="button" data-sim-step="1" aria-current="false">
-              <small>02</small>
-              <strong>AI Parse</strong>
-              <span>Structured extraction</span>
-            </button>
-            <button class="ox-sim-node" type="button" data-sim-step="2" aria-current="false">
-              <small>03</small>
-              <strong>Human Gate</strong>
-              <span>1-click approval</span>
-            </button>
-            <button class="ox-sim-node" type="button" data-sim-step="3" aria-current="false">
-              <small>04</small>
-              <strong>Sync</strong>
-              <span>Production ledger</span>
-            </button>
-          </div>
-
-          <div class="ox-sim-bus" aria-hidden="true"></div>
-
-          <div class="ox-sim-terminal">
-            <div class="ox-sim-terminal-meta">
-              <span>EXECUTION TRACE</span>
-              <em data-sim-latency>LATENCY 42ms</em>
-            </div>
-            <div data-sim-output>&gt; INGEST: WhatsApp msg #4912 ("Need 40 units SKU-B2, Jaipur depot") queued from webhook.</div>
-          </div>
-        </div>
+      <div class="wrap">
+        <span class="ox-eyebrow">{HOW WE SOLVE PROBLEMS}</span>
+        <h1 class="ox-heading" id="how-title" style="margin-top: 16px;">
+          START WITH THE CONSTRAINT.
+          <span>NOT THE TOOLING.</span>
+        </h1>
+        <p class="body-3 muted" style="max-width: 600px; margin-top: 22px;">
+          Difficult operational challenges fail when treated like off-the-shelf software installs. We trace the exact failure points, prove a working vertical slice first, and ship clean architecture around the tools you already run.
+        </p>
       </div>
     </section>
 
-    <section class="ox-section--light ox-pad" aria-labelledby="phases-title">
-      <div class="wrap">
-        <div class="ox-head">
-          <span class="ox-eyebrow">{DELIVERY PHASES}</span>
-          <h2 class="ox-heading" id="phases-title" style="margin-top: 14px;">
-            FOUR STEPS FROM
-            <span>BOTTLENECK TO PRODUCTION</span>
-          </h2>
+    <!-- Catchy Component: Scroll-Sticky Editorial Phase Spine -->
+    <section class="ox-section--light ox-pad" id="process-chapters" aria-labelledby="phases-title">
+      <div class="wrap ox-spine-grid" data-spine>
+        <div class="ox-spine-sticky">
+          <span class="ox-eyebrow" id="phases-title">{ENGINEERING SPINE}</span>
+          <div class="ox-spine-num" data-spine-num>01<span>.</span></div>
+          <p class="ox-spine-label" data-spine-label>Map the Constraint</p>
+          <p style="font-size: 14px; color: var(--ink-light-muted); max-width: 320px;">
+            Scroll through each stage to see how a complex technical problem moves from messy handoffs to dependable production code.
+          </p>
         </div>
 
-        <div class="ox-work-grid">
-          <article class="ox-proof-card" style="background: #f5f5f5;">
-            <span class="ox-eyebrow" style="color: var(--accent);">PHASE 01 / DISCOVERY</span>
-            <div>
-              <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.025em;">Map the Friction</h3>
-              <p style="margin-top: 10px; font-size: 14px; color: var(--ink-light-muted);">We shadow your team's current workflow end to end—cataloging APIs, inboxes, file shares, manual copy-paste steps, and edge-case rules.</p>
+        <div class="ox-spine-chapters">
+          <article class="ox-chapter is-active" data-phase-num="01" data-phase-label="Map the Constraint">
+            <small>PHASE 01 / DISCOVERY</small>
+            <h3>Trace every messy handoff and legacy edge case.</h3>
+            <p>Before writing code, we audit the actual systems in play: ERP exports, WhatsApp threads, email attachments, FTP shares, manual spreadsheets, and the decisions that break when volume spikes.</p>
+            <div class="ox-chapter-img">
+              <img src="/site/images/service-systems.jpg" alt="Modular hardware and architectural discovery" loading="lazy">
             </div>
           </article>
 
-          <article class="ox-proof-card" style="background: #f5f5f5;">
-            <span class="ox-eyebrow" style="color: var(--accent);">PHASE 02 / ARCHITECTURE</span>
-            <div>
-              <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.025em;">Design &amp; Prove</h3>
-              <p style="margin-top: 10px; font-size: 14px; color: var(--ink-light-muted);">Within two weeks we ship a working vertical slice connected to real tools and evaluated on historical data with clear accuracy benchmarks.</p>
+          <article class="ox-chapter" data-phase-num="02" data-phase-label="Prove the Slice">
+            <small>PHASE 02 / TWO-WEEK PROOF</small>
+            <h3>Ship a working vertical slice against real data.</h3>
+            <p>Instead of months of abstract slide decks, we wire one end-to-end slice to your real inputs within two weeks so your team sees accuracy, edge cases, and latency firsthand.</p>
+          </article>
+
+          <article class="ox-chapter" data-phase-num="03" data-phase-label="Connect &amp; Harden">
+            <small>PHASE 03 / SYSTEMS INTEGRATION</small>
+            <h3>Bridge existing software with deterministic guardrails.</h3>
+            <p>We connect your databases, APIs, and internal consoles behind idempotent queues, schema validation, and explicit human approval gates wherever mistakes carry real cost.</p>
+            <div class="ox-chapter-img">
+              <img src="/site/images/service-cloud.jpg" alt="Cross-system cloud and API bridge visual" loading="lazy">
             </div>
           </article>
 
-          <article class="ox-proof-card" style="background: #f5f5f5;">
-            <span class="ox-eyebrow" style="color: var(--accent);">PHASE 03 / BUILD &amp; INTEGRATE</span>
-            <div>
-              <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.025em;">Connect &amp; Harden</h3>
-              <p style="margin-top: 10px; font-size: 14px; color: var(--ink-light-muted);">We engineer the full system with role-based permissions, human approval checkpoints, automated retries, and structured audit logs.</p>
-            </div>
-          </article>
-
-          <article class="ox-proof-card" style="background: #f5f5f5;">
-            <span class="ox-eyebrow" style="color: var(--accent);">PHASE 04 / OPERATE</span>
-            <div>
-              <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.025em;">Deploy &amp; Iterate</h3>
-              <p style="margin-top: 10px; font-size: 14px; color: var(--ink-light-muted);">Launch with clean documentation, full IP handoff for custom builds, and optional ongoing monitoring and feature sprints.</p>
-            </div>
+          <article class="ox-chapter" data-phase-num="04" data-phase-label="Transfer &amp; Operate">
+            <small>PHASE 04 / PRODUCTION HANDOFF</small>
+            <h3>Full IP ownership, observability, and calm scaling.</h3>
+            <p>Every custom solution ships with clean documentation, audit logs, and full source-code ownership, backed by direct access to the engineers who architected it.</p>
           </article>
         </div>
       </div>
@@ -160,13 +115,13 @@
 
     <section class="ox-section--dark ox-pad" aria-labelledby="next-title">
       <div class="wrap" style="text-align: center; max-width: 720px;">
-        <span class="ox-eyebrow">{START SMALL}</span>
+        <span class="ox-eyebrow">{START WITH ONE BOTTLENECK}</span>
         <h2 class="ox-heading" id="next-title" style="margin-top: 14px;">
           BRING ONE
-          <span>WORKFLOW</span>
+          <span>HARD PROBLEM</span>
         </h2>
         <p class="body-3 muted" style="margin-top: 20px;">
-          Show us the recurring bottleneck slowing your team down. We will tell you honestly what should be automated, what should stay manual, and the leanest first build.
+          Show us the technical requirement or broken process slowing your team down. We will tell you plainly what is solvable, how we would architect it, and what the smallest first release looks like.
         </p>
         <div class="next-actions">
           <a class="ox-pill ox-pill--white" href="/contact?product=Workflow%20Sprint">Scope a 2-week sprint</a>
@@ -188,7 +143,7 @@
             </svg>
             <span>DOREFIN<span class="ox-brand-dot">.</span>AI</span>
           </a>
-          <p class="ox-footer-mission">Custom software, AI automation systems, and focused digital products engineered in Jaipur, India.</p>
+          <p class="ox-footer-mission">Technical problem-solving studio engineering custom software, complex integrations, and reliable AI systems in Jaipur, India.</p>
         </div>
         <nav class="ox-footer-col" aria-label="Footer navigation">
           <h2>Navigation</h2>
