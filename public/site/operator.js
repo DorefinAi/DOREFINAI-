@@ -503,7 +503,7 @@
     setActiveChapter(0);
   }
 
-  /* ---------- Contact form preselection & /api/contact submission ---------- */
+  /* ---------- Contact form preselection & Web3Forms submission ---------- */
   const form = document.getElementById("demo-form");
   if (!form) return;
 
@@ -581,19 +581,7 @@
       return;
     }
 
-    const endpoint = form.getAttribute("data-endpoint") || "/api/contact";
-    const interestMap = {
-      "Custom AI automation": "Custom AI automation",
-      "Custom software & APIs": "Custom AI automation",
-      "Workflow Sprint": "Custom AI automation",
-      "Custom System Build": "Custom AI automation",
-      "Dedicated Partner": "Custom AI automation",
-      "Vartmaan AI": "Vartmaan AI",
-      "Socia AI": "Socia AI",
-      "Both products": "Both",
-      "Not sure yet": "General Inquiry"
-    };
-
+    const endpoint = form.getAttribute("data-endpoint") || "https://api.web3forms.com/submit";
     const name = form.elements.name.value.trim();
     const email = form.elements.email.value.trim();
     const company = form.elements.org.value.trim();
@@ -607,13 +595,17 @@
       return;
     }
 
-    const localPayload = {
+    const payload = {
+      access_key: form.elements.access_key.value,
+      from_name: form.elements.from_name.value,
+      subject: `New Technical Brief: ${name} (${company})`,
+      replyto: email,
       name,
       email,
       company,
-      interest: interestMap[productValue] || "General Inquiry",
+      scope: productValue,
       message: `Scope: ${productValue}.\n\n${rawMsg}`,
-      website: form.elements.website ? form.elements.website.value : ""
+      botcheck: false
     };
 
     if (submitBtn) {
@@ -625,11 +617,11 @@
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(localPayload)
+        body: JSON.stringify(payload)
       });
       const body = await res.json().catch(() => ({}));
-      const ok = res.ok;
-      const errMsg = body.error || "";
+      const ok = res.ok && body.success === true;
+      const errMsg = body.message || body.error || "";
 
       if (ok) {
         form.reset();
