@@ -57,14 +57,61 @@
       <div class="ox-contact-band-bg" aria-hidden="true">
         <img src="/site/images/impact-monolith.jpg" alt="">
       </div>
-      <div class="wrap">
+      <div class="wrap ox-contact-grid">
+        <div class="ox-contact-stage">
+          <div>
+            <span class="ox-eyebrow" style="color: var(--accent);">{DIRECT ENGINEERING LINE}</span>
+            <h1 id="book-title" style="margin-top: 14px;">
+              LET'S BUILD
+              <span style="display: flex; align-items: center; gap: 0.22em;">
+                YOUR SYSTEM
+                <svg class="ox-asterisk" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <rect x="28" y="4" width="8" height="56" rx="2"/>
+                  <rect x="28" y="4" width="8" height="56" rx="2" transform="rotate(45 32 32)"/>
+                  <rect x="28" y="4" width="8" height="56" rx="2" transform="rotate(90 32 32)"/>
+                  <rect x="28" y="4" width="8" height="56" rx="2" transform="rotate(135 32 32)"/>
+                </svg>
+              </span>
+            </h1>
+            <p class="body-3 muted" style="margin-top: 18px; max-width: 440px;">
+              Pick a scope below or describe what slows your team down. No bots or sales scripts—you hear back directly from the architect.
+            </p>
+          </div>
+
+          <div class="ox-scope-preview" data-scope-preview>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+              <span class="ox-eyebrow">INTERACTIVE SCOPE PREVIEW</span>
+              <span class="ox-live-dot" style="font-family: var(--font-mono); font-size: 10px;">&lt; 24H REPLY</span>
+            </div>
+
+            <div class="ox-scope-chips">
+              <button class="ox-scope-chip" type="button" data-scope-chip="Custom AI automation" aria-pressed="true">Custom IT &amp; AI</button>
+              <button class="ox-scope-chip" type="button" data-scope-chip="Workflow Sprint" aria-pressed="false">2-Week Sprint</button>
+              <button class="ox-scope-chip" type="button" data-scope-chip="Custom System Build" aria-pressed="false">Full Build</button>
+              <button class="ox-scope-chip" type="button" data-scope-chip="Vartmaan AI" aria-pressed="false">Vartmaan AI</button>
+              <button class="ox-scope-chip" type="button" data-scope-chip="Socia AI" aria-pressed="false">Socia AI</button>
+            </div>
+
+            <strong style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em;" data-scope-title>Custom Software &amp; AI Integrations</strong>
+
+            <div class="ox-scope-stats">
+              <div>
+                <small>ESTIMATED KICKOFF / CADENCE</small>
+                <strong data-scope-time>2–4 weeks MVP</strong>
+              </div>
+              <div>
+                <small>PRIMARY DELIVERABLE</small>
+                <strong data-scope-deliverable>Bespoke APIs, UI console &amp; automated workflow</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="ox-contact-card">
-          <span class="ox-eyebrow" style="color: var(--accent);">BOOK AN ENGINEERING CALL</span>
-          <h1 id="book-title" style="margin-top: 12px; font-size: clamp(32px, 4vw, 48px); font-weight: 600; line-height: 0.98; letter-spacing: -0.04em; text-transform: uppercase;">
-            LET'S START A CONVERSATION
-          </h1>
+          <span class="ox-eyebrow" style="color: var(--accent);">PROJECT INTAKE</span>
+          <h2 style="margin-top: 10px;">START A CONVERSATION</h2>
           <p class="ox-contact-lead">
-            Tell us about your custom software project, system integration, or pilot interest in Vartmaan AI / Socia AI. We reply personally within 24 hours.
+            Tell us about your custom software project, system integration, or pilot interest.
           </p>
 
           <form class="ox-form" id="demo-form" novalidate data-endpoint="/api/contact">

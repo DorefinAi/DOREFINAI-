@@ -2057,3 +2057,459 @@ textarea.ox-input {
   0% { transform: translateX(-4%) scale(1); opacity: 0.85; }
   100% { transform: translateX(4%) scale(1.06); opacity: 1; }
 }
+
+/* ---------- Inner Page Signature Centerpieces ---------- */
+.ox-page-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .ox-page-split {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+}
+
+/* 1. /products — Interactive 3D System Stage */
+.ox-stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.ox-stage-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+  background: #0d0d0f;
+  color: var(--ink-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.ox-stage-tab:hover {
+  border-color: var(--line-dark-strong);
+  color: #ffffff;
+}
+
+.ox-stage-tab[aria-selected="true"] {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.ox-stage-tab span {
+  color: var(--accent);
+}
+
+.ox-stage-viewport {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid var(--line-dark-strong);
+  background: radial-gradient(circle at 22% 18%, rgba(72, 115, 164, 0.24), #0b0c0e 66%);
+  padding: 18px;
+  box-shadow: 0 36px 80px -28px rgba(0, 0, 0, 0.85);
+  transform: perspective(1100px) rotateY(calc(var(--tx, 0) * 5deg)) rotateX(calc(var(--ty, 0) * -5deg));
+  transition: transform 0.22s ease-out, border-color 0.3s ease;
+}
+
+.ox-stage-viewport:hover {
+  border-color: rgba(252, 81, 2, 0.55);
+}
+
+.ox-stage-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dark-muted);
+}
+
+.ox-live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--mint);
+}
+
+.ox-live-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: ox-pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes ox-pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+
+.ox-stage-media {
+  position: relative;
+  margin-top: 14px;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  background: #060607;
+}
+
+.ox-stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.25s ease, transform 0.6s var(--ease);
+}
+
+.ox-stage-viewport.is-swapping .ox-stage-media img {
+  opacity: 0.35;
+  transform: scale(0.98);
+}
+
+.ox-stage-hud {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.ox-stage-hud strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ox-stage-hud p {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--ink-dark-muted);
+}
+
+.ox-stage-badge {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(252, 81, 2, 0.45);
+  background: rgba(252, 81, 2, 0.1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #ffffff;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 2. /how-it-works — Interactive Live Pipeline Simulator */
+.ox-sim {
+  border-radius: 18px;
+  border: 1px solid var(--line-dark-strong);
+  background: #0b0c0e;
+  padding: 22px;
+  box-shadow: 0 36px 80px -28px rgba(0, 0, 0, 0.85);
+}
+
+.ox-sim-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.ox-sim-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ox-sim-preset {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ox-sim-preset[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.ox-sim-nodes {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 620px) {
+  .ox-sim-nodes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ox-sim-node {
+  position: relative;
+  text-align: left;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-dark);
+  background: #121316;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.ox-sim-node:hover {
+  border-color: var(--line-dark-strong);
+  transform: translateY(-2px);
+}
+
+.ox-sim-node[aria-current="step"] {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(252, 81, 2, 0.16), #141211);
+}
+
+.ox-sim-node small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.ox-sim-node strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ox-sim-node span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ink-dark-muted);
+}
+
+.ox-sim-bus {
+  margin-top: 16px;
+  height: 2px;
+  background: var(--line-dark);
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.ox-sim-bus::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), #ffffff);
+  animation: ox-bus-sweep 2.1s linear infinite;
+}
+
+@keyframes ox-bus-sweep {
+  to { left: 100%; }
+}
+
+.ox-sim-terminal {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-dark);
+  background: #060708;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ox-sim-terminal-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 10px;
+  color: var(--ink-dark-subtle);
+  text-transform: uppercase;
+}
+
+.ox-sim-terminal-meta em {
+  color: var(--mint);
+}
+
+/* 3. /about — Jaipur Studio Telemetry & Coordinates Card */
+.ox-coords-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line-dark-strong);
+  background: #0d0e11;
+  box-shadow: 0 36px 80px -28px rgba(0, 0, 0, 0.85);
+}
+
+.ox-coords-media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.ox-coords-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06);
+  animation: ox-hero-breathe 14s ease-in-out infinite alternate;
+}
+
+.ox-coords-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #0d0e11);
+}
+
+.ox-coords-body {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.ox-coords-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dark-muted);
+}
+
+.ox-coords-row strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 4. /contact — Split Studio Stage & Scope Preview */
+.ox-contact-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 60px);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .ox-contact-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.ox-contact-stage {
+  display: grid;
+  gap: 24px;
+  padding-top: 8px;
+}
+
+.ox-contact-stage h1 {
+  font-size: clamp(40px, 5.2vw, 72px);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.ox-scope-preview {
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--line-dark-strong);
+  background: rgba(13, 13, 16, 0.86);
+  backdrop-filter: blur(12px);
+  display: grid;
+  gap: 14px;
+}
+
+.ox-scope-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ox-scope-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ox-scope-chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.ox-scope-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.ox-scope-stats small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-dark-subtle);
+  text-transform: uppercase;
+}
+
+.ox-scope-stats strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ox-contact-grid .ox-contact-card {
+  margin-inline: 0;
+  max-width: none;
+}

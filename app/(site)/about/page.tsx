@@ -9,12 +9,40 @@ export default async function AboutPage() {
   return (
     <>
       <section className="section page-hero" aria-labelledby="about-title">
-        <div className="wrap">
-          <div className="section-head reveal">
-            <p className="eyebrow caption-3">About</p>
+        <div className="wrap ox-page-split">
+          <div className="section-head" style={{ marginBottom: 0 }}>
+            <p className="eyebrow caption-3">{"{ABOUT DOREFIN AI}"}</p>
             <h1 className="heading-2 m-heading-4" id="about-title">{about.header.heading}</h1>
             <p className="body-3 muted">{about.header.intro}</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 28 }}>
+              <a className="ox-pill ox-pill--white" href="/contact">Work with our engineers</a>
+              <a className="ox-pill ox-pill--ghost-dark" href="/products">Explore solutions</a>
+            </div>
           </div>
+
+          <aside className="ox-coords-card" aria-label="Jaipur engineering studio telemetry">
+            <div className="ox-coords-media">
+              <img src="/site/images/hero-studio.jpg" alt="Dorefin AI studio architectural prism" />
+            </div>
+            <div className="ox-coords-body">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+                <span className="ox-eyebrow" style={{ color: "var(--accent)" }}>JAIPUR STUDIO / HQ</span>
+                <span className="ox-live-dot" style={{ fontFamily: "var(--font-mono)", fontSize: 11 }}>PILOT SLOTS OPEN</span>
+              </div>
+              <div className="ox-coords-row">
+                <span>LOCAL STUDIO TIME</span>
+                <strong data-jaipur-clock>IST (UTC+05:30)</strong>
+              </div>
+              <div className="ox-coords-row">
+                <span>COORDINATES</span>
+                <strong>26.9124° N, 75.7873° E</strong>
+              </div>
+              <div className="ox-coords-row">
+                <span>LEGAL ENTITY</span>
+                <strong>CIN U62011RJ2026PTC118545</strong>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 

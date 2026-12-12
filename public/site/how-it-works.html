@@ -54,15 +54,61 @@
 
   <main id="main">
     <section class="page-hero ox-section--dark" aria-labelledby="how-title">
-      <div class="wrap">
-        <span class="ox-eyebrow">{HOW WE ENGINEER}</span>
-        <h1 class="ox-heading" id="how-title" style="margin-top: 16px;">
-          START WITH THE WORK.
-          <span>NOT THE HYPE.</span>
-        </h1>
-        <p class="body-3 muted" style="max-width: 640px; margin-top: 24px;">
-          Every custom software or AI engagement starts by tracing real bottlenecks, existing tools, and the decisions that must remain under human control.
-        </p>
+      <div class="wrap ox-page-split">
+        <div>
+          <span class="ox-eyebrow">{HOW WE ENGINEER}</span>
+          <h1 class="ox-heading" id="how-title" style="margin-top: 16px;">
+            START WITH THE WORK.
+            <span>NOT THE HYPE.</span>
+          </h1>
+          <p class="body-3 muted" style="max-width: 500px; margin-top: 22px;">
+            Every custom system follows a deterministic pipeline: ingest from existing channels, parse with AI, pause at a human gate, and sync to production. Click any node or preset to inspect the live trace.
+          </p>
+        </div>
+
+        <div class="ox-sim" data-pipeline-sim aria-label="Interactive workflow pipeline simulator">
+          <div class="ox-sim-top">
+            <span class="ox-live-dot" style="font-family: var(--font-mono); font-size: 11px;">PIPELINE SIMULATOR</span>
+            <div class="ox-sim-presets">
+              <button class="ox-sim-preset" type="button" data-sim-preset="order" aria-pressed="true">WhatsApp -&gt; ERP</button>
+              <button class="ox-sim-preset" type="button" data-sim-preset="wire" aria-pressed="false">Breaking Wire</button>
+              <button class="ox-sim-preset" type="button" data-sim-preset="invoice" aria-pressed="false">Vendor Invoice</button>
+            </div>
+          </div>
+
+          <div class="ox-sim-nodes">
+            <button class="ox-sim-node" type="button" data-sim-step="0" aria-current="step">
+              <small>01</small>
+              <strong>Ingest</strong>
+              <span>Existing channels</span>
+            </button>
+            <button class="ox-sim-node" type="button" data-sim-step="1" aria-current="false">
+              <small>02</small>
+              <strong>AI Parse</strong>
+              <span>Structured extraction</span>
+            </button>
+            <button class="ox-sim-node" type="button" data-sim-step="2" aria-current="false">
+              <small>03</small>
+              <strong>Human Gate</strong>
+              <span>1-click approval</span>
+            </button>
+            <button class="ox-sim-node" type="button" data-sim-step="3" aria-current="false">
+              <small>04</small>
+              <strong>Sync</strong>
+              <span>Production ledger</span>
+            </button>
+          </div>
+
+          <div class="ox-sim-bus" aria-hidden="true"></div>
+
+          <div class="ox-sim-terminal">
+            <div class="ox-sim-terminal-meta">
+              <span>EXECUTION TRACE</span>
+              <em data-sim-latency>LATENCY 42ms</em>
+            </div>
+            <div data-sim-output>&gt; INGEST: WhatsApp msg #4912 ("Need 40 units SKU-B2, Jaipur depot") queued from webhook.</div>
+          </div>
+        </div>
       </div>
     </section>
 

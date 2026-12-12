@@ -394,6 +394,235 @@
     });
   }
 
+  /* ---------- 1. /products — Interactive 3D System Stage ---------- */
+  const stage = document.querySelector("[data-system-stage]");
+  if (stage) {
+    const views = {
+      custom: {
+        route: "dorefin / core / custom-api-bus",
+        img: "/site/images/service-systems.jpg",
+        alt: "Custom enterprise hardware & API orchestration module",
+        title: "Custom Software & API Integrations",
+        desc: "Bespoke web consoles, ERP/CRM bridges, and automated internal pipelines built around your exact rules.",
+        badge: "100% IP OWNERSHIP"
+      },
+      vartmaan: {
+        route: "vartmaan / assignment-desk / live",
+        img: "/site/screens/vartmaan-overview.webp",
+        alt: "Vartmaan AI newsroom assignment desk console",
+        title: "Vartmaan AI — Newsroom Engine",
+        desc: "WhatsApp, Outlook, FTP footage & Octopus RSS unified into structured drafts for human editors.",
+        badge: "PRERELEASE PILOT"
+      },
+      socia: {
+        route: "socia / publishing-studio / multi-channel",
+        img: "/site/screens/socia-dashboard.webp",
+        alt: "Socia AI publishing analytics dashboard",
+        title: "Socia AI — Publishing Automation",
+        desc: "Adapt approved stories once for X, Instagram, Facebook & YouTube with scheduled throughput analytics.",
+        badge: "4 CHANNELS UNIFIED"
+      }
+    };
+
+    const viewport = stage.querySelector("[data-stage-viewport]");
+    const routeEl = stage.querySelector("[data-stage-route]");
+    const imgEl = stage.querySelector("[data-stage-img]");
+    const titleEl = stage.querySelector("[data-stage-title]");
+    const descEl = stage.querySelector("[data-stage-desc]");
+    const badgeEl = stage.querySelector("[data-stage-badge]");
+    const tabBtns = Array.from(stage.querySelectorAll("[data-stage-key]"));
+
+    if (viewport) {
+      viewport.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = viewport.getBoundingClientRect();
+        viewport.style.setProperty("--tx", (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
+        viewport.style.setProperty("--ty", (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
+      });
+      viewport.addEventListener("pointerleave", () => {
+        viewport.style.setProperty("--tx", "0");
+        viewport.style.setProperty("--ty", "0");
+      });
+    }
+
+    const switchStage = (key) => {
+      const v = views[key];
+      if (!v) return;
+      tabBtns.forEach((b) => b.setAttribute("aria-selected", b.getAttribute("data-stage-key") === key ? "true" : "false"));
+      if (viewport) viewport.classList.add("is-swapping");
+      setTimeout(() => {
+        if (routeEl) routeEl.textContent = v.route;
+        if (imgEl) { imgEl.src = v.img; imgEl.alt = v.alt; }
+        if (titleEl) titleEl.textContent = v.title;
+        if (descEl) descEl.textContent = v.desc;
+        if (badgeEl) badgeEl.textContent = v.badge;
+        if (viewport) viewport.classList.remove("is-swapping");
+      }, 140);
+    };
+
+    tabBtns.forEach((btn) => btn.addEventListener("click", () => switchStage(btn.getAttribute("data-stage-key"))));
+  }
+
+  /* ---------- 2. /how-it-works — Interactive Live Pipeline Simulator ---------- */
+  const sim = document.querySelector("[data-pipeline-sim]");
+  if (sim) {
+    const presets = {
+      order: {
+        label: "WhatsApp -> ERP",
+        steps: [
+          { latency: "42ms", log: '> INGEST: WhatsApp msg #4912 ("Need 40 units SKU-B2, Jaipur depot") queued from webhook.' },
+          { latency: "280ms", log: '> AI PARSE: Extracted { sku: "SKU-B2", qty: 40, branch: "JPR-02", confidence: 0.97 }.' },
+          { latency: "WAIT", log: '> HUMAN GATE: Stock alert flagged on Ops Console — awaiting 1-click supervisor approval.' },
+          { latency: "115ms", log: '> ERP SYNC: Approved by Ops Lead -> Sales Order #SO-8841 committed to PostgreSQL & Tally.' }
+        ]
+      },
+      wire: {
+        label: "Breaking Wire",
+        steps: [
+          { latency: "65ms", log: '> INGEST: Reporter video clip (FTP) + Hindi voice note (WhatsApp) matched via timestamp & beat.' },
+          { latency: "340ms", log: '> AI DRAFT: Generated headline, 3-bullet summary, and district tag [JPR · INFRASTRUCTURE].' },
+          { latency: "WAIT", log: '> HUMAN GATE: Held in Vartmaan Assignment Queue — editor reviewing facts & footage cut.' },
+          { latency: "90ms", log: '> PUBLISH SYNC: Approved by Desk Chief -> pushed to broadcast rundown & Socia AI queue.' }
+        ]
+      },
+      invoice: {
+        label: "Vendor Invoice",
+        steps: [
+          { latency: "55ms", log: '> INGEST: PDF attachment pulled from accounts@ mailbox via Microsoft Graph listener.' },
+          { latency: "310ms", log: '> AI EXTRACT: Matched GSTIN, PO #2026-19, 4 line items, tax total ₹1,42,800 (0.98 conf).' },
+          { latency: "WAIT", log: '> HUMAN GATE: ₹4,200 variance vs PO flagged -> routed to Finance Manager for sign-off.' },
+          { latency: "110ms", log: '> LEDGER SYNC: Approved -> posted to accounting ledger with immutable audit trail attached.' }
+        ]
+      }
+    };
+
+    const presetBtns = Array.from(sim.querySelectorAll("[data-sim-preset]"));
+    const nodeBtns = Array.from(sim.querySelectorAll("[data-sim-step]"));
+    const latencyEl = sim.querySelector("[data-sim-latency]");
+    const outputEl = sim.querySelector("[data-sim-output]");
+
+    let activePreset = "order";
+    let activeStep = 0;
+    let manual = false;
+
+    const renderSim = () => {
+      const data = presets[activePreset] || presets.order;
+      const stepData = data.steps[activeStep] || data.steps[0];
+      presetBtns.forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-sim-preset") === activePreset ? "true" : "false"));
+      nodeBtns.forEach((b, i) => b.setAttribute("aria-current", i === activeStep ? "step" : "false"));
+      if (latencyEl) latencyEl.textContent = stepData.latency === "WAIT" ? "HUMAN APPROVAL PAUSE" : `LATENCY ${stepData.latency}`;
+      if (outputEl) outputEl.textContent = stepData.log;
+    };
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePreset = btn.getAttribute("data-sim-preset") || "order";
+        activeStep = 0;
+        manual = true;
+        renderSim();
+      });
+    });
+
+    nodeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeStep = Number(btn.getAttribute("data-sim-step")) || 0;
+        manual = true;
+        renderSim();
+      });
+    });
+
+    renderSim();
+    setInterval(() => {
+      if (manual || document.hidden) return;
+      activeStep = (activeStep + 1) % 4;
+      renderSim();
+    }, 2400);
+  }
+
+  /* ---------- 3. /about — Live Jaipur Studio IST Clock ---------- */
+  const clockEl = document.querySelector("[data-jaipur-clock]");
+  if (clockEl) {
+    const tickClock = () => {
+      try {
+        clockEl.textContent = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).format(new Date()) + " IST";
+      } catch {
+        clockEl.textContent = "UTC+05:30 IST";
+      }
+    };
+    tickClock();
+    setInterval(tickClock, 1000);
+  }
+
+  /* ---------- 4. /contact — Interactive Scope Preview ---------- */
+  const scopePreview = document.querySelector("[data-scope-preview]");
+  if (scopePreview) {
+    const scopes = {
+      "Custom AI automation": {
+        title: "Custom Software & AI Integrations",
+        timeline: "2–4 weeks MVP",
+        deliverable: "Bespoke APIs, UI console & automated workflow"
+      },
+      "Workflow Sprint": {
+        title: "2-Week Workflow Proof Sprint",
+        timeline: "14 days fixed",
+        deliverable: "Audit + working prototype on your live tools"
+      },
+      "Custom System Build": {
+        title: "End-to-End Production System",
+        timeline: "4–6 weeks",
+        deliverable: "Full-stack app, ERP/CRM bridges & 100% IP"
+      },
+      "Dedicated Partner": {
+        title: "Ongoing Engineering Retainer",
+        timeline: "Weekly releases",
+        deliverable: "Continuous modules, AI tuning & SLA support"
+      },
+      "Vartmaan AI": {
+        title: "Vartmaan AI Newsroom Pilot",
+        timeline: "1 week setup",
+        deliverable: "WhatsApp/FTP/RSS intake + editor draft desk"
+      },
+      "Socia AI": {
+        title: "Socia AI Publishing Pilot",
+        timeline: "1 week setup",
+        deliverable: "X, IG, FB & YouTube adaptation + analytics"
+      }
+    };
+
+    const titleEl = scopePreview.querySelector("[data-scope-title]");
+    const timeEl = scopePreview.querySelector("[data-scope-time]");
+    const delivEl = scopePreview.querySelector("[data-scope-deliverable]");
+    const chips = Array.from(scopePreview.querySelectorAll("[data-scope-chip]"));
+    const selectEl = document.getElementById("f-product");
+
+    const syncScope = (val) => {
+      const info = scopes[val] || scopes["Custom AI automation"];
+      if (titleEl) titleEl.textContent = info.title;
+      if (timeEl) timeEl.textContent = info.timeline;
+      if (delivEl) delivEl.textContent = info.deliverable;
+      chips.forEach((c) => c.setAttribute("aria-pressed", c.getAttribute("data-scope-chip") === val ? "true" : "false"));
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = chip.getAttribute("data-scope-chip");
+        if (selectEl && val) selectEl.value = val;
+        syncScope(val);
+      });
+    });
+
+    if (selectEl) {
+      selectEl.addEventListener("change", () => syncScope(selectEl.value));
+      syncScope(selectEl.value);
+    }
+  }
+
   /* ---------- Contact form preselection & /api/contact submission ---------- */
   const form = document.getElementById("demo-form");
   if (!form) return;
