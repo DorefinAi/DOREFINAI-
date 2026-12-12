@@ -582,6 +582,8 @@
     }
 
     const endpoint = form.getAttribute("data-endpoint") || "/api/contact";
+    const web3Endpoint = form.getAttribute("data-web3forms") || form.getAttribute("action") || "https://api.web3forms.com/submit";
+    const accessKey = form.elements.access_key ? form.elements.access_key.value.trim() : "";
     const interestMap = {
       "Custom AI automation": "Custom AI automation",
       "Custom software & APIs": "Custom AI automation",
@@ -594,12 +596,23 @@
       "Not sure yet": "General Inquiry"
     };
 
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    const company = form.elements.org.value.trim();
     const productValue = form.elements.product ? form.elements.product.value : "Custom AI automation";
     const rawMsg = form.elements.message ? form.elements.message.value.trim() : "";
-    const payload = {
-      name: form.elements.name.value.trim(),
-      email: form.elements.email.value.trim(),
-      company: form.elements.org.value.trim(),
+    const botTrap = (form.elements.website && form.elements.website.value) || (form.elements.botcheck && form.elements.botcheck.checked);
+
+    if (botTrap) {
+      form.reset();
+      showStatus("Message received. We reply personally within 24 hours.", false);
+      return;
+    }
+
+    const localPayload = {
+      name,
+      email,
+      company,
       interest: interestMap[productValue] || "General Inquiry",
       message: `Scope: ${productValue}.\n\n${rawMsg}`,
       website: form.elements.website ? form.elements.website.value : ""
@@ -611,17 +624,55 @@
     }
 
     try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (res.ok) {
+      let ok = false;
+      let errMsg = "";
+
+      if (accessKey) {
+        const web3Payload = {
+          access_key: accessKey,
+          from_name: "Dorefin AI Website",
+          subject: `New Technical Brief: ${name} (${company})`,
+          replyto: email,
+          name,
+          email,
+          company,
+          scope: productValue,
+          message: rawMsg,
+          botcheck: false
+        };
+
+        const [web3Res] = await Promise.all([
+          fetch(web3Endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(web3Payload)
+          }),
+          fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(localPayload)
+          }).catch(() => null)
+        ]);
+
+        const web3Body = await web3Res.json().catch(() => ({}));
+        ok = web3Res.ok && web3Body.success !== false;
+        if (!ok) errMsg = web3Body.message || "";
+      } else {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(localPayload)
+        });
+        const body = await res.json().catch(() => ({}));
+        ok = res.ok;
+        if (!ok) errMsg = body.error || "";
+      }
+
+      if (ok) {
         form.reset();
         showStatus("Message received. We reply personally within 24 hours.", false);
       } else {
-        const body = await res.json().catch(() => ({}));
-        showStatus(body.error || "Could not send message. Try emailing arathore@dorefinai.com.", true);
+        showStatus(errMsg || "Could not send message. Try emailing arathore@dorefinai.com.", true);
       }
     } catch {
       showStatus("Network error. Check your connection or email arathore@dorefinai.com.", true);
