@@ -1058,7 +1058,7 @@ button, input, select, textarea {
   color: var(--accent);
 }
 
-.ox-metric span {
+.ox-metric > span {
   display: block;
   margin-top: 12px;
   font-size: 14px;
@@ -1985,7 +1985,7 @@ textarea.ox-input {
 .ox-odo {
   display: inline-flex;
   align-items: baseline;
-  line-height: 0.95;
+  line-height: 1;
 }
 
 .ox-odo-slot {
@@ -2006,8 +2006,8 @@ textarea.ox-input {
 .ox-odo-reel span {
   display: block;
   height: 1em;
-  line-height: 0.95;
-  margin-top: 0;
+  line-height: 1;
+  margin: 0;
   font-size: inherit;
   color: inherit;
 }
@@ -2056,11 +2056,4 @@ textarea.ox-input {
 @keyframes ox-aura-drift {
   0% { transform: translateX(-4%) scale(1); opacity: 0.85; }
   100% { transform: translateX(4%) scale(1.06); opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ox-reveal { opacity: 1; transform: none; transition: none; }
-  .ox-hero-line > span, .ox-hero-sub, .ox-hero-media img, .ox-marquee-track, .ox-footer::before { animation: none; }
-  .ox-bars i { transform: scaleY(1); transition: none; }
-  .ox-odo-reel { transition: none; transform: translateY(calc(var(--digit, 0) * -10%)); }
 }

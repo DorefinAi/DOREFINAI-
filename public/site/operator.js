@@ -1,8 +1,6 @@
 (() => {
   "use strict";
 
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-
   /* ---------- Sticky nav scroll state ---------- */
   const nav = document.querySelector(".ox-nav");
   if (nav) {
@@ -39,7 +37,7 @@
   /* ---------- Hero mouse parallax ---------- */
   const hero = document.querySelector(".ox-hero");
   const heroImg = document.querySelector(".ox-hero-media img");
-  if (hero && heroImg && !reduced.matches) {
+  if (hero && heroImg) {
     hero.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
       const rect = hero.getBoundingClientRect();
@@ -65,10 +63,6 @@
     let idx = 0;
 
     const scrambleTo = (target) => {
-      if (reduced.matches) {
-        cycler.textContent = target;
-        return;
-      }
       cycler.classList.add("is-scrambling");
       let frame = 0;
       const total = 15;
@@ -89,7 +83,7 @@
       }, 34);
     };
 
-    if (words.length > 1 && !reduced.matches) {
+    if (words.length > 1) {
       const advance = () => {
         if (document.hidden) return;
         idx = (idx + 1) % words.length;
@@ -121,10 +115,6 @@
     let raf = 0;
     const paint = () => {
       raf = 0;
-      if (reduced.matches) {
-        spans.forEach((s) => s.classList.add("is-lit"));
-        return;
-      }
       const rect = statement.getBoundingClientRect();
       const vh = window.innerHeight;
       const start = vh * 0.9;
@@ -140,7 +130,6 @@
 
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
-    reduced.addEventListener("change", paint);
     paint();
   }
 
@@ -212,7 +201,7 @@
 
   const animateCountUp = (el) => {
     const target = parseFloat(el.getAttribute("data-countup") || "0");
-    if (!target || reduced.matches) return;
+    if (!target) return;
     const suffix = el.getAttribute("data-suffix") || "%";
     const start = performance.now();
     const dur = 1200;
@@ -227,7 +216,7 @@
     requestAnimationFrame(step);
   };
 
-  if ("IntersectionObserver" in window && !reduced.matches) {
+  if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -244,23 +233,25 @@
 
   /* ---------- Live pipeline chip pulse in {WHY DOREFIN} ---------- */
   const bentoDiagrams = document.querySelectorAll(".ox-bento-diagram");
-  if (bentoDiagrams.length && !reduced.matches) {
+  if (bentoDiagrams.length) {
     let step = 0;
-    setInterval(() => {
+    const pulse = () => {
       if (document.hidden) return;
       bentoDiagrams.forEach((diagram) => {
         const rows = Array.from(diagram.querySelectorAll(".ox-bento-chip-row"));
         rows.forEach((row, i) => row.classList.toggle("is-pulse", i === step % rows.length));
       });
       step++;
-    }, 1250);
+    };
+    pulse();
+    setInterval(pulse, 1250);
   }
 
   /* ---------- Sticky service card stack depth + impact parallax ---------- */
   const serviceCards = Array.from(document.querySelectorAll(".ox-service-card"));
   const impactSection = document.querySelector(".ox-impact");
 
-  if (!reduced.matches && (serviceCards.length > 1 || impactSection)) {
+  if (serviceCards.length > 1 || impactSection) {
     let scrollRaf = 0;
     const updateScrollFx = () => {
       scrollRaf = 0;
@@ -347,7 +338,7 @@
         roleEl.textContent = item.role;
         dots.forEach((dot, i) => dot.setAttribute("aria-current", i === active ? "true" : "false"));
         carousel.classList.remove("is-swapping");
-      }, reduced.matches ? 0 : 180);
+      }, 180);
     };
 
     carousel.addEventListener("pointerenter", () => { paused = true; });
@@ -362,11 +353,9 @@
       show(active + 1);
     });
 
-    if (!reduced.matches) {
-      setInterval(() => {
-        if (!paused && !document.hidden) show(active + 1);
-      }, 5200);
-    }
+    setInterval(() => {
+      if (!paused && !document.hidden) show(active + 1);
+    }, 5200);
   }
 
   /* ---------- Product screenshot tabs (/products) ---------- */
