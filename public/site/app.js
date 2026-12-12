@@ -561,6 +561,7 @@
 
   var status = form.querySelector(".form-status");
   var submit = form.querySelector('button[type="submit"]');
+  var submitLabel = submit.firstChild.textContent;
 
   function showStatus(message, isError) {
     status.hidden = false;
@@ -572,7 +573,7 @@
   function setLoading(on) {
     submit.disabled = on;
     submit.setAttribute("data-loading", String(on));
-    submit.firstChild.textContent = on ? "Sending request " : "Book a demo call ";
+    submit.firstChild.textContent = on ? "Sending request " : submitLabel;
   }
 
   form.addEventListener("submit", function (e) {

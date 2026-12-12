@@ -1,212 +1,177 @@
 <!doctype html>
-<html lang="en-IN" data-theme="dark" data-style="mono">
+<html lang="en-IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How it works | Dorefin AI</title>
-  <meta name="description" content="How Dorefin maps, builds and operates AI automation systems around your existing business workflow, with people in control.">
+  <title>Engineering Process | Dorefin AI</title>
+  <meta name="description" content="How Dorefin AI scopes, architects, integrates, and operates custom IT systems and AI workflows without disrupting your existing stack.">
   <link rel="canonical" href="https://dorefinai.com/how-it-works">
   <meta name="theme-color" content="#000000">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Dorefin AI">
-  <meta property="og:locale" content="en_IN">
-  <meta property="og:url" content="https://dorefinai.com/how-it-works">
-  <meta property="og:title" content="How it works | Dorefin AI">
-  <meta property="og:description" content="From reporter file to published post: connect your sources, Vartmaan AI drafts and an editor approves, then Socia AI publishes to every platform.">
-  <meta property="og:image" content="https://dorefinai.com/opengraph-image">
-  <meta property="og:image:alt" content="Dorefin AI: AI products for newsrooms and digital teams">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How it works | Dorefin AI">
-  <meta name="twitter:description" content="From reporter file to published post: connect your sources, Vartmaan AI drafts and an editor approves, then Socia AI publishes to every platform.">
-  <meta name="twitter:image" content="https://dorefinai.com/opengraph-image">
-
   <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="/site/styles.css">
-  <script>
-    (function () {
-      var d = document.documentElement;
-      d.classList.add("js");
-      try {
-        var t = localStorage.getItem("dorefin-theme");
-        if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://dorefinai.com/#org",
-        "name": "Dorefin AI",
-        "legalName": "Dorefin AI Technologies Pvt Ltd",
-        "url": "https://dorefinai.com/",
-        "email": "arathore@dorefinai.com",
-        "telephone": "+91 9019193141",
-        "foundingDate": "2026",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "LIC Towers, Sector 2, Vidhyadhar Nagar",
-          "addressLocality": "Jaipur",
-          "addressRegion": "Rajasthan",
-          "postalCode": "302019",
-          "addressCountry": "IN"
-        },
-        "founder": {
-          "@type": "Person",
-          "name": "Aditya Rathore",
-          "jobTitle": "Founder",
-          "sameAs": "https://www.linkedin.com/in/aditya-rathore-2a0902171"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/company/dorefin-ai/"
-        ]
-      }
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="/site/operator.css">
 </head>
 <body>
-  <a class="skip-link button-sm" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Navigation: same on every page. The Next.js pages (about, privacy, terms) use components/site/Chrome.tsx. -->
-  <nav class="nav" aria-label="Main">
-    <a class="brand title-3" href="/" aria-label="Dorefin AI home">
-      <svg class="brand-mark" viewBox="0 0 155 110" fill="none" aria-hidden="true"><circle cx="75" cy="55" r="47" stroke="currentColor" stroke-width="15"/><rect x="4" y="47" width="56" height="16" fill="currentColor"/><rect x="91" y="47" width="60" height="16" fill="currentColor"/></svg>
-      <span class="brand-name">Dorefin AI</span>
+  <nav class="ox-nav" aria-label="Main">
+    <a class="ox-brand" href="/" aria-label="Dorefin AI home">
+      <svg class="ox-brand-mark" viewBox="0 0 155 110" fill="none" aria-hidden="true">
+        <circle cx="75" cy="55" r="47" stroke="currentColor" stroke-width="15"/>
+        <rect x="4" y="47" width="56" height="16" fill="currentColor"/>
+        <rect x="91" y="47" width="60" height="16" fill="currentColor"/>
+      </svg>
+      <span>DOREFIN<span class="ox-brand-dot">.</span>AI</span>
     </a>
-    <div class="nav-links">
-      <a class="title-4" href="/products">Products</a>
-      <a class="title-4" href="/how-it-works" aria-current="page">How it works</a>
-      <a class="title-4" href="/about">About</a>
-      <a class="title-4" href="/contact">Contact</a>
+    <div class="ox-nav-links">
+      <a href="/">Home <sup>01</sup></a>
+      <a href="/products">Solutions <sup>02</sup></a>
+      <a href="/how-it-works" aria-current="page">Process <sup>03</sup></a>
+      <a href="/about">About <sup>04</sup></a>
     </div>
-    <div class="nav-actions">
-      <button class="btn btn--icon" type="button" data-theme-cycle aria-label="Theme: Dark. Switch to Light" title="Theme: Dark. Switch to Light">
-        <i class="ph ph-moon" aria-hidden="true"></i>
-      </button>
-      <a class="btn btn--primary button-sm" href="/contact">Book a demo</a>
-      <button class="btn btn--icon menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <div class="ox-nav-actions">
+      <a class="ox-pill ox-pill--white ox-nav-cta" href="/contact">Contact us</a>
+      <button class="ox-menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span class="bar" aria-hidden="true"></span>
         <span class="bar" aria-hidden="true"></span>
       </button>
     </div>
   </nav>
 
-  <!-- Mobile menu -->
-  <div class="menu" id="menu" data-open="false" inert>
-    <ul class="menu-links">
-      <li class="menu-item" style="--d:0ms"><a class="heading-5" href="/products">Products</a></li>
-      <li class="menu-item" style="--d:60ms"><a class="heading-5" href="/how-it-works" aria-current="page">How it works</a></li>
-      <li class="menu-item" style="--d:120ms"><a class="heading-5" href="/about">About</a></li>
-      <li class="menu-item" style="--d:180ms"><a class="heading-5" href="/contact">Contact</a></li>
+  <div class="ox-drawer" id="menu" data-open="false" inert>
+    <ul class="ox-drawer-links">
+      <li><a href="/">Home <span>01</span></a></li>
+      <li><a href="/products">Solutions <span>02</span></a></li>
+      <li><a href="/how-it-works" aria-current="page">Process <span>03</span></a></li>
+      <li><a href="/about">About <span>04</span></a></li>
+      <li><a href="/contact">Contact <span>05</span></a></li>
     </ul>
+    <a class="ox-pill ox-pill--white" href="/contact">Book an engineering call</a>
   </div>
 
   <main id="main">
-    <!-- 6. How it works -->
-    <section class="section page-hero" id="how" aria-labelledby="how-title">
+    <section class="page-hero ox-section--dark" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow caption-3">How it works</p>
-          <h1 class="heading-2 m-heading-4" id="how-title">From messy workflow to reliable system.</h1>
-          <p class="body-3 muted">We start with the work, not the model. Every engagement is designed around measurable friction, the tools you already use and the decisions that must stay human.</p>
-        </div>
-        <ol class="steps">
-          <li class="card step reveal">
-            <div class="mini" aria-hidden="true">
-              <div class="mini-row"><i class="ph ph-chats"></i><span class="body-6">Inputs and handoffs</span><span class="toggle is-on"></span></div>
-              <div class="mini-row"><i class="ph ph-app-window"></i><span class="body-6">Existing business tools</span><span class="toggle is-on"></span></div>
-              <div class="mini-row"><i class="ph ph-user-focus"></i><span class="body-6">Human decisions</span><span class="toggle is-on"></span></div>
-            </div>
-            <p class="step-index caption-3 subtle">01</p>
-            <h3 class="heading-6">Map the work</h3>
-            <p class="body-3 muted">We follow one workflow end to end, find the delays and define the outcome, owner and safeguards before anything is built.</p>
-          </li>
-          <li class="card step reveal">
-            <div class="mini" aria-hidden="true">
-              <div class="mini-log caption-2"><i class="ph ph-check"></i>Systems connected</div>
-              <div class="mini-log caption-2"><i class="ph ph-check"></i>AI action prepared</div>
-              <div class="mini-log caption-2"><i class="ph ph-user"></i>Approval required <span class="chip chip--plain caption-3">Your team</span></div>
-            </div>
-            <p class="step-index caption-3 subtle">02</p>
-            <h3 class="heading-6">Build and prove</h3>
-            <p class="body-3 muted">We connect the minimum set of tools, test the flow on real cases and place approvals where errors would cost time, trust or money.</p>
-          </li>
-          <li class="card step reveal">
-            <div class="mini mini--scale" aria-hidden="true">
-              <span class="mini-story caption-4">1 proven workflow</span>
-              <i class="ph ph-arrow-down subtle"></i>
-              <div class="mini-icons"><i class="ph ph-envelope"></i><i class="ph ph-database"></i><i class="ph ph-file-text"></i><i class="ph ph-chart-line"></i><i class="ph ph-users"></i></div>
-            </div>
-            <p class="step-index caption-3 subtle">03</p>
-            <h3 class="heading-6">Operate and improve</h3>
-            <p class="body-3 muted">We launch with monitoring, clear ownership and a feedback loop. As the workflow changes, the system changes with it.</p>
-          </li>
-        </ol>
+        <span class="ox-eyebrow">{HOW WE ENGINEER}</span>
+        <h1 class="ox-heading" id="how-title" style="margin-top: 16px;">
+          START WITH THE WORK.
+          <span>NOT THE HYPE.</span>
+        </h1>
+        <p class="body-3 muted" style="max-width: 640px; margin-top: 24px;">
+          Every custom software or AI engagement starts by tracing real bottlenecks, existing tools, and the decisions that must remain under human control.
+        </p>
       </div>
     </section>
 
-    <!-- Next step -->
-    <section class="section" aria-labelledby="next-title">
+    <section class="ox-section--light ox-pad" aria-labelledby="phases-title">
       <div class="wrap">
-        <div class="section-head section-head--center reveal">
-          <h2 class="heading-3 m-heading-4" id="next-title">Start with one workflow.</h2>
-          <p class="body-3 muted">Show us the recurring process your team wants off its plate. We will map what can be automated, what must stay human and the smallest useful first release.</p>
-          <div class="next-actions">
-            <a class="btn btn--primary button-md" href="/contact">Map my workflow</a>
-            <a class="text-link button-sm" href="/products">See the products</a>
-          </div>
+        <div class="ox-head">
+          <span class="ox-eyebrow">{DELIVERY PHASES}</span>
+          <h2 class="ox-heading" id="phases-title" style="margin-top: 14px;">
+            FOUR STEPS FROM
+            <span>BOTTLENECK TO PRODUCTION</span>
+          </h2>
+        </div>
+
+        <div class="ox-work-grid">
+          <article class="ox-proof-card" style="background: #f5f5f5;">
+            <span class="ox-eyebrow" style="color: var(--accent);">PHASE 01 / DISCOVERY</span>
+            <div>
+              <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.025em;">Map the Friction</h3>
+              <p style="margin-top: 10px; font-size: 14px; color: var(--ink-light-muted);">We shadow your team's current workflow end to end—cataloging APIs, inboxes, file shares, manual copy-paste steps, and edge-case rules.</p>
+            </div>
+          </article>
+
+          <article class="ox-proof-card" style="background: #f5f5f5;">
+            <span class="ox-eyebrow" style="color: var(--accent);">PHASE 02 / ARCHITECTURE</span>
+            <div>
+              <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.025em;">Design &amp; Prove</h3>
+              <p style="margin-top: 10px; font-size: 14px; color: var(--ink-light-muted);">Within two weeks we ship a working vertical slice connected to real tools and evaluated on historical data with clear accuracy benchmarks.</p>
+            </div>
+          </article>
+
+          <article class="ox-proof-card" style="background: #f5f5f5;">
+            <span class="ox-eyebrow" style="color: var(--accent);">PHASE 03 / BUILD &amp; INTEGRATE</span>
+            <div>
+              <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.025em;">Connect &amp; Harden</h3>
+              <p style="margin-top: 10px; font-size: 14px; color: var(--ink-light-muted);">We engineer the full system with role-based permissions, human approval checkpoints, automated retries, and structured audit logs.</p>
+            </div>
+          </article>
+
+          <article class="ox-proof-card" style="background: #f5f5f5;">
+            <span class="ox-eyebrow" style="color: var(--accent);">PHASE 04 / OPERATE</span>
+            <div>
+              <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.025em;">Deploy &amp; Iterate</h3>
+              <p style="margin-top: 10px; font-size: 14px; color: var(--ink-light-muted);">Launch with clean documentation, full IP handoff for custom builds, and optional ongoing monitoring and feature sprints.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <section class="ox-section--dark ox-pad" aria-labelledby="next-title">
+      <div class="wrap" style="text-align: center; max-width: 720px;">
+        <span class="ox-eyebrow">{START SMALL}</span>
+        <h2 class="ox-heading" id="next-title" style="margin-top: 14px;">
+          BRING ONE
+          <span>WORKFLOW</span>
+        </h2>
+        <p class="body-3 muted" style="margin-top: 20px;">
+          Show us the recurring bottleneck slowing your team down. We will tell you honestly what should be automated, what should stay manual, and the leanest first build.
+        </p>
+        <div class="next-actions">
+          <a class="ox-pill ox-pill--white" href="/contact?product=Workflow%20Sprint">Scope a 2-week sprint</a>
+          <a class="ox-pill ox-pill--ghost-dark" href="/products">Explore solutions</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer band">
+  <footer class="ox-footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <a class="brand title-3" href="/" style="padding:0">
-            <svg class="brand-mark" viewBox="0 0 155 110" fill="none" aria-hidden="true"><circle cx="75" cy="55" r="47" stroke="currentColor" stroke-width="15"/><rect x="4" y="47" width="56" height="16" fill="currentColor"/><rect x="91" y="47" width="60" height="16" fill="currentColor"/></svg>
-            Dorefin AI
+      <div class="ox-footer-grid">
+        <div>
+          <a class="ox-brand" href="/">
+            <svg class="ox-brand-mark" viewBox="0 0 155 110" fill="none" aria-hidden="true">
+              <circle cx="75" cy="55" r="47" stroke="currentColor" stroke-width="15"/>
+              <rect x="4" y="47" width="56" height="16" fill="currentColor"/>
+              <rect x="91" y="47" width="60" height="16" fill="currentColor"/>
+            </svg>
+            <span>DOREFIN<span class="ox-brand-dot">.</span>AI</span>
           </a>
-          <p class="body-6 muted" style="max-width: 360px">AI automation systems and focused AI products for modern businesses. Designed and built in Jaipur, India.</p>
+          <p class="ox-footer-mission">Custom software, AI automation systems, and focused digital products engineered in Jaipur, India.</p>
         </div>
-        <nav class="footer-col" aria-labelledby="footer-site">
-          <h2 class="caption-3" id="footer-site">Site</h2>
-          <a class="body-6" href="/products">Products</a>
-          <a class="body-6" href="/how-it-works">How it works</a>
-          <a class="body-6" href="/about">About</a>
-          <a class="body-6" href="/contact#faq">FAQ</a>
-          <a class="body-6" href="/contact">Book a demo call</a>
+        <nav class="ox-footer-col" aria-label="Footer navigation">
+          <h2>Navigation</h2>
+          <a href="/">Home</a>
+          <a href="/products">Solutions</a>
+          <a href="/how-it-works">Process</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
         </nav>
-        <div class="footer-col">
-          <h2 class="caption-3">Contact</h2>
-          <a class="body-6" href="mailto:arathore@dorefinai.com">arathore@dorefinai.com</a>
-          <a class="body-6" href="tel:+919019193141">+91 9019193141</a>
-          <a class="body-6" href="https://www.linkedin.com/company/dorefin-ai/" target="_blank" rel="noopener">LinkedIn</a>
-          <p class="body-6 muted">LIC Towers, Sector 2, Vidhyadhar Nagar, Jaipur 302019</p>
+        <div class="ox-footer-col">
+          <h2>Connect</h2>
+          <a href="mailto:arathore@dorefinai.com">arathore@dorefinai.com</a>
+          <a href="tel:+919019193141">+91 9019193141</a>
+          <a href="https://www.linkedin.com/company/dorefin-ai/" target="_blank" rel="noopener">LinkedIn</a>
+          <p>LIC Towers, Sector 2, Vidhyadhar Nagar, Jaipur 302019</p>
         </div>
       </div>
-      <div class="footer-legal">
-        <p class="caption-5">© 2026 Dorefin AI Technologies Pvt Ltd. CIN U62011RJ2026PTC118545</p>
-        <div class="footer-col" style="flex-direction: row; gap: var(--s-300)">
-          <a class="caption-5" href="/privacy">Privacy policy</a>
-          <a class="caption-5" href="/terms">Terms</a>
-          <a class="caption-5" href="mailto:privacy@dorefinai.com">privacy@dorefinai.com</a>
+      <div class="ox-footer-legal">
+        <p>© 2026 Dorefin AI Technologies Pvt Ltd · CIN U62011RJ2026PTC118545</p>
+        <div>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Use</a>
+          <a href="mailto:privacy@dorefinai.com">privacy@dorefinai.com</a>
         </div>
       </div>
     </div>
+    <div class="ox-mega-wordmark" aria-hidden="true">DOREFIN<span>.</span>AI</div>
   </footer>
 
-  <script src="/site/app.js"></script>
+  <script src="/site/operator.js"></script>
 </body>
 </html>

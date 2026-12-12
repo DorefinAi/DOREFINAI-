@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
-// One typeface for the whole site; hierarchy comes from size and weight.
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Dorefin AI | AI automation systems for modern businesses", template: "%s | Dorefin AI" },
+  title: {
+    default: "Dorefin AI | Custom Software, AI Automation & Systems Engineering",
+    template: "%s | Dorefin AI",
+  },
   description:
-    "Dorefin AI designs AI automation systems and focused products that turn repetitive business workflows into reliable, human-controlled operations.",
+    "Dorefin AI is an engineering-first IT and AI solutions partner building custom software, system integrations, and human-controlled AI automation.",
 };
 
-// "dorefin-theme" is the key the public site (public/site/app.js) saves; "theme" is the admin's older key.
-const themeScript = `document.documentElement.classList.add("js");try{var t=localStorage.getItem("dorefin-theme")||localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
-
 export const viewport: Viewport = {
-  themeColor: "#07080a",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -22,11 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable} data-theme="dark" data-style="mono" suppressHydrationWarning>
-      <head>
-        {/* Applies the saved theme before first paint so the page never flashes. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
