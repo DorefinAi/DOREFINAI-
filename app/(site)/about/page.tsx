@@ -71,17 +71,17 @@ export default async function AboutPage() {
               </a>
             </article>
 
-            {/* When a pilot team gives a real quote, it can go here. Do not invent one. */}
+            {/* When a client team gives a real quote, it can go here. Do not invent one. */}
             <article className="card card--dark band pilot reveal" aria-labelledby="pilot-title">
-              <p className="card-label caption-3">Pilot slots open</p>
-              <h3 className="heading-5" id="pilot-title">Become a pilot newsroom.</h3>
-              <p className="body-3 muted">We are choosing a few desks to build alongside before release. Your workflow shapes the product.</p>
+              <p className="card-label caption-3">Custom Problem Solving</p>
+              <h3 className="heading-5" id="pilot-title">Bring us a difficult technical requirement.</h3>
+              <p className="body-3 muted">We partner with teams facing operational bottlenecks, messy integrations, or custom AI builds that off-the-shelf tools cannot handle.</p>
               <ul className="gain-list">
-                <li><i className="ph ph-check-circle" aria-hidden="true"></i><span className="body-5">Work directly with the founder, no account managers</span></li>
-                <li><i className="ph ph-check-circle" aria-hidden="true"></i><span className="body-5">Set up around the systems your desk already runs</span></li>
-                <li><i className="ph ph-check-circle" aria-hidden="true"></i><span className="body-5">Use both products before they are public</span></li>
+                <li><i className="ph ph-check-circle" aria-hidden="true"></i><span className="body-5">Work directly with the founder and engineers, no account managers</span></li>
+                <li><i className="ph ph-check-circle" aria-hidden="true"></i><span className="body-5">Integrates cleanly with the ERPs, APIs, and databases you already run</span></li>
+                <li><i className="ph ph-check-circle" aria-hidden="true"></i><span className="body-5">Full IP ownership and deterministic human-in-the-loop controls</span></li>
               </ul>
-              <a className="btn btn--primary button-md pilot-cta" href="/contact">Talk about a pilot</a>
+              <a className="btn btn--primary button-md pilot-cta" href="/contact">Discuss your problem</a>
             </article>
           </div>
         </div>

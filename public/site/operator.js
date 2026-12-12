@@ -298,23 +298,23 @@
   if (carousel) {
     const items = [
       {
-        quote: "\"We turned scattered WhatsApp, Outlook, and FTP reporter drops into structured, editor-ready drafts inside Vartmaan AI without replacing the desk's existing tools.\"",
-        author: "Vartmaan AI Deployment",
-        role: "Newsroom Intake & Assignment Pipeline"
+        quote: "\"We turned fragmented WhatsApp, email, and legacy ERP orders into an automated validation & dispatch flow—with human sign-off on exceptions only.\"",
+        author: "Operations & ERP Rescue",
+        role: "Cross-System Integration & Triage"
       },
       {
-        quote: "\"Approved stories adapt automatically into X threads, Instagram cards, Facebook posts, and YouTube Shorts through Socia AI with strict brand-voice guardrails.\"",
-        author: "Socia AI Deployment",
-        role: "Multi-Channel Publishing Engine"
+        quote: "\"Complex multi-page invoices and PDF manifests are parsed, matched against PO rules, and flagged for variance before posting to the ledger.\"",
+        author: "Finance & Document Pipelines",
+        role: "Structured AI Extraction & Audit"
       },
       {
-        quote: "\"Every custom system we build ships with deterministic audit logs, human approval gates, and direct integration into your existing ERP or CRM.\"",
-        author: "Custom Systems Practice",
-        role: "Enterprise API & Workflow Engineering"
+        quote: "\"When an industry needed scattered field drops turned into structured outputs and distributed across 4 channels, we shipped Vartmaan AI and Socia AI.\"",
+        author: "Vertical Platform Engineering",
+        role: "End-to-End Product Architecture"
       },
       {
-        quote: "\"You work directly with the engineers architecting your software—24-hour technical turnaround, clean handoff, and zero middle-management drag.\"",
-        author: "Founder-Led Delivery",
+        quote: "\"You work directly with senior systems engineers who have built across supply chain, fintech, and DeFi—zero fluff, clean IP handoff.\"",
+        author: "Founder-Led Problem Solving",
         role: "Dorefin AI Technologies Pvt Ltd"
       }
     ];
@@ -399,28 +399,28 @@
   if (stage) {
     const views = {
       custom: {
-        route: "dorefin / core / custom-api-bus",
+        route: "dorefin / core / custom-solutions",
         img: "/site/images/service-systems.jpg",
         alt: "Custom enterprise hardware & API orchestration module",
-        title: "Custom Software & API Integrations",
-        desc: "Bespoke web consoles, ERP/CRM bridges, and automated internal pipelines built around your exact rules.",
+        title: "Hard Problem Engineering & Custom Software",
+        desc: "Bespoke web platforms, internal consoles, and fault-tolerant backends built for complex technical requirements.",
         badge: "100% IP OWNERSHIP"
       },
-      vartmaan: {
-        route: "vartmaan / assignment-desk / live",
-        img: "/site/screens/vartmaan-overview.webp",
-        alt: "Vartmaan AI newsroom assignment desk console",
-        title: "Vartmaan AI — Newsroom Engine",
-        desc: "WhatsApp, Outlook, FTP footage & Octopus RSS unified into structured drafts for human editors.",
-        badge: "PRERELEASE PILOT"
+      integrations: {
+        route: "dorefin / bridge / erp-api-bus",
+        img: "/site/images/service-cloud.jpg",
+        alt: "Cross-system cloud and ERP integration architecture",
+        title: "Cross-System Bridges & Legacy Rescue",
+        desc: "Connect disconnected ERPs, CRMs, WhatsApp, mailboxes, and SQL databases with zero rip-and-replace.",
+        badge: "ZERO DOWNTIME"
       },
-      socia: {
-        route: "socia / publishing-studio / multi-channel",
-        img: "/site/screens/socia-dashboard.webp",
-        alt: "Socia AI publishing analytics dashboard",
-        title: "Socia AI — Publishing Automation",
-        desc: "Adapt approved stories once for X, Instagram, Facebook & YouTube with scheduled throughput analytics.",
-        badge: "4 CHANNELS UNIFIED"
+      verticals: {
+        route: "dorefin / builds / vartmaan-and-socia",
+        img: "/site/screens/vartmaan-overview.webp",
+        alt: "Vertical automation platform interface built by Dorefin AI",
+        title: "Vertical AI Platforms (Vartmaan & Socia)",
+        desc: "Two domain-specific AI systems we engineered from scratch—proving our end-to-end product execution.",
+        badge: "SHIPPED PLATFORMS"
       }
     };
 
@@ -476,13 +476,13 @@
           { latency: "115ms", log: '> ERP SYNC: Approved by Ops Lead -> Sales Order #SO-8841 committed to PostgreSQL & Tally.' }
         ]
       },
-      wire: {
-        label: "Breaking Wire",
+      triage: {
+        label: "Ops & Ticket Triage",
         steps: [
-          { latency: "65ms", log: '> INGEST: Reporter video clip (FTP) + Hindi voice note (WhatsApp) matched via timestamp & beat.' },
-          { latency: "340ms", log: '> AI DRAFT: Generated headline, 3-bullet summary, and district tag [JPR · INFRASTRUCTURE].' },
-          { latency: "WAIT", log: '> HUMAN GATE: Held in Vartmaan Assignment Queue — editor reviewing facts & footage cut.' },
-          { latency: "90ms", log: '> PUBLISH SYNC: Approved by Desk Chief -> pushed to broadcast rundown & Socia AI queue.' }
+          { latency: "52ms", log: '> INGEST: Multi-channel escalation (Email + Webhook + Attachment) unified into ticket queue.' },
+          { latency: "290ms", log: '> AI DIAGNOSE: Classified root cause [API Timeout · Priority P1], attached relevant account logs.' },
+          { latency: "WAIT", log: '> HUMAN GATE: Suggested remediation script & reply drafted — awaiting engineer approval.' },
+          { latency: "85ms", log: '> ACTION SYNC: Approved by On-Call Lead -> CRM updated, SLA timer logged, webhook resolved.' }
         ]
       },
       invoice: {
@@ -584,14 +584,14 @@
         deliverable: "Continuous modules, AI tuning & SLA support"
       },
       "Vartmaan AI": {
-        title: "Vartmaan AI Newsroom Pilot",
-        timeline: "1 week setup",
-        deliverable: "WhatsApp/FTP/RSS intake + editor draft desk"
+        title: "Vertical AI System / Vartmaan",
+        timeline: "1–2 weeks setup",
+        deliverable: "Multi-source intake, matching & human review console"
       },
       "Socia AI": {
-        title: "Socia AI Publishing Pilot",
-        timeline: "1 week setup",
-        deliverable: "X, IG, FB & YouTube adaptation + analytics"
+        title: "Distribution Automation / Socia",
+        timeline: "1–2 weeks setup",
+        deliverable: "Multi-channel content adaptation & analytics"
       }
     };
 
