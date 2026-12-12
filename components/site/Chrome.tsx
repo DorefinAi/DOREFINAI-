@@ -103,7 +103,6 @@ export function SiteFooter() {
             <a href="https://www.linkedin.com/company/dorefin-ai/" target="_blank" rel="noopener">
               LinkedIn
             </a>
-            <p>LIC Towers, Sector 2, Vidhyadhar Nagar, Jaipur 302019</p>
           </div>
         </div>
         <div className="ox-footer-legal">
@@ -111,7 +110,6 @@ export function SiteFooter() {
           <div>
             <a href="/privacy">Privacy Policy</a>
             <a href="/terms">Terms of Use</a>
-            <a href="mailto:privacy@dorefinai.com">privacy@dorefinai.com</a>
           </div>
         </div>
       </div>
