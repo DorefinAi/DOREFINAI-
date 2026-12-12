@@ -582,8 +582,6 @@
     }
 
     const endpoint = form.getAttribute("data-endpoint") || "/api/contact";
-    const web3Endpoint = form.getAttribute("data-web3forms") || form.getAttribute("action") || "https://api.web3forms.com/submit";
-    const accessKey = form.elements.access_key ? form.elements.access_key.value.trim() : "";
     const interestMap = {
       "Custom AI automation": "Custom AI automation",
       "Custom software & APIs": "Custom AI automation",
@@ -624,49 +622,14 @@
     }
 
     try {
-      let ok = false;
-      let errMsg = "";
-
-      if (accessKey) {
-        const web3Payload = {
-          access_key: accessKey,
-          from_name: "Dorefin AI Website",
-          subject: `New Technical Brief: ${name} (${company})`,
-          replyto: email,
-          name,
-          email,
-          company,
-          scope: productValue,
-          message: rawMsg,
-          botcheck: false
-        };
-
-        const [web3Res] = await Promise.all([
-          fetch(web3Endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(web3Payload)
-          }),
-          fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(localPayload)
-          }).catch(() => null)
-        ]);
-
-        const web3Body = await web3Res.json().catch(() => ({}));
-        ok = web3Res.ok && web3Body.success !== false;
-        if (!ok) errMsg = web3Body.message || "";
-      } else {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(localPayload)
-        });
-        const body = await res.json().catch(() => ({}));
-        ok = res.ok;
-        if (!ok) errMsg = body.error || "";
-      }
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(localPayload)
+      });
+      const body = await res.json().catch(() => ({}));
+      const ok = res.ok;
+      const errMsg = body.error || "";
 
       if (ok) {
         form.reset();

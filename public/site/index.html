@@ -575,11 +575,11 @@
           <h2 id="contact-card-title">BRING US YOUR HARD PROBLEM</h2>
           <p class="ox-contact-lead">Tell us the technical bottleneck, messy workflow, or custom system you need solved. We reply personally within 24 hours.</p>
 
-          <form class="ox-form" id="demo-form" action="https://api.web3forms.com/submit" method="POST" novalidate data-endpoint="/api/contact" data-web3forms="https://api.web3forms.com/submit">
-            <input type="hidden" name="access_key" value="9bb32952-79b4-4a1e-b593-09ea8f5f0a6d">
-            <input type="hidden" name="from_name" value="Dorefin AI">
-            <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
-            <input type="checkbox" name="botcheck" tabindex="-1" style="display:none;" aria-hidden="true">
+          <form class="ox-form" id="demo-form" action="/api/contact" method="POST" novalidate data-endpoint="/api/contact">
+            <div class="ox-honeypot" aria-hidden="true">
+              <label for="home-contact-website">Leave this field empty</label>
+              <input id="home-contact-website" type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <div class="ox-form-row">
               <div class="ox-field">
                 <label for="f-name">Your name</label>

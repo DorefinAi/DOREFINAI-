@@ -24,6 +24,7 @@ export async function POST(request: Request) {
   const email = text(body.email, 200);
   const phone = text(body.phone, 30);
   const company = text(body.company, 150);
+  const scope = text(body.scope ?? body.interest ?? body.product, 100);
   const message = text(body.message, 4000);
 
   const errors: Record<string, string> = {};
@@ -35,8 +36,41 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Check the highlighted fields.", errors }, { status: 400 });
   }
 
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
+  if (!accessKey) {
+    return NextResponse.json({ error: "Messages are temporarily unavailable. Please email us directly." }, { status: 503 });
+  }
+
+  let providerResponse: Response;
+  try {
+    providerResponse = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: accessKey,
+        from_name: "Dorefin AI Website",
+        subject: `New Technical Brief: ${name} (${company})`,
+        replyto: email,
+        name,
+        email,
+        company,
+        scope,
+        message,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    return NextResponse.json({ error: "Could not send your message. Please try again or email us directly." }, { status: 502 });
+  }
+
+  const providerBody = await providerResponse.json().catch(() => ({}));
+  if (!providerResponse.ok || providerBody.success === false) {
+    console.error("contact: Web3Forms rejected a message", providerBody.message ?? providerResponse.status);
+    return NextResponse.json({ error: "Could not send your message. Please try again or email us directly." }, { status: 502 });
+  }
+
   const { interests } = (await getContent()).contact;
-  const picked = text(body.interest, 100);
+  const picked = text(body.interest ?? scope, 100);
   const interest = interests.includes(picked) ? picked : (interests.at(-1) ?? "");
 
   try {

@@ -1285,6 +1285,15 @@ button, input, select, textarea {
 }
 
 /* ---------- 10. Contact Form Overlay Card ---------- */
+.ox-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .ox-contact-band {
   position: relative;
   padding-block: clamp(80px, 10vw, 130px);
