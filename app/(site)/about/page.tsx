@@ -47,7 +47,7 @@ export default async function AboutPage() {
               </div>
               <p className="body-3 muted">Built SaaS platforms across supply chain, fintech and DeFi, most of them around complex system integrations.</p>
               <ul className="facts">
-                <li><i className="ph ph-seal-check" aria-hidden="true"></i><span className="body-6">Registered as Dorefin AI Technologies Pvt Ltd, CIN U62011RJ2026PTC118545.</span></li>
+                <li><i className="ph ph-seal-check" aria-hidden="true"></i><span className="body-6">Registered as Dorefin AI Pvt Ltd, Jaipur, Rajasthan, India.</span></li>
               </ul>
               <a className="text-link button-sm" href="https://www.linkedin.com/in/aditya-rathore-2a0902171" target="_blank" rel="noopener">
                 Aditya on LinkedIn <i className="ph ph-arrow-up-right" aria-hidden="true"></i>

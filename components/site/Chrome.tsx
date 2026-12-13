@@ -96,8 +96,19 @@ export function SiteFooter() {
             <a href="/about">About</a>
             <a href="/contact">Contact</a>
           </nav>
+          <nav className="ox-footer-col" aria-label="Services">
+            <h2>Services</h2>
+            <a href="/company-brain">Company Brain</a>
+            <a href="/ai-workflow-automation">AI Workflow Automation</a>
+            <a href="/newsroom-automation">Newsroom Automation</a>
+            <a href="/social-media-automation">Social Media Automation</a>
+            <a href="/voice-ai-agents">Voice AI Agents</a>
+            <a href="/private-ai">Private AI</a>
+            <a href="/case-studies/first-india-news">First India News</a>
+          </nav>
           <div className="ox-footer-col">
             <h2>Connect</h2>
+            <p>Dorefin AI Pvt Ltd · Jaipur, Rajasthan, India</p>
             <a href="mailto:arathore@dorefinai.com">arathore@dorefinai.com</a>
             <a href="tel:+919019193141">+91 9019193141</a>
             <a href="https://www.linkedin.com/company/dorefin-ai/" target="_blank" rel="noopener">
@@ -106,7 +117,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="ox-footer-legal">
-          <p>© 2026 Dorefin AI Technologies Pvt Ltd · CIN U62011RJ2026PTC118545</p>
+          <p>© 2026 Dorefin AI Pvt Ltd · Jaipur, Rajasthan, India</p>
           <div>
             <a href="/privacy">Privacy Policy</a>
             <a href="/terms">Terms of Use</a>

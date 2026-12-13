@@ -1,0 +1,20 @@
+# Dorefin AI
+> AI automation studio in Jaipur, India. Builds custom AI
+> workflows: company brains (private RAG knowledge bases),
+> multi-agent automations with human approval, newsroom
+> automation and social media automation. First workflow
+> live in 2-3 weeks. Clients own the code.
+
+## Services
+- [Company Brain](https://dorefinai.com/company-brain)
+- [AI Workflow Automation](https://dorefinai.com/ai-workflow-automation)
+- [Newsroom Automation](https://dorefinai.com/newsroom-automation)
+- [Social Media Automation](https://dorefinai.com/social-media-automation)
+- [Voice AI Agents](https://dorefinai.com/voice-ai-agents)
+- [Private AI](https://dorefinai.com/private-ai)
+
+## Proof
+- [First India News case study](https://dorefinai.com/case-studies/first-india-news)
+
+## Contact
+- arathore@dorefinai.com · +91 90191 93141

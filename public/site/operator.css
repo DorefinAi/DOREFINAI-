@@ -1293,6 +1293,15 @@ button, input, select, textarea {
   border-top: 1px solid var(--line-dark);
 }
 
+.ox-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .ox-contact-band-bg {
   position: absolute;
   inset: 0;
@@ -1514,6 +1523,9 @@ textarea.ox-input {
 @media (min-width: 820px) {
   .ox-footer-grid {
     grid-template-columns: 1.5fr 0.7fr 0.9fr;
+  }
+  .ox-footer-grid:has(> :nth-child(4)) {
+    grid-template-columns: 1.3fr 0.65fr 1fr 0.95fr;
   }
 }
 
@@ -2430,4 +2442,972 @@ textarea.ox-input {
 .ox-contact-grid .ox-contact-card {
   margin-inline: 0;
   max-width: none;
+}
+
+/* ---------- Answer Facts Grid ({WHAT IS DOREFIN AI}) ---------- */
+.ox-facts {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid #0a0a0a;
+}
+
+@media (min-width: 780px) {
+  .ox-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ox-facts > div {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.ox-facts dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+.ox-facts dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+
+/* ---------- Interactive Flow Diagrams ({SEE IT RUN}) ---------- */
+.ox-flow-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.ox-flow-tab {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: var(--ink-dark-muted);
+  cursor: pointer;
+  transition: all 0.22s var(--ease);
+}
+
+.ox-flow-tab:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.ox-flow-tab[aria-selected="true"] {
+  background: #ffffff;
+  color: #0a0a0a;
+  border-color: #ffffff;
+}
+
+.ox-flow-tab span {
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.ox-flow-panel {
+  display: none;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  border: 1px solid var(--line-dark);
+  border-radius: 18px;
+  padding: clamp(22px, 3.5vw, 38px);
+  background: linear-gradient(180deg, #111113 0%, #0a0a0b 100%);
+}
+
+@media (min-width: 960px) {
+  .ox-flow-panel {
+    grid-template-columns: 0.9fr 1.35fr;
+    align-items: center;
+  }
+}
+
+.ox-flow-panel.is-active {
+  display: grid;
+  animation: ox-fade-up 0.45s var(--ease) both;
+}
+
+.ox-flow-panel h3 {
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.ox-flow-hook {
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ox-flow-desc {
+  margin-top: 14px;
+  color: var(--ink-dark-muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.ox-flow-steps {
+  margin-top: 22px;
+  counter-reset: flowstep;
+  border-top: 1px solid var(--line-dark);
+}
+
+.ox-flow-steps li {
+  counter-increment: flowstep;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.52);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.ox-flow-steps li::before {
+  content: "0" counter(flowstep);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.36);
+  padding-top: 2px;
+  transition: color 0.25s ease;
+}
+
+.ox-flow-steps li.on {
+  color: #ffffff;
+}
+
+.ox-flow-steps li.on::before {
+  color: var(--accent);
+}
+
+.ox-flow-steps li.now::before {
+  content: "▸0" counter(flowstep);
+}
+
+.ox-flow-steps li b {
+  color: inherit;
+  font-weight: 600;
+}
+
+.ox-flow-outcome {
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-dark-muted);
+}
+
+.ox-flow-outcome b {
+  color: #ffffff;
+}
+
+.ox-diagram {
+  position: relative;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.ox-diagram svg {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ox-diagram-ctrl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dark-subtle);
+  letter-spacing: 0.08em;
+}
+
+.ox-diagram-ctrl button {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.ox-diagram-ctrl button:hover {
+  border-color: var(--accent);
+}
+
+.dg .node rect,
+.dg .node circle.body {
+  fill: #151619;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1.2;
+  transition: fill 0.45s, stroke 0.45s;
+}
+
+.dg .node text {
+  fill: rgba(255, 255, 255, 0.58);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  transition: fill 0.45s;
+}
+
+.dg .node text.s {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  fill: rgba(255, 255, 255, 0.34);
+}
+
+.dg .node.on rect,
+.dg .node.on circle.body {
+  fill: #1f130d;
+  stroke: var(--accent);
+}
+
+.dg .node.on text {
+  fill: #ffffff;
+}
+
+.dg .node.on text.s {
+  fill: rgba(255, 255, 255, 0.68);
+}
+
+.dg .edge {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 1.4;
+  transition: stroke 0.45s;
+}
+
+.dg .edge.on {
+  stroke: var(--accent);
+  stroke-dasharray: 5 6;
+  animation: ox-edge-flow 0.9s linear infinite;
+}
+
+.dg .edge.loop {
+  stroke-dasharray: 3 5;
+  stroke: rgba(252, 81, 2, 0.28);
+}
+
+.dg .edge.loop.on {
+  stroke: var(--accent);
+}
+
+@keyframes ox-edge-flow {
+  to { stroke-dashoffset: -22; }
+}
+
+.dg .pk {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.dg .pk.on {
+  opacity: 1;
+}
+
+.dg .pk circle {
+  fill: var(--accent);
+}
+
+.dg .lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  fill: rgba(255, 255, 255, 0.38);
+}
+
+.dg .lbl.o {
+  fill: var(--accent);
+}
+
+.dg .orbit {
+  fill: none;
+  stroke: rgba(252, 81, 2, 0.38);
+  stroke-dasharray: 2 7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ox-spin 18s linear infinite;
+}
+
+.dg .node rect.bar {
+  stroke: none;
+  fill: rgba(255, 255, 255, 0.18);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: fill 0.45s;
+}
+
+.dg .node.on rect.bar {
+  stroke: none;
+  fill: var(--accent);
+  animation: ox-bar-grow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes ox-bar-grow {
+  from { transform: scaleY(0.45); }
+  to { transform: scaleY(1); }
+}
+
+.dg .spark {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1.6;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+}
+
+.dg .on .spark {
+  stroke: #7fc8b0;
+  animation: ox-spark-draw 2s ease-out forwards;
+}
+
+@keyframes ox-spark-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- 9-Service Editorial Matrix ({WHAT WE BUILD}) ---------- */
+.ox-svc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid #0a0a0a;
+  border-left: 1px solid var(--line-light);
+}
+
+@media (min-width: 720px) {
+  .ox-svc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1040px) {
+  .ox-svc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ox-svc {
+  position: relative;
+  padding: 32px 28px;
+  border-right: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
+  background: #ffffff;
+  transition: background-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.ox-svc::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 3px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.4s var(--ease);
+}
+
+.ox-svc:hover {
+  background: var(--bg-light-muted);
+}
+
+.ox-svc:hover::after {
+  width: 100%;
+}
+
+.ox-svc--feature {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.ox-svc--feature:hover {
+  background: #141416;
+}
+
+.ox-svc-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-light-muted);
+}
+
+.ox-svc--feature .ox-svc-num {
+  color: var(--ink-dark-muted);
+}
+
+.ox-svc h3 {
+  margin-top: 12px;
+  font-size: 21px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.ox-svc-tag {
+  margin-top: 6px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ox-svc p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-light-muted);
+}
+
+.ox-svc--feature p {
+  color: var(--ink-dark-muted);
+}
+
+.ox-svc ul {
+  margin-top: 18px;
+}
+
+.ox-svc li {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 6px 0;
+  border-top: 1px dashed var(--line-light);
+  color: var(--ink-light);
+}
+
+.ox-svc--feature li {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.ox-svc li::before {
+  content: "→ ";
+  color: var(--accent);
+}
+
+.ox-svc-link {
+  margin-top: auto;
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Reliability 3-Layer & Trust Strip ---------- */
+.ox-rel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--line-dark);
+  border: 1px solid var(--line-dark);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .ox-rel-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ox-rel {
+  position: relative;
+  padding: 32px 28px;
+  background: #0d0d0f;
+  overflow: hidden;
+}
+
+.ox-rel-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+}
+
+.ox-rel-beam::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: ox-rel-scan 3s linear infinite;
+  animation-delay: inherit;
+}
+
+@keyframes ox-rel-scan {
+  to { left: 100%; }
+}
+
+.ox-rel h3 {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+
+.ox-rel p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--ink-dark-muted);
+}
+
+.ox-rel ul {
+  margin-top: 16px;
+}
+
+.ox-rel li {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.ox-trust {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .ox-trust {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .ox-trust {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ox-trust > div {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 14px;
+  color: var(--ink-dark-muted);
+}
+
+.ox-trust b {
+  display: block;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+/* ---------- Case Study (First India News) ---------- */
+.ox-case {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .ox-case {
+    grid-template-columns: 0.9fr 1.15fr;
+  }
+}
+
+.ox-case-card {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-radius: 18px;
+  padding: clamp(24px, 3.5vw, 38px);
+}
+
+@media (min-width: 960px) {
+  .ox-case-card {
+    position: sticky;
+    top: 100px;
+  }
+}
+
+.ox-case-client {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.ox-case-meta {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark-muted);
+}
+
+.ox-case-metrics {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ox-case-metric {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.ox-case-metric .v {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.ox-case-metric .l {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--ink-dark-muted);
+}
+
+.ox-fill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  background: rgba(252, 81, 2, 0.12);
+  color: var(--accent);
+  border: 1px dashed var(--accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.ox-csr {
+  border-top: 1px solid #0a0a0a;
+}
+
+.ox-csr > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line-light);
+}
+
+@media (min-width: 640px) {
+  .ox-csr > div {
+    grid-template-columns: 145px 1fr;
+    gap: 24px;
+  }
+}
+
+.ox-csr dt {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 4px;
+}
+
+.ox-csr dd {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-light);
+}
+
+.ox-csr dd p + p {
+  margin-top: 12px;
+}
+
+.ox-quote {
+  margin-top: 32px;
+  padding: 24px 26px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-light-muted);
+  font-size: 17px;
+  color: var(--ink-light);
+}
+
+.ox-quote cite {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-light-muted);
+}
+
+/* ---------- 5-Column Audience Strip ({WHO WE BUILD FOR}) ---------- */
+.ox-aud-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .ox-aud-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1040px) {
+  .ox-aud-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.ox-aud {
+  background: #ffffff;
+  border: 1px solid var(--line-light);
+  border-radius: 14px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease);
+}
+
+.ox-aud:hover {
+  border-color: #0a0a0a;
+  transform: translateY(-4px);
+}
+
+.ox-aud-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #0a0a0a;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+
+.ox-aud h3 {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.ox-aud p {
+  margin: 10px 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-light-muted);
+}
+
+.ox-aud-fix {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-light);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-light);
+}
+
+.ox-aud-fix::before {
+  content: "WE BUILD → ";
+  color: var(--accent);
+}
+
+/* ---------- 4-Step Animated Process Timeline ({HOW WE WORK}) ---------- */
+.ox-proc {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-top: 52px;
+}
+
+@media (min-width: 720px) {
+  .ox-proc {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .ox-proc {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ox-proc-line {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .ox-proc-line {
+    display: block;
+    position: absolute;
+    top: 23px;
+    left: 23px;
+    right: 23px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .ox-proc-line i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: var(--accent);
+    transition: width 2.2s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .ox-proc.is-in .ox-proc-line i {
+    width: 100%;
+  }
+}
+
+.ox-ps .ox-ps-dot {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.4s, background-color 0.4s;
+}
+
+.ox-proc.is-in .ox-ps .ox-ps-dot {
+  border-color: var(--accent);
+  background: #1d120c;
+}
+
+.ox-proc.is-in .ox-ps:nth-child(3) .ox-ps-dot { transition-delay: 0.45s; }
+.ox-proc.is-in .ox-ps:nth-child(4) .ox-ps-dot { transition-delay: 0.9s; }
+.ox-proc.is-in .ox-ps:nth-child(5) .ox-ps-dot { transition-delay: 1.35s; }
+
+.ox-ps-when {
+  margin: 20px 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ox-ps h3 {
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.ox-ps p {
+  font-size: 14.5px;
+  color: var(--ink-dark-muted);
+}
+
+/* ---------- Engineering Stack Chips ({OUR ENGINEERING STACK}) ---------- */
+.ox-stack-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid #0a0a0a;
+}
+
+@media (min-width: 720px) {
+  .ox-stack-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .ox-stack-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ox-stack-grid > div {
+  padding: 22px 20px 22px 0;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.ox-stack-grid h3 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.ox-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ox-chips span {
+  font-size: 13px;
+  border: 1px solid var(--line-light-strong);
+  border-radius: 999px;
+  padding: 5px 12px;
+  color: var(--ink-light);
+}
+
+/* ---------- Service Intent Pages ---------- */
+.ox-intent-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .ox-intent-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ox-intent-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--line-light);
+  border-radius: 12px;
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ox-intent-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
