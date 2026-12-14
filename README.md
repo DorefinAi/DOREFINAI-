@@ -16,7 +16,7 @@ npm run dev
 ## What's inside
 
 - **Pages:** Home, Products, a page per product, About, Careers, Contact, Privacy, Terms.
-- **Contact form:** posts to `/api/contact`, which rate-limits and validates requests, forwards valid messages to Web3Forms, and stores them in the admin inbox. Set `WEB3FORMS_ACCESS_KEY` in the deployment environment; the provider key is not included in browser HTML.
+- **Marketing contact forms:** submit directly from the browser to Web3Forms with its public Access Key, client validation, and a honeypot. Web3Forms requires the regular `/submit` endpoint to be called client-side. The separate `/api/contact` handler remains for app-side forms and stores messages in the admin inbox; it uses `WEB3FORMS_ACCESS_KEY` when called.
 - **Admin:** inbox for contact messages, and an editor for all site copy.
 - **Themes:** dark and light, switched from the navigation.
 

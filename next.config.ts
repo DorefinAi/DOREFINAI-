@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   // Home, products, how it works and contact are static pages in public/site. Other routes (privacy, terms,
   // admin, api) are still served by the Next.js app.
   // Pages folded into the homepage, and the retired careers page.
