@@ -7,34 +7,99 @@
   "publishAt": "2026-12-17T00:00:00+05:30",
   "author": "Dorefin AI Engineering",
   "keyword": "newsroom automation case study",
-  "tags": ["newsroom", "case study", "workflow automation", "human in the loop"],
-  "service": { "href": "/newsroom-automation", "label": "Newsroom Automation" },
+  "tags": [
+    "newsroom",
+    "case study",
+    "workflow automation",
+    "human in the loop"
+  ],
+  "service": {
+    "href": "/newsroom-automation",
+    "label": "Newsroom Automation"
+  },
   "body": [
-    { "type": "p", "text": "First India News is a broadcast, OTT and digital news operation in Jaipur. Its reporters send material all day, and before automation that material arrived over four disconnected channels: WhatsApp, email, FTP servers and a reporter web portal." },
-    { "type": "stats", "items": [
-      { "label": "Client", "value": "First India News, Jaipur" },
-      { "label": "Coverage", "value": "Broadcast, OTT and digital" },
-      { "label": "Input channels", "value": "4 into 1 queue" },
-      { "label": "Social platforms", "value": "X, Instagram, YouTube, Facebook" }
-    ] },
-    { "type": "h2", "text": "The problem: four inboxes, one newsroom" },
-    { "type": "p", "text": "Editors had to hunt for the right video and copy across channels, then re-format the same story for TV, OTT, the website and four social networks. The time went on finding and reshaping material, not on editorial judgement." },
-    { "type": "h2", "text": "What we built" },
-    { "type": "ol", "items": [
-      "**Collect:** WhatsApp, email, FTP and portal submissions land in one structured queue.",
-      "**Ingest:** each item is transcribed, tagged and matched with the right footage.",
-      "**Department brain:** a department-specific AI edits for house style, facts and headlines.",
-      "**Desk approves:** an editor signs off before anything goes to TV, OTT or digital."
-    ] },
-    { "type": "callout", "title": "Human control is the design, not an add-on", "text": "Nothing is published without a desk editor's approval. The automation removes the grind; the editors keep the final say on every story." },
-    { "type": "h2", "text": "The digital desk" },
-    { "type": "p", "text": "Approved stories feed platform-specific drafts for X, Instagram, YouTube and Facebook. Each post is scheduled for its channel's best time, and engagement and audience sentiment flow back to the editors so the next drafts improve." },
-    { "type": "h2", "text": "Want the same for your newsroom?" },
-    { "type": "p", "text": "The same intake, checking and approval pattern applies beyond news. See the [Newsroom Automation service](/newsroom-automation) or the full [First India News case study](/case-studies/first-india-news)." }
+    {
+      "type": "p",
+      "text": "First India News is a broadcast, OTT and digital news operation in Jaipur. Its reporters send material all day, and before automation that material arrived over four disconnected channels: WhatsApp, email, FTP servers and a reporter web portal."
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "label": "Client",
+          "value": "First India News, Jaipur"
+        },
+        {
+          "label": "Coverage",
+          "value": "Broadcast, OTT and digital"
+        },
+        {
+          "label": "Input channels",
+          "value": "4 into 1 queue"
+        },
+        {
+          "label": "Social platforms",
+          "value": "X, Instagram, YouTube, Facebook"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "The problem: four inboxes, one newsroom"
+    },
+    {
+      "type": "p",
+      "text": "Editors had to hunt for the right video and copy across channels, then re-format the same story for TV, OTT, the website and four social networks. The time went on finding and reshaping material, not on editorial judgement."
+    },
+    {
+      "type": "h2",
+      "text": "What we built"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "**Collect:** WhatsApp, email, FTP and portal submissions land in one structured queue.",
+        "**Ingest:** each item is transcribed, tagged and matched with the right footage.",
+        "**Department brain:** a department-specific AI edits for house style, facts and headlines.",
+        "**Desk approves:** an editor signs off before anything goes to TV, OTT or digital."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Human control is the design, not an add-on",
+      "text": "Nothing is published without a desk editor's approval. The automation removes the grind; the editors keep the final say on every story."
+    },
+    {
+      "type": "h2",
+      "text": "The digital desk"
+    },
+    {
+      "type": "p",
+      "text": "Approved stories feed platform-specific drafts for X, Instagram, YouTube and Facebook. Each post is scheduled for its channel's best time, and engagement and audience sentiment flow back to the editors so the next drafts improve."
+    },
+    {
+      "type": "h2",
+      "text": "Want the same for your newsroom?"
+    },
+    {
+      "type": "p",
+      "text": "The same intake, checking and approval pattern applies beyond news. See the [Newsroom Automation service](/newsroom-automation) or the full [First India News case study](/case-studies/first-india-news)."
+    }
   ],
   "faqs": [
-    { "question": "Does the AI publish stories on its own?", "answer": "No. Human desk editors keep final sign-off before anything reaches broadcast or public feeds." },
-    { "question": "Which channels does it collect from?", "answer": "WhatsApp, email, FTP servers and a reporter web portal, merged into a single queue." },
-    { "question": "Can this be built for other organisations?", "answer": "Yes. The same multi-source intake and human-approval architecture applies to operations, education and enterprise workflows." }
-  ]
+    {
+      "question": "Does the AI publish stories on its own?",
+      "answer": "No. Human desk editors keep final sign-off before anything reaches broadcast or public feeds."
+    },
+    {
+      "question": "Which channels does it collect from?",
+      "answer": "WhatsApp, email, FTP servers and a reporter web portal, merged into a single queue."
+    },
+    {
+      "question": "Can this be built for other organisations?",
+      "answer": "Yes. The same multi-source intake and human-approval architecture applies to operations, education and enterprise workflows."
+    }
+  ],
+  "image": "/blog/how-first-india-news-automated-reporter-intake.png",
+  "imageAlt": "Cover for \"First India News Reporter Intake Case Study\": Newsroom Automation guide from Dorefin AI"
 }

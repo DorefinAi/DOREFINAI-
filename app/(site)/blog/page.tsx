@@ -73,6 +73,9 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
             <div className="blog-grid">
               {posts.map((p, i) => (
                 <a key={p.slug} href={`/blog/${p.slug}`} className={`blog-card${i === 0 && active === "all" ? " blog-card--lead" : ""}`}>
+                  {p.image && (
+                    <img className="blog-card__img" src={p.image} alt={p.imageAlt ?? ""} width={1200} height={630} loading={i < 2 ? "eager" : "lazy"} />
+                  )}
                   <div className="blog-meta">
                     <span className="blog-tag">{KIND_LABEL[p.kind]}</span>
                     <span>{formatDate(p.publishAt)}</span>

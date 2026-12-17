@@ -24,6 +24,9 @@ export type Post = {
   /** Shorter <title> text (aim for 45 characters or less); falls back to title */
   metaTitle?: string;
   description: string;
+  /** Cover image path under /public, e.g. /blog/<slug>.png (1200x630). Made by tools/make-blog-covers.py */
+  image?: string;
+  imageAlt?: string;
   kind: PostKind;
   publishAt: string; // ISO date or date-time; hidden until then
   updatedAt?: string;

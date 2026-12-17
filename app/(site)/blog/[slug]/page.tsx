@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishAt,
       modifiedTime: post.updatedAt ?? post.publishAt,
       authors: [post.author],
-      images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+      images: [{ url: post.image ?? "/og-image.png", width: 1200, height: 630, alt: post.imageAlt ?? post.title }],
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description, images: ["/og-image.png"] },
+    twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [post.image ?? "/og-image.png"] },
   };
 }
 
@@ -54,7 +54,7 @@ export default async function PostPage({ params }: Props) {
           ? { "@type": "Organization", name: post.author, url: "https://dorefinai.com/about" }
           : { "@type": "Person", name: post.author },
         publisher: { "@id": "https://dorefinai.com/#org" },
-        image: "https://dorefinai.com/og-image.png",
+        image: `https://dorefinai.com${post.image ?? "/og-image.png"}`,
         keywords: post.tags.join(", "),
         inLanguage: "en-IN",
       },
@@ -101,6 +101,9 @@ export default async function PostPage({ params }: Props) {
               </nav>
             )}
             <article>
+              {post.image && (
+                <img className="blog-cover" src={post.image} alt={post.imageAlt ?? ""} width={1200} height={630} fetchPriority="high" />
+              )}
               {post.illustrative && (
                 <p className="blog-note" style={{ marginBottom: 28 }}>
                   This is an illustrative blueprint, not a description of a specific client engagement.
@@ -135,6 +138,7 @@ export default async function PostPage({ params }: Props) {
               <div className="blog-grid">
                 {more.map((p) => (
                   <a key={p.slug} href={`/blog/${p.slug}`} className="blog-card">
+                    {p.image && <img className="blog-card__img" src={p.image} alt={p.imageAlt ?? ""} width={1200} height={630} loading="lazy" />}
                     <div className="blog-meta"><span className="blog-tag">{KIND_LABEL[p.kind]}</span><span>{formatDate(p.publishAt)}</span></div>
                     <h3>{p.title}</h3>
                     <p>{p.description}</p>
