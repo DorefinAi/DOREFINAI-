@@ -48,7 +48,7 @@ const ALL_INTENT_LINKS = [
   { href: "/social-media-automation", label: "Social Media Automation", sub: "Digital desk & sentiment" },
   { href: "/voice-ai-agents", label: "Voice AI Agents", sub: "Inbound & callback calls" },
   { href: "/private-ai", label: "Private AI", sub: "On-premise & VPC LLMs" },
-  { href: "/case-studies/first-india-news", label: "First India News Case Study", sub: "Newsroom in production" },
+  { href: "/case-studies/regional-news-network", label: "Newsroom Case Study", sub: "Regional news network, in production" },
 ];
 
 export default function IntentPage(props: IntentPageProps) {

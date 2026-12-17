@@ -2,28 +2,28 @@ import type { Metadata } from "next";
 import IntentPage from "@/components/site/IntentPage";
 
 export const metadata: Metadata = {
-  title: { absolute: "First India News Case Study | Dorefin AI" },
+  title: { absolute: "Newsroom Automation Case Study | Dorefin AI" },
   description:
-    "How Dorefin AI automated multi-channel newsroom ingestion and four-platform social publishing for First India News in Jaipur while keeping desk editors in control.",
-  alternates: { canonical: "/case-studies/first-india-news" },
+    "How Dorefin AI automated multi-channel newsroom intake and four-platform social publishing for a regional news network while keeping desk editors in control.",
+  alternates: { canonical: "/case-studies/regional-news-network" },
   openGraph: {
-    title: "First India News Automation Case Study | Dorefin AI",
+    title: "Newsroom Automation Case Study | Dorefin AI",
     description:
-      "Broadcast, OTT, and digital newsroom + digital desk automation running in production at First India News, Jaipur.",
-    url: "https://dorefinai.com/case-studies/first-india-news",
+      "Broadcast, OTT, and digital newsroom and digital desk automation running in production at a regional news network.",
+    url: "https://dorefinai.com/case-studies/regional-news-network",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
 };
 
-export default function FirstIndiaNewsCaseStudyPage() {
+export default function RegionalNewsNetworkCaseStudyPage() {
   return (
     <IntentPage
-      slug="/case-studies/first-india-news"
-      eyebrow="{CASE STUDY · FIRST INDIA NEWS · JAIPUR}"
-      h1="First India News"
-      plainAnswer="For First India News in Jaipur, Dorefin AI built an automated newsroom and digital publishing system covering broadcast, OTT, and web. Reporter submissions from WhatsApp, email, FTP, and web portals land in one structured queue, get transcribed and matched with footage, and await desk approval before multi-platform distribution."
+      slug="/case-studies/regional-news-network"
+      eyebrow="{CASE STUDY · REGIONAL NEWS NETWORK}"
+      h1="A Regional News Network"
+      plainAnswer="For a regional news network, Dorefin AI built an automated newsroom and digital publishing system covering broadcast, OTT, and web. Reporter submissions from WhatsApp, email, FTP, and web portals land in one structured queue, get transcribed and matched with footage, and await desk approval before multi-platform distribution."
       ctaProduct="Newsroom Automation"
-      serviceName="First India News Newsroom & Digital Desk Automation"
+      serviceName="Regional News Network Newsroom & Digital Desk Automation"
       serviceType="Broadcast and digital newsroom automation"
       flowKey="news"
       flowTitle="01 / Newsroom Ingestion & Editorial Workflow"
@@ -50,7 +50,7 @@ export default function FirstIndiaNewsCaseStudyPage() {
         outcome: "consistent multi-channel digital publishing without expanding headcount.",
       }}
       highlights={[
-        { label: "Client", value: "First India News (Jaipur)" },
+        { label: "Client", value: "Regional news network (name withheld)" },
         { label: "Coverage", value: "Broadcast TV, OTT & Digital" },
         { label: "Input consolidation", value: "4 → 1 (WhatsApp, Email, FTP, Portal)" },
         { label: "Digital channels", value: "4 automated (X, IG, YT, FB)" },
@@ -58,7 +58,7 @@ export default function FirstIndiaNewsCaseStudyPage() {
       ]}
       faqs={[
         {
-          question: "What problem did First India News face before automation?",
+          question: "What problem did the news network face before automation?",
           answer:
             "Field inputs arrived constantly across WhatsApp, email, FTP servers, and a reporter portal, forcing editors to hunt for matching assets manually and re-format the same story repeatedly for TV, OTT, web, and four social networks.",
         },
@@ -70,7 +70,7 @@ export default function FirstIndiaNewsCaseStudyPage() {
         {
           question: "Can Dorefin AI build a similar workflow for other organizations?",
           answer:
-            "Yes. While newsroom and digital desk automation was forged in production with First India News, we apply the same multi-source intake, deterministic checking, and human-approval architecture across operations, EdTech, and enterprise workflows.",
+            "Yes. While newsroom and digital desk automation was proven in production at a regional news network, we apply the same multi-source intake, deterministic checking, and human-approval architecture across operations, EdTech, and enterprise workflows.",
         },
       ]}
     />

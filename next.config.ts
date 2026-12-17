@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/products/:id", destination: "/products", permanent: true },
       { source: "/careers", destination: "/about", permanent: true },
+      { source: "/case-studies/first-india-news", destination: "/case-studies/regional-news-network", permanent: true },
+      { source: "/blog/how-first-india-news-automated-reporter-intake", destination: "/blog/how-a-regional-news-network-automated-reporter-intake", permanent: true },
     ];
   },
   async rewrites() {

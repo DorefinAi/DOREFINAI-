@@ -4,7 +4,7 @@ import IntentPage from "@/components/site/IntentPage";
 export const metadata: Metadata = {
   title: { absolute: "Newsroom Automation for TV, OTT & Digital | Dorefin AI" },
   description:
-    "Custom newsroom automation built in Jaipur and running in production at First India News. Consolidates WhatsApp, email, FTP, and portal inputs to TV, OTT, and digital.",
+    "Custom newsroom automation running in production at a regional news network. Consolidates WhatsApp, email, FTP, and portal inputs to TV, OTT, and digital.",
   alternates: { canonical: "/newsroom-automation" },
   openGraph: {
     title: "Newsroom Automation | Dorefin AI",
@@ -21,14 +21,14 @@ export default function NewsroomAutomationPage() {
       slug="/newsroom-automation"
       eyebrow="{NEWSROOM AUTOMATION · BROADCAST, OTT & DIGITAL}"
       h1="Newsroom Automation"
-      plainAnswer="Dorefin AI builds end-to-end newsroom automation for broadcast channels, OTT desks, and digital publishers. Running live at First India News, our pipeline unifies reporter submissions from WhatsApp, email, FTP, and web portals, transcribes and matches footage, applies desk-level style editing, and waits for human editor approval before publishing."
+      plainAnswer="Dorefin AI builds end-to-end newsroom automation for broadcast channels, OTT desks, and digital publishers. Running live at a regional news network, our pipeline unifies reporter submissions from WhatsApp, email, FTP, and web portals, transcribes and matches footage, applies desk-level style editing, and waits for human editor approval before publishing."
       ctaProduct="Newsroom Automation"
       serviceName="Newsroom Automation"
       serviceType="Broadcast and digital newsroom automation"
       flowKey="news"
       flowTitle="Multi-Channel Newsroom Pipeline"
       flowHook="From a reporter's WhatsApp to air, edited at every desk."
-      flowDesc="Built and running at First India News. Reporter inputs from four channels land in one queue, get transcribed and matched with footage, are edited by the department brain at each stage, and reach TV, OTT and digital once the desk approves."
+      flowDesc="Built and running at a regional news network. Reporter inputs from four channels land in one queue, get transcribed and matched with footage, are edited by the department brain at each stage, and reach TV, OTT and digital once the desk approves."
       flowSteps={[
         { lead: "Collect", text: "WhatsApp, email, FTP and portal inputs in one queue." },
         { lead: "Ingest:", text: "transcribe, tag and match the right footage." },
@@ -37,7 +37,7 @@ export default function NewsroomAutomationPage() {
       ]}
       flowOutcome="editors spend their time on judgement, not copy-paste."
       highlights={[
-        { label: "In production at", value: "First India News, Jaipur" },
+        { label: "In production at", value: "A regional news network" },
         { label: "Input ingestion", value: "4 → 1 (WhatsApp, Email, FTP, Portal)" },
         { label: "Output targets", value: "TV bulletins, OTT & Digital Web" },
         { label: "Editorial safety", value: "Mandatory desk editor sign-off" },

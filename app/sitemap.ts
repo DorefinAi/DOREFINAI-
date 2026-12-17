@@ -13,7 +13,7 @@ const pages: { path: string; priority: number; freq: Freq; modified: string }[] 
   { path: "/social-media-automation", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
   { path: "/voice-ai-agents", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
   { path: "/private-ai", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
-  { path: "/case-studies/first-india-news", priority: 0.9, freq: "monthly", modified: "2026-12-17" },
+  { path: "/case-studies/regional-news-network", priority: 0.9, freq: "monthly", modified: "2026-12-17" },
   { path: "/blog", priority: 0.8, freq: "daily", modified: "2026-12-17" },
   { path: "/products", priority: 0.8, freq: "monthly", modified: "2026-12-17" },
   { path: "/how-it-works", priority: 0.8, freq: "monthly", modified: "2026-12-17" },

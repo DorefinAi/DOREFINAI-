@@ -1,7 +1,7 @@
 {
-  "slug": "how-first-india-news-automated-reporter-intake",
-  "metaTitle": "First India News Reporter Intake Case Study",
-  "title": "How First India News Automated Reporter Intake Across Four Channels",
+  "slug": "how-a-regional-news-network-automated-reporter-intake",
+  "metaTitle": "Newsroom Reporter Intake Case Study",
+  "title": "How a Regional News Network Automated Reporter Intake Across Four Channels",
   "description": "A Jaipur news channel's stories arrived by WhatsApp, email, FTP and a web portal. Here is how one queue, department brains and desk approval replaced the copy-paste.",
   "kind": "case-study",
   "publishAt": "2026-12-17T00:00:00+05:30",
@@ -20,14 +20,14 @@
   "body": [
     {
       "type": "p",
-      "text": "First India News is a broadcast, OTT and digital news operation in Jaipur. Its reporters send material all day, and before automation that material arrived over four disconnected channels: WhatsApp, email, FTP servers and a reporter web portal."
+      "text": "A regional news network runs broadcast, OTT and digital output. Its reporters send material all day, and before automation that material arrived over four disconnected channels: WhatsApp, email, FTP servers and a reporter web portal."
     },
     {
       "type": "stats",
       "items": [
         {
           "label": "Client",
-          "value": "First India News, Jaipur"
+          "value": "Regional news network (name withheld)"
         },
         {
           "label": "Coverage",
@@ -83,7 +83,7 @@
     },
     {
       "type": "p",
-      "text": "The same intake, checking and approval pattern applies beyond news. See the [Newsroom Automation service](/newsroom-automation) or the full [First India News case study](/case-studies/first-india-news)."
+      "text": "The same intake, checking and approval pattern applies beyond news. See the [Newsroom Automation service](/newsroom-automation) or the full [newsroom automation case study](/case-studies/regional-news-network)."
     }
   ],
   "faqs": [
@@ -100,6 +100,6 @@
       "answer": "Yes. The same multi-source intake and human-approval architecture applies to operations, education and enterprise workflows."
     }
   ],
-  "image": "/blog/how-first-india-news-automated-reporter-intake.png",
-  "imageAlt": "Cover for \"First India News Reporter Intake Case Study\": Newsroom Automation guide from Dorefin AI"
+  "image": "/blog/how-a-regional-news-network-automated-reporter-intake.png",
+  "imageAlt": "Cover for \"Newsroom Reporter Intake Case Study\": Newsroom Automation guide from Dorefin AI"
 }

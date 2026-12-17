@@ -105,7 +105,7 @@ export function SiteFooter() {
             <a href="/social-media-automation">Social Media Automation</a>
             <a href="/voice-ai-agents">Voice AI Agents</a>
             <a href="/private-ai">Private AI</a>
-            <a href="/case-studies/first-india-news">First India News</a>
+            <a href="/case-studies/regional-news-network">Newsroom Case Study</a>
           </nav>
           <div className="ox-footer-col">
             <h2>Connect</h2>

@@ -18,7 +18,7 @@
 - [Socia AI](https://www.sociaai.in/): breaking news files in, ready-to-post X posts out (Hindi or English)
 
 ## Proof
-- [First India News case study](https://dorefinai.com/case-studies/first-india-news)
+- [Newsroom automation case study](https://dorefinai.com/case-studies/regional-news-network)
 
 ## Contact
 - arathore@dorefinai.com · +91 90191 93141
