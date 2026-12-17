@@ -13,7 +13,8 @@ const LINKS = [
   { href: "/", label: "Home", index: "01" },
   { href: "/products", label: "Solutions", index: "02" },
   { href: "/how-it-works", label: "Process", index: "03" },
-  { href: "/about", label: "About", index: "04" },
+  { href: "/blog", label: "Blog", index: "04" },
+  { href: "/about", label: "About", index: "05" },
 ];
 
 export function SiteNav() {
@@ -60,7 +61,7 @@ export function SiteNav() {
           ))}
           <li>
             <a href="/contact">
-              Contact <span>05</span>
+              Contact <span>06</span>
             </a>
           </li>
         </ul>

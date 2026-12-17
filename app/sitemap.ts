@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getPosts } from "@/lib/blog";
 
 const BASE = "https://dorefinai.com";
 type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
@@ -13,6 +14,7 @@ const pages: { path: string; priority: number; freq: Freq; modified: string }[] 
   { path: "/voice-ai-agents", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
   { path: "/private-ai", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
   { path: "/case-studies/first-india-news", priority: 0.9, freq: "monthly", modified: "2026-12-17" },
+  { path: "/blog", priority: 0.8, freq: "daily", modified: "2026-12-17" },
   { path: "/products", priority: 0.8, freq: "monthly", modified: "2026-12-17" },
   { path: "/how-it-works", priority: 0.8, freq: "monthly", modified: "2026-12-17" },
   { path: "/about", priority: 0.7, freq: "monthly", modified: "2026-12-17" },
@@ -21,11 +23,19 @@ const pages: { path: string; priority: number; freq: Freq; modified: string }[] 
   { path: "/terms", priority: 0.3, freq: "yearly", modified: "2026-12-17" },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.map((p) => ({
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPosts();
+  const postEntries: MetadataRoute.Sitemap = posts.map((p) => ({
+    url: `${BASE}/blog/${p.slug}`,
+    lastModified: new Date(p.updatedAt ?? p.publishAt),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+  const pageEntries: MetadataRoute.Sitemap = pages.map((p) => ({
     url: p.path === "/" ? `${BASE}/` : `${BASE}${p.path}`,
     lastModified: new Date(`${p.modified}T00:00:00.000Z`),
     changeFrequency: p.freq,
     priority: p.priority,
   }));
+  return [...pageEntries, ...postEntries];
 }
