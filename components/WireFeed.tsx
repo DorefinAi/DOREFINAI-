@@ -27,7 +27,7 @@ export default function WireFeed() {
     <figure className="mock">
       <div className="mock-head">
         Assignment desk
-        <span className="mock-tag">Vartmaan AI</span>
+        <span className="mock-tag">Vartamaan AI</span>
       </div>
       <ol className="wire">
         {items.map((item, index) => {

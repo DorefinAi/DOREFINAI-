@@ -101,12 +101,12 @@ export const defaultContent = {
     items: [
       {
         id: "vartmaan",
-        name: "Vartmaan AI",
+        name: "Vartamaan AI",
         tagline: "The Newsroom, Reimagined.",
         short:
           "News automation for modern media houses. From wire to assignment-ready story: faster, smarter, always on.",
         description:
-          "Vartmaan AI is intelligent news automation built for modern media houses. It works alongside your newsroom systems and speeds up the trip from source to screen, taking on the repetitive, time-critical tasks that slow your team down.",
+          "Vartamaan AI is intelligent news automation built for modern media houses. It works alongside your newsroom systems and speeds up the trip from source to screen, taking on the repetitive, time-critical tasks that slow your team down.",
         capabilities: [
           {
             title: "Smart wire ingestion",
@@ -268,7 +268,7 @@ export const defaultContent = {
       {
         question: "What does Dorefin AI build?",
         answer:
-          "AI products for media and digital teams. Vartmaan AI automates newsroom work from wire ingestion to assignment-ready drafts. Socia AI helps content teams create, adapt, schedule, and optimise across platforms.",
+          "AI products for media and digital teams. Vartamaan AI automates newsroom work from wire ingestion to assignment-ready drafts. Socia AI helps content teams create, adapt, schedule, and optimise across platforms.",
       },
       {
         question: "Do we have to replace the systems we already use?",
@@ -283,12 +283,12 @@ export const defaultContent = {
       {
         question: "Who are the products for?",
         answer:
-          "Vartmaan AI is for news channels, digital newsrooms, wire services, and media houses. Socia AI is for digital media teams, social media managers, brand teams, and content agencies.",
+          "Vartamaan AI is for news channels, digital newsrooms, wire services, and media houses. Socia AI is for digital media teams, social media managers, brand teams, and content agencies.",
       },
       {
         question: "Can we use the products today?",
         answer:
-          "Not yet. Vartmaan AI and Socia AI are both in pre-release. Register your interest from the contact page, tell us what you’re working on, and we’ll reply personally within 24 hours.",
+          "Not yet. Vartamaan AI and Socia AI are both in pre-release. Register your interest from the contact page, tell us what you’re working on, and we’ll reply personally within 24 hours.",
       },
       {
         question: "Where is Dorefin AI based?",
@@ -357,7 +357,7 @@ export const defaultContent = {
         "Exploring what AI can do for your team? Want to hear when our products open up? Just have a question? Reach out. We answer every message personally. No bots, no ticket numbers.",
     },
     formHeading: "Send us a message",
-    interests: ["Custom AI automation", "Vartmaan AI", "Socia AI", "Both", "General Inquiry"],
+    interests: ["Custom AI automation", "Vartamaan AI", "Socia AI", "Both", "General Inquiry"],
     submitLabel: "Send message",
     confirmation:
       "Thank you for reaching out! We’ll get back to you within 24 hours. If it’s urgent, call us directly at +91 9019193141.",

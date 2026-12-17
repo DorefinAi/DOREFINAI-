@@ -614,7 +614,7 @@
     }
 
     // Shape expected by the Next.js /api/contact route (name, email, company, interest, message).
-    var interestMap = { "Custom AI automation": "Custom AI automation", "Vartmaan AI": "Vartmaan AI", "Socia AI": "Socia AI", "Both products": "Both", "Not sure yet": "General Inquiry" };
+    var interestMap = { "Custom AI automation": "Custom AI automation", "Vartamaan AI": "Vartamaan AI", "Socia AI": "Socia AI", "Both products": "Both", "Not sure yet": "General Inquiry" };
     var payload = {
       name: data.name,
       email: data.email,

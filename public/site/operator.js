@@ -308,7 +308,7 @@
         role: "Structured AI Extraction & Audit"
       },
       {
-        quote: "\"When an industry needed scattered field drops turned into structured outputs and distributed across 4 channels, we shipped Vartmaan AI and Socia AI.\"",
+        quote: "\"When an industry needed scattered field drops turned into structured outputs and distributed across 4 channels, we shipped Vartamaan AI and Socia AI.\"",
         author: "Vertical Platform Engineering",
         role: "End-to-End Product Architecture"
       },
@@ -416,11 +416,11 @@
       },
       vartmaan: {
         img: "/site/screens/vartmaan-overview.webp",
-        alt: "Vartmaan AI multi-source intake platform overview",
-        title: "Vartmaan AI: Multi-Source Intake Engine",
+        alt: "Vartamaan AI multi-source intake platform overview",
+        title: "Vartamaan AI: Multi-Source Intake Engine",
         desc: "A shipped vertical platform unifying WhatsApp, Outlook, FTP media drops, and RSS feeds into one human-reviewed queue.",
         href: "/products#vartmaan-title",
-        cta: "Inspect Vartmaan details"
+        cta: "Inspect Vartamaan details"
       },
       socia: {
         img: "/site/screens/socia-dashboard.webp",

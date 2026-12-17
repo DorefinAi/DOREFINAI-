@@ -71,7 +71,9 @@ export async function POST(request: Request) {
 
   const { interests } = (await getContent()).contact;
   const picked = text(body.interest ?? scope, 100);
-  const interest = interests.includes(picked) ? picked : (interests.at(-1) ?? "");
+  // Compare ignoring the old "Vartmaan" spelling, so saved admin lists written before the rename still match.
+  const canon = (v: string) => v.toLowerCase().replace("vartmaan", "vartamaan");
+  const interest = interests.find((i) => canon(i) === canon(picked)) ?? (interests.at(-1) ?? "");
 
   try {
     await addMessage({ name, email, phone, company, interest, message });
