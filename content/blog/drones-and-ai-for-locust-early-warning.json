@@ -1,0 +1,232 @@
+{
+  "slug": "drones-and-ai-for-locust-early-warning",
+  "title": "Drones, field data and AI for locust early warning",
+  "metaTitle": "Drones and AI for Locust Early Warning",
+  "description": "Locust control works when outbreaks are found early, while hopper bands are still small and treatable. That depends on survey teams covering huge areas, and...",
+  "kind": "guide",
+  "publishAt": "2026-12-20T09:00:00+05:30",
+  "author": "Aditya Rathore",
+  "keyword": "locust early warning ai drones",
+  "tags": [
+    "drones",
+    "computer vision",
+    "early warning",
+    "GIS"
+  ],
+  "illustrative": true,
+  "service": {
+    "href": "/ai-workflow-automation",
+    "label": "AI Workflow Automation"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "Locust control works when outbreaks are found early, while hopper bands are still small and treatable. That depends on survey teams covering huge areas, and on someone turning their findings into a forecast fast enough to act. This piece sets out how a digital monitoring platform with drone imagery and AI detection could support plant-protection teams, and how Dorefin AI can deliver a first version in 8 to 10 weeks."
+    },
+    {
+      "type": "h2",
+      "text": "The problem"
+    },
+    {
+      "type": "p",
+      "text": "Agriculture ministries and international agencies in Central Asia and elsewhere are now tendering for exactly this: a digital platform for locust monitoring and forecasting that uses AI and unmanned aerial vehicles (drones). The problems behind those tenders are well known to anyone who has worked a locust season:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Vast, remote survey areas.** Breeding and egg-laying sites are spread across steppe and semi-desert, far from roads and network coverage.",
+        "**Slow reporting.** Survey findings are often written on paper or in spreadsheets and reach the national centre days later, when the window for early treatment is closing.",
+        "**Inconsistent records.** Teams describe density, development stage and habitat in different ways, which makes regional comparison and trend analysis hard.",
+        "**Too much imagery to review.** Drones can photograph large areas quickly, but nobody has time to inspect thousands of images by eye.",
+        "**Forecasts based on experience alone.** Expert judgment is valuable, but it is hard to combine with weather, vegetation and soil data at scale.",
+        "**Cross-border risk.** Swarms ignore borders, so data has to be shareable with neighbouring countries in an agreed format."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A theoretical approach"
+    },
+    {
+      "type": "p",
+      "text": "The platform has four parts: a field app for survey teams, a drone imagery pipeline with AI detection, a risk and forecast model, and a map-based dashboard. A specialist reviews every AI finding before it drives a control decision."
+    },
+    {
+      "type": "h3",
+      "text": "Field survey app"
+    },
+    {
+      "type": "p",
+      "text": "An offline-first mobile app replaces paper forms with a standard survey record: GPS point, date, species, development stage, density, vegetation state and photos."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Offline-first**: the app saves records on the device and syncs when a connection returns. Example: a team surveys for three days without signal, and all records upload when they reach the district office."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Pick lists and range checks keep records consistent across teams, and the app works in the local languages the teams use."
+    },
+    {
+      "type": "h3",
+      "text": "Drone imagery pipeline"
+    },
+    {
+      "type": "p",
+      "text": "Drone flights over suspected sites upload imagery to the platform, where it is cut into tiles, tagged with location and passed to detection models."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Object detection**: an AI model that finds and outlines specific things in an image. Example: on a drone photo, the model draws boxes around patches that look like hopper bands and estimates their size.",
+        "**Human-in-the-loop review**: an expert confirms or rejects what the model found before it counts. Example: a plant-protection officer sees the 40 highest-confidence detections from today’s flights, confirms 31, and those become survey records."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Each confirmation or correction is saved as new training data, so the model improves season by season."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Active learning**: the model asks experts to label the images it is least sure about, which improves it fastest with the least labelling effort. Example: instead of labelling 5,000 random images, experts label the 300 the model found most confusing."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Habitat and risk mapping"
+    },
+    {
+      "type": "p",
+      "text": "Satellite data shows where vegetation and soil conditions favour breeding."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**NDVI (Normalised Difference Vegetation Index)**: a satellite measure of how green and dense vegetation is. Example: a patch of steppe turning green after rain shows a rising NDVI, which can signal favourable conditions for hatching."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "A risk model combines survey history, confirmed detections, NDVI, rainfall, temperature and soil moisture for each grid cell of the map."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Gradient-boosted model**: a widely used machine-learning method that combines many simple decision rules into one accurate prediction and shows which inputs mattered most. Example: it rates a grid cell as high risk next fortnight and shows that recent rain and last year’s egg-field records drove the score."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The forecast supports experts; it does not replace them. Each risk map shows its inputs and confidence, so a specialist can overrule it."
+    },
+    {
+      "type": "h3",
+      "text": "Map dashboard and alerts"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**GIS (geographic information system)**: software that stores and shows data on maps. Example: a national map shows survey points, confirmed hopper bands and high-risk zones, filterable by district and week."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The dashboard plans survey routes toward high-risk cells, tracks treated areas, and sends alerts to district teams when a confirmed infestation crosses an agreed threshold. Data can be exported in agreed formats for regional sharing."
+    },
+    {
+      "type": "h3",
+      "text": "How the parts connect"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Survey teams record findings in the field app; drone flights upload imagery.",
+        "Detection models flag likely infestations; experts confirm or reject them.",
+        "Confirmed records join the survey database.",
+        "The risk model combines field records with satellite and weather data into a forecast map.",
+        "The dashboard guides survey planning, control operations and alerts.",
+        "Expert corrections feed back into model training for the next season."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+    },
+    {
+      "type": "p",
+      "text": "Dorefin AI is an AI automation studio in Jaipur. We build on your tools and your data, and specialists on your team approve anything that matters. In 10 weeks we would deliver a working first version on real data, ready for field use; detection and forecast accuracy then improve with each season of labelled data."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Weeks",
+        "What happens",
+        "What you have at the end"
+      ],
+      "rows": [
+        [
+          "1",
+          "Workshops with plant-protection specialists: survey protocol, species, stages, existing data and drone hardware",
+          "Written scope, data inventory and survey record standard"
+        ],
+        [
+          "2",
+          "Data model and platform setup in your environment; import historical survey records",
+          "Central database with past seasons loaded"
+        ],
+        [
+          "3 to 4",
+          "Offline-first field app with your survey form, maps and photo capture",
+          "App in field testing with one survey team"
+        ],
+        [
+          "4 to 5",
+          "Drone imagery pipeline; labelling tool; first detection model trained on your labelled images",
+          "Detections with an expert review queue"
+        ],
+        [
+          "6",
+          "Satellite vegetation and weather data feeds; habitat layers",
+          "Habitat maps per grid cell"
+        ],
+        [
+          "7",
+          "First risk model, tested against past seasons",
+          "Forecast map with inputs and confidence shown"
+        ],
+        [
+          "8",
+          "GIS dashboard, survey route planning, alerts and data exports",
+          "Dashboard for national and district teams"
+        ],
+        [
+          "9 to 10",
+          "Field pilot, fixes, training for specialists and IT staff, runbooks and handover",
+          "Platform in use, documentation and a trained team"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "IP protection and data security"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**You own it.** Source code, labelled datasets, trained models and all outputs belong to you, with documentation so your team can retrain and run them without us.",
+        "**Data stays in-country.** We deploy in your own servers or a cloud region you choose, so survey and imagery data stay within national jurisdiction.",
+        "**No training on your data for anyone else.** Your imagery and survey records are used only to build your models, never to train third-party or Dorefin AI models.",
+        "**Access control and audit.** Role-based access for national, district and field users, with logs of who viewed, edited or exported data.",
+        "**Encryption.** In transit and at rest, including records stored on field devices.",
+        "**Open formats.** Data and models are delivered in standard, documented formats, so nothing is locked to one vendor.",
+        "**Contracts that match.** NDA before discovery and clear ownership and data terms in the contract."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If your organisation is planning digital pest monitoring, we would be glad to work through this design with your specialists. Get in touch at dorefinai.com."
+    }
+  ]
+}

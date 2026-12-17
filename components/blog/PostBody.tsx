@@ -39,6 +39,15 @@ export default function PostBody({ body }: { body: Block[] }) {
                 ))}
               </dl>
             );
+          case "table":
+            return (
+              <div key={i} className="blog-table-wrap">
+                <table className="blog-table">
+                  <thead><tr>{b.headers.map((h, j) => <th key={j}><Inline text={h} /></th>)}</tr></thead>
+                  <tbody>{b.rows.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}><Inline text={c} /></td>)}</tr>)}</tbody>
+                </table>
+              </div>
+            );
           case "quote":
             return (
               <blockquote key={i}>

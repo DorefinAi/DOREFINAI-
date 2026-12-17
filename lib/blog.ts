@@ -13,13 +13,16 @@ export type Block =
   | { type: "ol"; items: string[] }
   | { type: "callout"; title: string; text: string }
   | { type: "stats"; items: { label: string; value: string }[] }
-  | { type: "quote"; text: string; cite?: string };
+  | { type: "quote"; text: string; cite?: string }
+  | { type: "table"; headers: string[]; rows: string[][] };
 
 export type PostKind = "case-study" | "guide" | "comparison" | "india";
 
 export type Post = {
   slug: string;
   title: string;
+  /** Shorter <title> text (aim for 45 characters or less); falls back to title */
+  metaTitle?: string;
   description: string;
   kind: PostKind;
   publishAt: string; // ISO date or date-time; hidden until then
@@ -77,7 +80,10 @@ async function readAll(): Promise<Post[]> {
 }
 
 /** Published posts, newest first. */
-export async function getPosts(now = new Date()): Promise<Post[]> {
+// For previewing scheduled posts locally: BLOG_NOW=2026-12-30 npm run dev. Ignored in production builds.
+const previewNow = () => (process.env.NODE_ENV !== "production" && process.env.BLOG_NOW ? new Date(process.env.BLOG_NOW) : new Date());
+
+export async function getPosts(now = previewNow()): Promise<Post[]> {
   return (await readAll())
     .filter((p) => Date.parse(p.publishAt) <= now.getTime())
     .sort((a, b) => Date.parse(b.publishAt) - Date.parse(a.publishAt));
@@ -90,7 +96,12 @@ export async function getPost(slug: string): Promise<Post | null> {
 
 export function readingMinutes(post: Post): number {
   const text = post.body
-    .map((b) => ("text" in b ? b.text : "items" in b ? b.items.map((i) => (typeof i === "string" ? i : i.value)).join(" ") : ""))
+    .map((b) =>
+      "text" in b ? b.text
+      : "items" in b ? b.items.map((i) => (typeof i === "string" ? i : i.value)).join(" ")
+      : "rows" in b ? [...b.headers, ...b.rows.flat()].join(" ")
+      : "",
+    )
     .join(" ");
   return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 }

@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Post not found", robots: { index: false } };
   const url = `https://dorefinai.com/blog/${post.slug}`;
   return {
-    title: post.title,
+    title: post.metaTitle ?? post.title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     keywords: [post.keyword, ...post.tags],
@@ -50,7 +50,9 @@ export default async function PostPage({ params }: Props) {
         description: post.description,
         datePublished: post.publishAt,
         dateModified: post.updatedAt ?? post.publishAt,
-        author: { "@type": "Organization", name: post.author, url: "https://dorefinai.com/about" },
+        author: post.author.startsWith("Dorefin")
+          ? { "@type": "Organization", name: post.author, url: "https://dorefinai.com/about" }
+          : { "@type": "Person", name: post.author },
         publisher: { "@id": "https://dorefinai.com/#org" },
         image: "https://dorefinai.com/og-image.png",
         keywords: post.tags.join(", "),

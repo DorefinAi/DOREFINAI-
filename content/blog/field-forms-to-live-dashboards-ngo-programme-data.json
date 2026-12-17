@@ -1,0 +1,230 @@
+{
+  "slug": "field-forms-to-live-dashboards-ngo-programme-data",
+  "title": "From field forms to live dashboards: automating programme data for NGOs and funded programmes",
+  "metaTitle": "NGO Programme Data: Forms to Live Dashboards",
+  "description": "Most programme teams already collect plenty of data. What they lack is a way for it to flow from the field to a trusted dashboard and a funder report...",
+  "kind": "guide",
+  "publishAt": "2026-12-19T09:00:00+05:30",
+  "author": "Aditya Rathore",
+  "keyword": "ngo programme data dashboard automation",
+  "tags": [
+    "NGO",
+    "dashboards",
+    "data pipelines",
+    "automation"
+  ],
+  "illustrative": true,
+  "service": {
+    "href": "/ai-workflow-automation",
+    "label": "AI Workflow Automation"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "Most programme teams already collect plenty of data. What they lack is a way for it to flow from the field to a trusted dashboard and a funder report without weeks of copying, cleaning and reconciling spreadsheets. This piece sets out how we would build that pipeline, and how Dorefin AI can deliver it in 8 to 10 weeks with your data kept in your hands."
+    },
+    {
+      "type": "h2",
+      "text": "The problem"
+    },
+    {
+      "type": "p",
+      "text": "We keep seeing the same requests in public tenders from education NGOs, community health providers and early-childhood programmes: automate programme data, check it as it arrives, and give staff and leadership current dashboards. Behind those requests sit familiar pains:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Manual compiling.** Field staff fill forms, district teams merge spreadsheets, and the head office rebuilds the numbers every month before anyone can look at them.",
+        "**Errors found too late.** A wrong school code or an impossible date is caught at report time, weeks after anyone could fix it at the source.",
+        "**One indicator, three definitions.** “Active learner” or “client served” means something slightly different in each district or grant, so totals don’t add up.",
+        "**Many funders, many formats.** Each grant wants its own template, frequency and breakdown, so the same data is reshaped by hand again and again.",
+        "**Weak connectivity.** Facilitators and home visitors work where the network drops, so web-only tools fail exactly where data is created.",
+        "**Sensitive records.** Data about children, families and clients needs strict access control and must stay inside the right legal boundaries."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A theoretical approach"
+    },
+    {
+      "type": "p",
+      "text": "The goal is simple to state: enter data once, check it at the point of entry, and let every dashboard and report read from the same trusted store."
+    },
+    {
+      "type": "h3",
+      "text": "Capture that works offline"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Offline-first app**: an app that saves everything on the phone first and syncs to the server when a connection returns. Example: a home visitor records five sessions in a village with no signal, and they upload automatically on the bus back."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Forms carry validation rules at entry (allowed ranges, required fields, consistency checks), so most errors never leave the phone. Where the organisation already uses tools such as KoboToolbox, ODK, Google Sheets or a CRM, we connect to them rather than replace them."
+    },
+    {
+      "type": "h3",
+      "text": "Pipelines instead of copy-paste"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**ETL (extract, transform, load)**: automated jobs that pull data from each source, clean and reshape it, and load it into one central store. Example: every night the job pulls new attendance forms, maps old school codes to new ones, and loads them into the warehouse.",
+        "**Data warehouse**: one database organised for reporting, where every number on every dashboard comes from. Example: the leadership dashboard and the district dashboard both read “sessions held” from the same table, so they always agree."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "One indicator dictionary"
+    },
+    {
+      "type": "p",
+      "text": "Each indicator gets one written definition, formula, owner and disaggregation (by gender, age band, district). The pipeline calculates indicators from that dictionary, so a change in definition is made once and flows everywhere, with the history kept."
+    },
+    {
+      "type": "h3",
+      "text": "Data quality as a daily routine"
+    },
+    {
+      "type": "p",
+      "text": "Rules run on every load and produce a short exceptions list for the people who can fix them: duplicates, missing visits, values out of range."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Anomaly detection**: flagging values that look unusual compared with the past pattern. Example: a centre that normally reports 40 learners suddenly reports 400, and the data officer is asked to confirm before it reaches the dashboard."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Dashboards by role"
+    },
+    {
+      "type": "p",
+      "text": "Field coordinators see their own sites and today’s gaps. Programme managers see progress against targets. Leadership sees a few headline indicators with trends."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Role-based access control (RBAC)**: each person sees only what their role allows. Example: a district officer sees named records for their district only, while head office sees totals without names."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Funder reports that build themselves"
+    },
+    {
+      "type": "p",
+      "text": "Each funder’s template is set up once and filled from the warehouse on schedule. An AI assistant drafts the narrative paragraphs from the numbers (what changed, where, against which target) for a programme officer to edit and approve. Nothing is sent without that approval."
+    },
+    {
+      "type": "h3",
+      "text": "Asking questions in plain language"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Text-to-SQL**: turning a plain-language question into a database query. Example: “How many girls completed level 2 in Jaipur district this quarter?” becomes a query on approved tables, and the answer shows the query used so it can be checked."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "This works only over the approved indicators and respects the same access rules as the dashboards."
+    },
+    {
+      "type": "h3",
+      "text": "How the parts connect"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Field staff capture data in the offline-first app or the tools they already use.",
+        "Validation at entry catches most errors on the spot.",
+        "Nightly or hourly pipelines load the warehouse and run quality checks.",
+        "Indicators are calculated from the dictionary.",
+        "Role-based dashboards, funder templates and plain-language questions all read from the same store.",
+        "Exceptions go back to the people who can fix them at source."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+    },
+    {
+      "type": "p",
+      "text": "Dorefin AI is an AI automation studio in Jaipur. We build on your tools and your data, and a person on your team approves anything that matters. The first dashboard reaches real users halfway through."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Weeks",
+        "What happens",
+        "What you have at the end"
+      ],
+      "rows": [
+        [
+          "1",
+          "Map data sources, forms, reports owed and who uses which numbers",
+          "Written scope and a draft indicator dictionary"
+        ],
+        [
+          "2",
+          "Agree indicator definitions; design the warehouse and access roles",
+          "Signed-off dictionary, data model and access matrix"
+        ],
+        [
+          "3 to 4",
+          "Pipelines from existing sources; historical data migrated and reconciled",
+          "Warehouse loading automatically, with a reconciliation report"
+        ],
+        [
+          "5",
+          "Offline-first capture app or improved forms with validation rules",
+          "App or forms in pilot with one site or district"
+        ],
+        [
+          "6",
+          "Data quality rules, anomaly flags and exceptions lists",
+          "Daily quality report sent to data officers"
+        ],
+        [
+          "7",
+          "Role-based dashboards for field, programme and leadership teams",
+          "Dashboards live for pilot users"
+        ],
+        [
+          "8",
+          "Funder report templates and AI-drafted narratives with approval step",
+          "First funder report produced from the warehouse"
+        ],
+        [
+          "9 to 10",
+          "Rollout to all sites, plain-language questions, training, runbooks and handover",
+          "Live platform, documentation and a trained team"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "IP protection and data security"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**You own it.** Source code, data models, pipelines, dashboards and any models we train belong to you, with documentation to run them without us.",
+        "**Data stays where it should.** We deploy in your cloud account or a region you choose, so records of children, families and clients stay within the agreed jurisdiction.",
+        "**No training on your data.** Your records are never used to train third-party or Dorefin AI models. AI features use providers under terms that do not retain or train on your data, or models hosted in your environment.",
+        "**Access control and audit.** Role-based access, single sign-on where you have it, and logs of who viewed or exported what.",
+        "**Encryption.** In transit and at rest, including on the phone for offline records.",
+        "**Minimum necessary data.** Personal identifiers are kept out of dashboards and AI prompts unless a role needs them; pseudonymised IDs are used elsewhere.",
+        "**Contracts that match.** NDA before discovery, a data processing agreement, and alignment with India’s DPDP Act or the data law that applies to you."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If your team still rebuilds its numbers by hand every month, we would be glad to map a pipeline for your own programmes. Get in touch at dorefinai.com."
+    }
+  ]
+}

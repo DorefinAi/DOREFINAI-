@@ -1,0 +1,222 @@
+{
+  "slug": "ai-ad-creative-and-campaign-automation",
+  "title": "AI ad creative and campaign automation, with a person approving every rupee",
+  "metaTitle": "AI Ad Creative and Campaign Automation",
+  "description": "Performance teams, agencies and digital media houses spend hours turning one brief into dozens of ad variants and then setting each one up by hand in Meta...",
+  "kind": "guide",
+  "publishAt": "2026-12-22T09:00:00+05:30",
+  "author": "Aditya Rathore",
+  "keyword": "ai ad creative automation",
+  "tags": [
+    "ad automation",
+    "creative",
+    "campaigns",
+    "human approval"
+  ],
+  "illustrative": true,
+  "service": {
+    "href": "/ai-workflow-automation",
+    "label": "AI Workflow Automation"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "Performance teams, agencies and digital media houses spend hours turning one brief into dozens of ad variants and then setting each one up by hand in Meta and TikTok. AI can take most of that repetitive work, but only if spending stays under firm rules and a person signs off before money moves. This piece sets out how we would build that system, and how Dorefin AI can deliver it in 8 to 10 weeks."
+    },
+    {
+      "type": "h2",
+      "text": "The problem"
+    },
+    {
+      "type": "p",
+      "text": "We see this request regularly from agencies and growth teams: automate ad creatives and campaign launches on Meta and TikTok with AI, APIs and budget rules. The day-to-day pains behind it:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Variant volume.** Each campaign needs many combinations of hook, image or video, caption, format and audience, and creatives tire quickly.",
+        "**Manual setup.** Building campaigns, ad sets and ads in each ads manager is slow, repetitive and easy to get wrong.",
+        "**Costly mistakes.** A missing zero in a budget or a wrong audience can burn money in hours.",
+        "**Brand and policy risk.** Generated copy or images that break brand rules or platform ad policies get rejected or, worse, go live.",
+        "**Slow learning loop.** Results come back in different dashboards, so deciding what to pause, scale or remake waits for someone to compile a report."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A theoretical approach"
+    },
+    {
+      "type": "p",
+      "text": "The system has five stages: brief, generate, review, launch and learn. AI does the volume work in each stage; people approve the creative and the spend."
+    },
+    {
+      "type": "h3",
+      "text": "Structured brief"
+    },
+    {
+      "type": "p",
+      "text": "A short form captures product, offer, audience, markets, budget, dates, brand rules and banned claims. This becomes the single source for everything generated later."
+    },
+    {
+      "type": "h3",
+      "text": "Creative generation within brand rules"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Large language model (LLM)**: an AI model that writes and edits text. Example: from one brief it drafts 20 headline and caption options in the brand’s tone, in English and Hindi.",
+        "**Generative image and video models**: AI that creates or edits visuals from a description or a reference. Example: it places the product photo on five seasonal backgrounds sized for Reels, Stories and TikTok.",
+        "**Brand and policy checks**: automatic rules applied to every variant before a person sees it. Example: a caption that promises “guaranteed returns” or uses the wrong logo colour is blocked with the reason shown."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Where brand templates exist, the system fills them rather than inventing layouts, which keeps the look consistent."
+    },
+    {
+      "type": "h3",
+      "text": "Human review"
+    },
+    {
+      "type": "p",
+      "text": "A review screen shows the variants grouped by angle. The marketer approves, edits or rejects each one, and the reasons are saved to improve the next round."
+    },
+    {
+      "type": "h3",
+      "text": "Launch through the platform APIs"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**API (application programming interface)**: a way for software to talk to another service directly instead of a person clicking through screens. Example: the system creates a campaign, three ad sets and twelve ads in Meta Ads Manager in one step, through the Meta Marketing API."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The same applies to TikTok through its API for Business. Every launch passes a rules engine first:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Rules engine**: a set of if-then checks the system runs before and after launch. Example: daily budget per ad set must stay under the approved cap; any campaign over ₹50,000 a day needs a second approver; ads stay paused until a person presses Launch.",
+        "**Kill rules**: automatic actions when results cross a limit. Example: pause an ad whose cost per acquisition is twice the target after a set spend, and tell the owner."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Learn and refresh"
+    },
+    {
+      "type": "p",
+      "text": "Performance data flows back from both platforms into one dashboard, by creative angle, format and audience."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Creative fatigue detection**: spotting when an ad’s results drop because the audience has seen it too often. Example: click-through rate falls steadily over a week while frequency rises, so the system suggests new variants on the winning angle.",
+        "**A/B testing**: showing two versions to similar audiences to see which does better. Example: the same video with two different opening lines, each with equal budget for three days."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The system then proposes the next round of variants, which go back through review."
+    },
+    {
+      "type": "h3",
+      "text": "How the parts connect"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "A brief is entered once.",
+        "AI drafts copy and visuals; brand and policy checks filter them.",
+        "A marketer approves the shortlist.",
+        "The system builds campaigns through the Meta and TikTok APIs, paused, within budget rules.",
+        "A person presses Launch; kill rules guard spend while it runs.",
+        "Results return to one dashboard and seed the next round."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The same design fits digital media houses promoting shows, live events and subscriptions across their own social channels."
+    },
+    {
+      "type": "h2",
+      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+    },
+    {
+      "type": "p",
+      "text": "Dorefin AI is an AI automation studio in Jaipur. We build on your ad accounts and your tools, and nothing spends money without a person on your team approving it."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Weeks",
+        "What happens",
+        "What you have at the end"
+      ],
+      "rows": [
+        [
+          "1",
+          "Map today’s workflow, accounts, approvals, brand rules and target metrics",
+          "Written scope and rules for spend and approval"
+        ],
+        [
+          "2",
+          "Brief form, brand rule set and creative templates",
+          "Structured briefs and brand checks ready"
+        ],
+        [
+          "3 to 4",
+          "Copy and visual generation with brand and policy checks",
+          "Variants generated from real briefs"
+        ],
+        [
+          "5",
+          "Review screen with approve, edit and reject",
+          "Marketing team reviewing in the tool"
+        ],
+        [
+          "6",
+          "Meta Marketing API integration: campaigns created paused",
+          "Campaigns built from approved variants"
+        ],
+        [
+          "7",
+          "TikTok API integration; rules engine and kill rules",
+          "Both platforms under one set of spend rules"
+        ],
+        [
+          "8",
+          "Performance dashboard, fatigue alerts and A/B test setup",
+          "One view of results across platforms"
+        ],
+        [
+          "9 to 10",
+          "Live pilot on real campaigns, fixes, training, runbooks and handover",
+          "System in daily use and a trained team"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "IP protection and data security"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**You own it.** Source code, prompts, templates, generated creatives and performance data belong to you.",
+        "**Your accounts, your keys.** Platform access uses your own business accounts and tokens, kept in a managed vault, with the narrowest permissions the job needs.",
+        "**No training on your data.** Your briefs, creatives and results are never used to train third-party or Dorefin AI models. AI providers are used under terms that do not retain or train on your content.",
+        "**Spend safety.** Budget caps, two-person approval above set amounts, paused-by-default launches and a full log of who approved what.",
+        "**Encryption and access control.** Data encrypted in transit and at rest; role-based access for strategists, designers and approvers.",
+        "**Rights-safe assets.** Generation uses your licensed assets and approved models, and every creative keeps a record of how it was made.",
+        "**Contracts that match.** NDA before discovery and clear ownership terms in the statement of work."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If your team is spending more time in ads managers than on ideas, we would be glad to map the first workflow to automate. Get in touch at dorefinai.com."
+    }
+  ]
+}

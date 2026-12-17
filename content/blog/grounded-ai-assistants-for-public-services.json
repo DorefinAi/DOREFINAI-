@@ -1,0 +1,226 @@
+{
+  "slug": "grounded-ai-assistants-for-public-services",
+  "title": "Grounded AI assistants for public services: answer, route and refer without losing the human",
+  "metaTitle": "Grounded AI Assistants for Public Services",
+  "description": "Cities, NGOs and development programmes are now asking for the same thing: an AI front door that answers people on the channels they already use, sends them...",
+  "kind": "guide",
+  "publishAt": "2026-12-18T09:00:00+05:30",
+  "author": "Aditya Rathore",
+  "keyword": "ai assistant for public services",
+  "tags": [
+    "AI assistants",
+    "RAG",
+    "public services",
+    "human in the loop"
+  ],
+  "illustrative": true,
+  "service": {
+    "href": "/company-brain",
+    "label": "Company Brain"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "Cities, NGOs and development programmes are now asking for the same thing: an AI front door that answers people on the channels they already use, sends them to the right service, and hands hard cases to a trained person with the full context. This piece sets out how we would design one, and how Dorefin AI can take it live in 8 to 10 weeks with your data and IP kept yours."
+    },
+    {
+      "type": "h2",
+      "text": "The problem"
+    },
+    {
+      "type": "p",
+      "text": "The pattern shows up in very different places. A city wants one platform that handles resident requests by phone, web chat and email. A youth health service runs a WhatsApp chatbot and a human help desk, and wants to guide young people to vetted clinics and confirm the visit happened. A development programme wants entrepreneurs to find the right training, finance or mentoring scheme and to track whether the referral worked."
+    },
+    {
+      "type": "p",
+      "text": "Under the surface the problems are the same:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**The same questions, answered by hand.** Staff spend much of the day on repeat questions whose answers already sit on a web page or in a policy document.",
+        "**Answers spread across sources.** Service rules, opening hours, eligibility and provider lists live in different systems and go out of date at different speeds.",
+        "**Many channels, no shared memory.** A person who calls, then writes on WhatsApp, starts from zero each time.",
+        "**Referrals that vanish.** Organisations know how many people they pointed somewhere, but rarely whether those people got the service.",
+        "**Sensitive conversations.** Health, safety and money questions need a safe route to a person, and an AI that says “I don’t know” rather than guessing.",
+        "**Real-world constraints.** Low-end phones, weak connections, local languages and mixed scripts such as Sheng or Hinglish."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A theoretical approach"
+    },
+    {
+      "type": "p",
+      "text": "The design rests on one rule: the assistant only says what a reviewed source supports, and a person stays in charge of anything that matters."
+    },
+    {
+      "type": "h3",
+      "text": "One knowledge base, reviewed by the organisation"
+    },
+    {
+      "type": "p",
+      "text": "All content the assistant may use (service pages, FAQs, policies, provider directories) goes into one knowledge base with an owner and a review date per item. Structured facts such as provider name, location, hours and services offered sit in a proper database, not in free text."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Embeddings**: a way of turning text into numbers so that passages with similar meaning sit close together. Example: “where do I pay my water bill” lands near the page titled “Utility billing”, even with no shared words."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Answers that cite their source"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**RAG (retrieval-augmented generation)**: the system first retrieves the most relevant reviewed passages, then the language model writes an answer using only those passages. Example: asked about bulk waste pickup, it pulls the sanitation page and answers with a link to it.",
+        "**Guardrails**: rules checked before and after the model answers. Example: if no retrieved passage supports the answer, the assistant says it is not sure and offers a person instead of inventing one."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Every channel into one conversation"
+    },
+    {
+      "type": "p",
+      "text": "Web chat, WhatsApp, email and phone feed one conversation record per person, with consent recorded."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Speech-to-text and text-to-speech**: converting a caller’s voice into text for the AI, and the AI’s reply back into a natural voice. Example: a resident calls about a pothole and the voice agent logs the street name it heard, then reads back the reference number.",
+        "**Intent classification**: tagging each message with what the person wants. Example: “my bin wasn’t collected” is tagged as a missed collection and opens a service request rather than a general answer."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Matching and referrals that close the loop"
+    },
+    {
+      "type": "p",
+      "text": "For service navigation, a short guided questionnaire collects the few facts that decide eligibility (location, age band, need). A matching step filters the directory by hard rules first, then ranks what remains by how well it fits the need. Each referral gets a record, a reminder and a follow-up question, and where possible a single-use code the provider confirms at the counter, so the organisation knows the service was delivered."
+    },
+    {
+      "type": "h3",
+      "text": "Escalation and a co-pilot for staff"
+    },
+    {
+      "type": "p",
+      "text": "The assistant hands over to a person when confidence is low, when a topic is on the sensitive list, or when the person asks. The staff member sees the whole conversation, a short summary and a suggested reply they can edit. The same co-pilot can translate, tag and route cases in the help desk queue."
+    },
+    {
+      "type": "h3",
+      "text": "Evaluation before every release"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Evaluation set (golden set)**: a fixed list of real questions with agreed correct answers, run against every new version. Example: 300 resident questions marked by city staff; a release ships only if it answers at least as well as the last one and fails none of the safety cases.",
+        "**Hallucination**: when a model states something that is not in its sources. Measured on the evaluation set and kept near zero by the guardrails above."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Reporting"
+    },
+    {
+      "type": "p",
+      "text": "A dashboard shows top requests, questions the assistant could not answer (a to-do list for content owners), handover rates, referral completion and response times by channel."
+    },
+    {
+      "type": "h3",
+      "text": "How the parts connect"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "A message or call arrives on any channel and joins the person’s conversation record.",
+        "Intent classification decides: answer, open a service request, start a referral, or hand to a person.",
+        "Answers come from RAG over the reviewed knowledge base, checked by guardrails.",
+        "Referrals use the questionnaire, the directory and the matching step, and create a tracked referral.",
+        "Escalations land in the staff queue with summary and draft reply.",
+        "Everything is logged for the dashboard and the next evaluation run."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+    },
+    {
+      "type": "p",
+      "text": "Dorefin AI is an AI automation studio in Jaipur. We build on your tools and your data, and a person on your team approves anything that matters. A first channel goes live mid-project, and the rest follow once the evaluation gates pass."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Weeks",
+        "What happens",
+        "What you have at the end"
+      ],
+      "rows": [
+        [
+          "1",
+          "Map current channels, top request types, content sources and escalation rules with your team",
+          "Written scope, risk list and success measures"
+        ],
+        [
+          "2",
+          "Build the knowledge base from your reviewed content; agree the evaluation set with your staff",
+          "Knowledge base with owners and review dates; first evaluation set"
+        ],
+        [
+          "3 to 4",
+          "Web chat or WhatsApp assistant with RAG, guardrails and handover to staff",
+          "Working assistant on your real content, tested against the evaluation set"
+        ],
+        [
+          "5",
+          "Staff co-pilot: summaries, draft replies, translation, routing",
+          "Help desk queue with AI assistance"
+        ],
+        [
+          "6",
+          "Guided questionnaire, directory matching and tracked referrals",
+          "Referral flow with reminders and follow-up"
+        ],
+        [
+          "7",
+          "Voice and email channels; integrations with your case or CRM system",
+          "All channels on one conversation record"
+        ],
+        [
+          "8",
+          "Safety testing, accessibility review, penetration test support, pilot with a small user group",
+          "Pilot live; fixes from real use"
+        ],
+        [
+          "9 to 10",
+          "Wider rollout, dashboard, staff training, runbooks and handover",
+          "Live service, documentation and a trained team"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "IP protection and data security"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**You own it.** Full source code, prompts, evaluation sets, models we fine-tune and all outputs belong to you, with documentation to run them without us.",
+        "**Your data stays in your environment.** We deploy in your cloud account or a region you choose, so personal data does not leave the agreed jurisdiction.",
+        "**No training on your data.** Your conversations and content are never used to train third-party or Dorefin AI models. We use model providers under terms that do not retain or train on your data.",
+        "**Least-privilege access.** Role-based access, single sign-on where you have it, and audit logs of who saw or changed what.",
+        "**Encryption.** Data is encrypted in transit and at rest; secrets are kept in a managed vault, not in code.",
+        "**Privacy by design.** We collect only what a flow needs, mask personal details in logs, and set retention periods with you.",
+        "**Contracts that match.** NDA before discovery, a data processing agreement, and clear ownership terms in the statement of work."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If your organisation is planning an AI front door for residents, beneficiaries or members, we would be glad to walk through this design against your own channels and content. Get in touch at dorefinai.com."
+    }
+  ]
+}
