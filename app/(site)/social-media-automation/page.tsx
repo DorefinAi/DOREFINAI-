@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import IntentPage from "@/components/site/IntentPage";
 
 export const metadata: Metadata = {
-  title: "Social Media Automation for Media Houses | Digital Desk AI",
+  title: { absolute: "Social Media Automation for News Desks | Dorefin AI" },
   description:
     "Platform-native social media drafting, scheduling, and sentiment analytics for X, Instagram, YouTube, and Facebook built by Dorefin AI.",
   alternates: { canonical: "/social-media-automation" },

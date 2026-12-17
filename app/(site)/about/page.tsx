@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getContent } from "@/lib/store";
 
 export const metadata: Metadata = {
-  title: "About Dorefin AI | AI Automation in Jaipur",
+  title: { absolute: "About Dorefin AI | Jaipur AI Automation Studio" },
   description:
     "Dorefin AI is a Jaipur-based engineering team building custom AI workflows, company brains and newsroom automation, with human approval built in.",
   alternates: { canonical: "/about" },
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Dorefin AI",
     locale: "en_IN",
-    title: "About Dorefin AI | AI Automation in Jaipur",
+    title: "About Dorefin AI | Jaipur AI Automation Studio",
     url: "https://dorefinai.com/about",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
@@ -21,6 +21,19 @@ export default async function AboutPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "@id": "https://dorefinai.com/about#webpage",
+          url: "https://dorefinai.com/about",
+          name: "About Dorefin AI",
+          description: "A Jaipur-based engineering team building custom AI workflows, company brains and newsroom automation.",
+          isPartOf: { "@id": "https://dorefinai.com/#website" },
+          about: { "@id": "https://dorefinai.com/#org" },
+        }) }}
+      />
       <section className="ox-about-hero" aria-labelledby="about-title">
         <div className="ox-about-hero-bg" aria-hidden="true">
           <img src="/site/images/impact-monolith.jpg" alt="" />

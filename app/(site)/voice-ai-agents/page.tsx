@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import IntentPage from "@/components/site/IntentPage";
 
 export const metadata: Metadata = {
-  title: "Voice AI Agents for Business | Inbound & Callback Automation",
+  title: { absolute: "Voice AI Agents for Business Calls | Dorefin AI" },
   description:
     "Low-latency Voice AI Agents that qualify inbound calls, schedule appointments, sync transcripts to your CRM, and hand off seamlessly to humans.",
   alternates: { canonical: "/voice-ai-agents" },

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { formatDate, getPosts, KIND_LABEL, readingMinutes, type PostKind } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Blog | AI Automation, Company Brains & Newsroom Workflows",
+  title: { absolute: "AI Automation Blog | Dorefin AI" },
   description:
-    "Guides, comparisons and case studies on AI workflow automation, private RAG, newsroom and social media automation, and voice agents, from the Dorefin AI engineering team in Jaipur.",
+    "Guides and case studies on AI workflow automation, private RAG, newsroom automation and voice agents from the Dorefin AI team in Jaipur.",
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
   openGraph: {
     type: "website",
@@ -33,6 +33,19 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
   return (
     <>
       <link rel="stylesheet" href="/site/blog.css" precedence="default" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "@id": "https://dorefinai.com/blog#webpage",
+          url: "https://dorefinai.com/blog",
+          name: "Dorefin AI Blog",
+          description: "Guides and case studies on AI workflow automation, private RAG and newsroom automation.",
+          isPartOf: { "@id": "https://dorefinai.com/#website" },
+          about: { "@id": "https://dorefinai.com/#org" },
+        }) }}
+      />
       <section className="page-hero ox-section--dark blog-hero" aria-labelledby="blog-h1">
         <div className="wrap">
           <span className="ox-eyebrow">{"{THE DOREFIN AI BLOG}"}</span>

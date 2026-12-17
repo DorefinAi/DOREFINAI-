@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import IntentPage from "@/components/site/IntentPage";
 
 export const metadata: Metadata = {
-  title: "First India News Case Study | Newsroom & Social Automation",
+  title: { absolute: "First India News Case Study | Dorefin AI" },
   description:
     "How Dorefin AI automated multi-channel newsroom ingestion and four-platform social publishing for First India News in Jaipur while keeping desk editors in control.",
   alternates: { canonical: "/case-studies/first-india-news" },

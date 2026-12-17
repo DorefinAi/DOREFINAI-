@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import IntentPage from "@/components/site/IntentPage";
 
 export const metadata: Metadata = {
-  title: "Newsroom Automation | AI Workflows for Broadcast, OTT & Digital",
+  title: { absolute: "Newsroom Automation for TV, OTT & Digital | Dorefin AI" },
   description:
     "Custom newsroom automation built in Jaipur and running in production at First India News. Consolidates WhatsApp, email, FTP, and portal inputs to TV, OTT, and digital.",
   alternates: { canonical: "/newsroom-automation" },

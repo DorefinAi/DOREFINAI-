@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import IntentPage from "@/components/site/IntentPage";
 
 export const metadata: Metadata = {
-  title: "AI Workflow Automation | Custom Multi-Agent Workflows",
+  title: { absolute: "AI Workflow Automation, Human-Approved | Dorefin AI" },
   description:
     "AI workflow automation studio in Jaipur, India building custom multi-agent backends with deterministic code validation, retries, and human approval gates.",
   alternates: { canonical: "/ai-workflow-automation" },

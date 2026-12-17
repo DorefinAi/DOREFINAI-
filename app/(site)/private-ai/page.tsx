@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import IntentPage from "@/components/site/IntentPage";
 
 export const metadata: Metadata = {
-  title: "Private AI & On-Premise LLM Deployment | Self-Hosted AI",
+  title: { absolute: "Private AI & On-Premise LLMs | Dorefin AI" },
   description:
     "Deploy open-source models (Llama, DeepSeek, Qwen) on your servers or private VPC with bring-your-own-key controls and role-based access.",
   alternates: { canonical: "/private-ai" },

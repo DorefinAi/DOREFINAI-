@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import IntentPage from "@/components/site/IntentPage";
 
 export const metadata: Metadata = {
-  title: "Company Brain | AI Company Knowledge Base & Private RAG",
+  title: { absolute: "Company Brain: Private RAG Knowledge Base | Dorefin AI" },
   description:
     "Dorefin AI builds private, permission-aware company brains (RAG knowledge bases) over Slack, Google Drive, Notion, emails, and databases with source citations.",
   alternates: { canonical: "/company-brain" },
