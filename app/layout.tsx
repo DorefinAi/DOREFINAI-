@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   description:
     "Dorefin AI is an engineering-first IT and AI solutions partner building custom software, system integrations, and human-controlled AI automation.",
   applicationName: "Dorefin AI",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -41,7 +40,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script async src="/ga.js" />
+      </body>
     </html>
   );
 }

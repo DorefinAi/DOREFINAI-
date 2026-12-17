@@ -1,22 +1,31 @@
 import type { MetadataRoute } from "next";
 
-const lastModified = new Date("2026-12-13T00:00:00.000Z");
+const BASE = "https://dorefinai.com";
+type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+
+// lastModified is per page: bump a date only when that page's content really changes.
+const pages: { path: string; priority: number; freq: Freq; modified: string }[] = [
+  { path: "/", priority: 1, freq: "weekly", modified: "2026-12-17" },
+  { path: "/company-brain", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
+  { path: "/ai-workflow-automation", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
+  { path: "/newsroom-automation", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
+  { path: "/social-media-automation", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
+  { path: "/voice-ai-agents", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
+  { path: "/private-ai", priority: 0.9, freq: "monthly", modified: "2026-12-13" },
+  { path: "/case-studies/first-india-news", priority: 0.9, freq: "monthly", modified: "2026-12-17" },
+  { path: "/products", priority: 0.8, freq: "monthly", modified: "2026-12-17" },
+  { path: "/how-it-works", priority: 0.8, freq: "monthly", modified: "2026-12-17" },
+  { path: "/about", priority: 0.7, freq: "monthly", modified: "2026-12-17" },
+  { path: "/contact", priority: 0.7, freq: "yearly", modified: "2026-12-17" },
+  { path: "/privacy", priority: 0.3, freq: "yearly", modified: "2026-12-17" },
+  { path: "/terms", priority: 0.3, freq: "yearly", modified: "2026-12-17" },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: "https://dorefinai.com/", lastModified, changeFrequency: "monthly", priority: 1 },
-    { url: "https://dorefinai.com/company-brain", lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: "https://dorefinai.com/ai-workflow-automation", lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: "https://dorefinai.com/newsroom-automation", lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: "https://dorefinai.com/social-media-automation", lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: "https://dorefinai.com/voice-ai-agents", lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: "https://dorefinai.com/private-ai", lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: "https://dorefinai.com/case-studies/first-india-news", lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: "https://dorefinai.com/products", lastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: "https://dorefinai.com/how-it-works", lastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: "https://dorefinai.com/about", lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: "https://dorefinai.com/contact", lastModified, changeFrequency: "yearly", priority: 0.7 },
-    { url: "https://dorefinai.com/privacy", lastModified, changeFrequency: "yearly", priority: 0.3 },
-    { url: "https://dorefinai.com/terms", lastModified, changeFrequency: "yearly", priority: 0.3 },
-  ];
+  return pages.map((p) => ({
+    url: p.path === "/" ? `${BASE}/` : `${BASE}${p.path}`,
+    lastModified: new Date(`${p.modified}T00:00:00.000Z`),
+    changeFrequency: p.freq,
+    priority: p.priority,
+  }));
 }

@@ -26,6 +26,7 @@ export default function ContactForm({ interests, submitLabel, confirmation }: Pr
       });
       if (response.ok) {
         form.reset();
+        (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "contact_submit", { form: "contact_form" });
         setStatus("sent");
         return;
       }

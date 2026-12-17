@@ -55,7 +55,6 @@ export default function FirstIndiaNewsCaseStudyPage() {
         { label: "Input consolidation", value: "4 → 1 (WhatsApp, Email, FTP, Portal)" },
         { label: "Digital channels", value: "4 automated (X, IG, YT, FB)" },
         { label: "Human control", value: "Mandatory desk approval before publish" },
-        { label: "Time-to-publish", value: "[X]% faster (verified stat pending)" },
       ]}
       faqs={[
         {

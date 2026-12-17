@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
 import { getContent } from "@/lib/store";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About Dorefin AI | AI Automation in Jaipur",
+  description:
+    "Dorefin AI is a Jaipur-based engineering team building custom AI workflows, company brains and newsroom automation, with human approval built in.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    siteName: "Dorefin AI",
+    locale: "en_IN",
+    title: "About Dorefin AI | AI Automation in Jaipur",
+    url: "https://dorefinai.com/about",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+};
 
 export default async function AboutPage() {
   const { about } = await getContent();
