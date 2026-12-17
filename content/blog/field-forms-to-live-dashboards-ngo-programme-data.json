@@ -234,7 +234,10 @@
     "line": "From field form to live dashboard.",
     "sub": "Programme data without the monthly copy-paste.",
     "extra": [
+      "Form",
       "Sync"
-    ]
+    ],
+    "layout": "row",
+    "theme": "cool"
   }
 }

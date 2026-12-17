@@ -227,6 +227,9 @@
     "sub": "Every rupee, signed off.",
     "extra": [
       "Shift"
-    ]
+    ],
+    "layout": "solo",
+    "theme": "cream",
+    "flip": true
   }
 }

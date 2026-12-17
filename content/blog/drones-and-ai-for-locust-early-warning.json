@@ -235,8 +235,7 @@
     "key": "Esc",
     "line": "See the swarm before it lands.",
     "sub": "Drones, field data and expert review.",
-    "extra": [
-      "Scan"
-    ]
+    "layout": "plate",
+    "theme": "dark"
   }
 }

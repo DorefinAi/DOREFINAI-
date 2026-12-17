@@ -228,6 +228,8 @@
   "cover": {
     "key": "Help",
     "line": "Answers that cite their source.",
-    "sub": "AI that says \"not sure\" and hands over to a person."
+    "sub": "AI that says \"not sure\" and hands over to a person.",
+    "layout": "solo",
+    "theme": "sage"
   }
 }

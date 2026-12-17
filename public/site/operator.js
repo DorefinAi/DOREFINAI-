@@ -940,7 +940,7 @@
 
       if (ok) {
         form.reset();
-        if (window.gtag) window.gtag("event", "contact_submit", { form: "site_contact" });
+        if (window.dorefinTrack) window.dorefinTrack("contact_submit", { form: "site_contact" });
         showStatus("Message received. We reply personally within 24 hours.", false);
       } else {
         showStatus(errMsg || "Could not send message. Try emailing arathore@dorefinai.com.", true);

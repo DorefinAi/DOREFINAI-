@@ -209,10 +209,13 @@
     }
   ],
   "image": "/blog/dpdp-readiness-for-indian-ngos.png",
-  "imageAlt": "Cover: a Del keyboard key with the line \"Keep what you must. Delete the rest.\" for the Dorefin AI post DPDP Readiness for Indian NGOs",
+  "imageAlt": "Cover: a Del keyboard key with the line \"Keep what you must. Del the rest.\" for the Dorefin AI post DPDP Readiness for Indian NGOs",
   "cover": {
     "key": "Del",
-    "line": "Keep what you must. Delete the rest.",
-    "sub": "From data audit to working controls."
+    "line": "Keep what you must. Del the rest.",
+    "sub": "From data audit to working controls.",
+    "replace": "Del",
+    "layout": "inline",
+    "theme": "sand"
   }
 }

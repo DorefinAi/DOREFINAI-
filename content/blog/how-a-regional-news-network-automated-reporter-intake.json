@@ -109,6 +109,8 @@
     "extra": [
       "WhatsApp",
       "FTP"
-    ]
+    ],
+    "layout": "stack",
+    "theme": "cream"
   }
 }

@@ -1,0 +1,237 @@
+{
+  "slug": "one-automation-and-data-layer-for-multi-unit-manufacturers",
+  "title": "One automation and data layer for multi-unit manufacturers: from ERP and spreadsheets to live MIS",
+  "metaTitle": "Data Layer for Multi-Unit Manufacturers",
+  "description": "A manufacturing and packaging group with several plants usually runs on one ERP, hundreds of spreadsheets and a lot of retyping.",
+  "kind": "guide",
+  "publishAt": "2026-12-23T09:00:00+05:30",
+  "author": "Aditya Rathore",
+  "keyword": "manufacturing data automation erp mis",
+  "tags": [
+    "manufacturing",
+    "ERP",
+    "MIS",
+    "data pipelines",
+    "automation"
+  ],
+  "illustrative": true,
+  "service": {
+    "href": "/ai-workflow-automation",
+    "label": "AI Workflow Automation"
+  },
+  "cover": {
+    "key": "MIS",
+    "line": "One layer. Every plant. One number.",
+    "sub": "From ERP and spreadsheets to live MIS.",
+    "extra": [
+      "ERP",
+      "XLS"
+    ],
+    "layout": "plate",
+    "theme": "sage"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "A manufacturing and packaging group with several plants and companies usually runs on one ERP, hundreds of spreadsheets and a lot of retyping. The same numbers get keyed in three times, monthly reports arrive late, and nobody fully trusts them. This piece sets out how to build one automation and data layer across every unit and function, so people stop moving data by hand and start acting on it."
+    },
+    {
+      "type": "h2",
+      "text": "The problem"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Data lives in too many places.** Each plant and company has its own ERP entries, spreadsheets, shared folders and email threads. Joining them for one view takes days.",
+        "**The same work is done by hand in every department.** HR, finance, accounts, sales, purchase, production and maintenance each copy numbers between systems, chase approvals and rebuild the same reports.",
+        "**MIS reports arrive late and disagree.** Monthly reports are stitched together in spreadsheets, so two teams can show two different numbers for the same month.",
+        "**Documents hold data nobody can search.** Purchase orders, invoices, delivery challans, quality certificates and maintenance logs come in as PDFs and scans, and someone retypes them.",
+        "**Small automations break quietly.** Macros and one-off scripts written by one person stop working when a column moves or that person leaves.",
+        "**Sensitive data is shared too widely.** Salary sheets, supplier prices and margins travel as email attachments, with no record of who opened what."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A theoretical approach"
+    },
+    {
+      "type": "p",
+      "text": "The goal is one shared data layer that every unit feeds, with automations and AI tools built on top of it rather than beside it. Six parts make that work."
+    },
+    {
+      "type": "h3",
+      "text": "Map the processes and pick the first wins"
+    },
+    {
+      "type": "p",
+      "text": "Process mining means tracing how work actually moves between people and systems, step by step, before changing anything. Example: following one purchase request from indent to payment shows it is keyed into four places and waits two days for an emailed approval."
+    },
+    {
+      "type": "p",
+      "text": "Each candidate process is scored on hours saved, error risk and how often it runs. The top few become the first automations, so the gains show early."
+    },
+    {
+      "type": "h3",
+      "text": "Data pipelines from the ERP, spreadsheets and databases"
+    },
+    {
+      "type": "p",
+      "text": "A data pipeline is a scheduled job that collects data from a source, cleans it and loads it into one store. Example: every night, sales orders from the ERP and dispatch sheets from each plant land in one table with the same product codes."
+    },
+    {
+      "type": "p",
+      "text": "This follows ETL (extract, transform, load): pull the data out, fix it into one shape, then save it. Example: one plant writes “Kg” and another writes “KGS”; the transform step turns both into one unit."
+    },
+    {
+      "type": "p",
+      "text": "All units then report into one data warehouse, a database built for reporting rather than daily entry. Example: the finance head can compare packaging material cost per unit across all plants without asking each plant for a file."
+    },
+    {
+      "type": "h3",
+      "text": "Workflow automation across functions"
+    },
+    {
+      "type": "p",
+      "text": "Workflow automation means software that runs a fixed sequence of steps when something happens. Example: when a new joiner is approved, the system creates their employee record, requests a laptop, schedules induction and tells payroll."
+    },
+    {
+      "type": "p",
+      "text": "The same pattern covers purchase approvals, invoice matching, maintenance tickets, sales order follow-ups and month-end closing checklists. Each workflow is built on one tested platform with logs and alerts, not on personal macros."
+    },
+    {
+      "type": "h3",
+      "text": "AI for documents and questions"
+    },
+    {
+      "type": "p",
+      "text": "Document AI reads PDFs, scans and photos and pulls out the fields that matter. Example: a supplier invoice is read, its line items are matched to the purchase order and goods receipt, and only mismatches go to a person."
+    },
+    {
+      "type": "p",
+      "text": "A large language model (LLM) is an AI model that reads and writes text. Example: it drafts a summary of yesterday’s production losses from the shift logs."
+    },
+    {
+      "type": "p",
+      "text": "Retrieval-augmented generation (RAG) means the model answers only from your own documents and shows where each answer came from. Example: a maintenance engineer asks how a line was reset last time, and the assistant answers from past service reports with links to them."
+    },
+    {
+      "type": "h3",
+      "text": "Automated MIS and dashboards"
+    },
+    {
+      "type": "p",
+      "text": "MIS (management information system) reporting is the set of regular reports managers use to run the business. Example: daily output, rejection rate and dispatch value per plant. Once the warehouse exists, these reports refresh by themselves. A KPI (key performance indicator) is one number that shows whether a goal is on track. Example: on-time dispatch percentage, shown per plant and per customer segment, with an alert when it drops below target."
+    },
+    {
+      "type": "h3",
+      "text": "Data quality and access control"
+    },
+    {
+      "type": "p",
+      "text": "Data validation means automatic checks that catch bad data before anyone uses it. Example: a dispatch entry with a quantity higher than the order is flagged the same day."
+    },
+    {
+      "type": "p",
+      "text": "Role-based access control means each person sees only what their role needs. Example: a plant manager sees their own plant’s costs; only the group finance team sees margins across all units. Every read and change is logged."
+    },
+    {
+      "type": "h2",
+      "text": "How the parts connect"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Process mapping picks what to automate first.",
+        "Pipelines bring ERP, spreadsheet and database data into one warehouse every day.",
+        "Validation checks clean the data as it arrives.",
+        "Workflows and document AI cut the manual steps in each department.",
+        "Dashboards and MIS reports read from the same warehouse, so every team sees the same numbers.",
+        "Access rules and logs sit over all of it."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+    },
+    {
+      "type": "p",
+      "text": "Dorefin AI is an AI automation studio in Jaipur, India. We design, build and run custom software and AI systems, and we hand over working tools, not slide decks. A first phase covers one or two plants and three to five high-value processes, then scales to the rest of the group."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Weeks",
+        "What happens",
+        "What you have at the end"
+      ],
+      "rows": [
+        [
+          "1",
+          "Workshops with department heads; process mapping; list of data sources and access needs",
+          "A ranked list of processes to automate and agreed success measures"
+        ],
+        [
+          "2",
+          "Connect to the ERP, key spreadsheets and databases in a secure test environment",
+          "Read-only data connections and a data map"
+        ],
+        [
+          "3 to 4",
+          "Build the pipelines, warehouse and validation checks",
+          "One clean, daily-refreshed data store for the pilot units"
+        ],
+        [
+          "5",
+          "Build the first two or three cross-department workflows",
+          "Live workflows with logs and alerts"
+        ],
+        [
+          "6",
+          "Add document AI for invoices, orders or quality certificates",
+          "Documents read and matched automatically, with exceptions sent to people"
+        ],
+        [
+          "7",
+          "Build the MIS reports and KPI dashboards",
+          "Daily reports that replace manual monthly packs"
+        ],
+        [
+          "8",
+          "Access roles, security review and user testing with each department",
+          "Signed-off access rules and a tested system"
+        ],
+        [
+          "9 to 10",
+          "Go-live, training, handover and a plan to roll out to remaining units",
+          "Running system, documentation, workflow diagrams and trained owners in each team"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Progress is measured on the numbers that matter to the business: manual hours removed, errors caught, reports delivered on time and processes moved off spreadsheets."
+    },
+    {
+      "type": "h2",
+      "text": "IP protection and data security"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**You own it.** All code, pipelines, workflows, dashboards and documentation belong to you, delivered into your own repositories and accounts.",
+        "**Your data stays with you.** Pipelines, the warehouse and AI tools run in your environment or a cloud region you choose. Production, cost and payroll data is not copied to our systems.",
+        "**No training on your data.** Nothing we see is used to train third-party or Dorefin AI models. Where an AI model reads documents, it runs on providers under terms that do not retain or train on your data, or inside your own environment.",
+        "**Access control and audit.** Role-based access for every user, with a log of who viewed or changed what. Our team gets time-limited access, revoked at handover.",
+        "**Encryption.** Data is encrypted in transit and at rest.",
+        "**Minimum data.** Each workflow pulls only the fields it needs; salary and personal records stay masked unless a role requires them.",
+        "**Contracts that match.** An NDA before we see any data, and a data processing agreement that limits us to acting on your instructions."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If your group wants to stop moving data by hand and start running every plant from the same numbers, we would be glad to start with a short discovery call. Get in touch at dorefinai.com."
+    }
+  ],
+  "image": "/blog/one-automation-and-data-layer-for-multi-unit-manufacturers.png",
+  "imageAlt": "Cover: a MIS keyboard key with the line \"One layer. Every plant. One number.\" for the Dorefin AI post Data Layer for Multi-Unit Manufacturers"
+}
