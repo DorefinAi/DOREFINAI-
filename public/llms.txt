@@ -13,6 +13,10 @@
 - [Voice AI Agents](https://dorefinai.com/voice-ai-agents)
 - [Private AI](https://dorefinai.com/private-ai)
 
+## Products
+- [Vartmaan AI](https://vartamaanai.com/): assignment-desk intake for the Hindi newsroom
+- [Socia AI](https://www.sociaai.in/): breaking news files in, ready-to-post X posts out (Hindi or English)
+
 ## Proof
 - [First India News case study](https://dorefinai.com/case-studies/first-india-news)
 
