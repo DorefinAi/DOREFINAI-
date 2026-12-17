@@ -220,5 +220,13 @@
     }
   ],
   "image": "/blog/ai-ad-creative-and-campaign-automation.png",
-  "imageAlt": "Cover for \"AI Ad Creative and Campaign Automation\": AI Workflow Automation guide from Dorefin AI"
+  "imageAlt": "Cover: a OK keyboard key with the line \"AI drafts. A person approves.\" for the Dorefin AI post AI Ad Creative and Campaign Automation",
+  "cover": {
+    "key": "OK",
+    "line": "AI drafts. A person approves.",
+    "sub": "Every rupee, signed off.",
+    "extra": [
+      "Shift"
+    ]
+  }
 }

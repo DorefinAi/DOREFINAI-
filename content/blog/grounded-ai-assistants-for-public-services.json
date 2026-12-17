@@ -224,5 +224,10 @@
     }
   ],
   "image": "/blog/grounded-ai-assistants-for-public-services.png",
-  "imageAlt": "Cover for \"Grounded AI Assistants for Public Services\": Company Brain guide from Dorefin AI"
+  "imageAlt": "Cover: a Help keyboard key with the line \"Answers that cite their source.\" for the Dorefin AI post Grounded AI Assistants for Public Services",
+  "cover": {
+    "key": "Help",
+    "line": "Answers that cite their source.",
+    "sub": "AI that says \"not sure\" and hands over to a person."
+  }
 }

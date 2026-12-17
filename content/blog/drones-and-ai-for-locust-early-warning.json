@@ -230,5 +230,13 @@
     }
   ],
   "image": "/blog/drones-and-ai-for-locust-early-warning.png",
-  "imageAlt": "Cover for \"Drones and AI for Locust Early Warning\": AI Workflow Automation guide from Dorefin AI"
+  "imageAlt": "Cover: a Esc keyboard key with the line \"See the swarm before it lands.\" for the Dorefin AI post Drones and AI for Locust Early Warning",
+  "cover": {
+    "key": "Esc",
+    "line": "See the swarm before it lands.",
+    "sub": "Drones, field data and expert review.",
+    "extra": [
+      "Scan"
+    ]
+  }
 }

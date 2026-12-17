@@ -228,5 +228,13 @@
     }
   ],
   "image": "/blog/field-forms-to-live-dashboards-ngo-programme-data.png",
-  "imageAlt": "Cover for \"NGO Programme Data: Forms to Live Dashboards\": AI Workflow Automation guide from Dorefin AI"
+  "imageAlt": "Cover: a Tab keyboard key with the line \"From field form to live dashboard.\" for the Dorefin AI post NGO Programme Data: Forms to Live Dashboards",
+  "cover": {
+    "key": "Tab",
+    "line": "From field form to live dashboard.",
+    "sub": "Programme data without the monthly copy-paste.",
+    "extra": [
+      "Sync"
+    ]
+  }
 }
