@@ -76,23 +76,28 @@ export default async function PostPage({ params }: Props) {
   };
 
   return (
-    <>
+    <div className="blog-page">
       <link rel="stylesheet" href="/site/blog.css" precedence="default" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />
+      <div className="blog-navbar-bg" aria-hidden="true" />
+      <div className="blog-wrap">
+        <nav className="blog-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">›</span>
+          <a href="/blog">Blog</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{KIND_LABEL[post.kind]}</span>
+        </nav>
+        <header className="blog-post-head">
+          <p className="blog-meta"><span className="blog-tag">{KIND_LABEL[post.kind]}</span></p>
+          <h1 id="post-h1">{post.title}</h1>
+          <p className="blog-lede">{post.description}</p>
+          <p className="blog-byline">{post.author} · <time dateTime={post.publishAt}>{formatDate(post.publishAt)}</time> · {readingMinutes(post)} min read</p>
+        </header>
+      </div>
 
-      <section className="page-hero ox-section--dark blog-hero" aria-labelledby="post-h1">
-        <div className="wrap">
-          <p className="blog-crumbs"><a href="/blog">Blog</a> / {KIND_LABEL[post.kind]}</p>
-          <h1 className="ox-heading" id="post-h1" style={{ maxWidth: "22ch", fontSize: "clamp(2rem, 5vw, 4rem)" }}>{post.title}</h1>
-          <p style={{ marginTop: 22, maxWidth: "64ch", fontSize: "clamp(17px,1.8vw,20px)", lineHeight: 1.58, color: "rgba(255,255,255,.82)" }}>{post.description}</p>
-          <p className="blog-crumbs" style={{ marginTop: 22, marginBottom: 0 }}>
-            {post.author} · <time dateTime={post.publishAt}>{formatDate(post.publishAt)}</time> · {readingMinutes(post)} min read
-          </p>
-        </div>
-      </section>
-
-      <section className="ox-section--light ox-pad">
-        <div className="wrap">
+      <section className="blog-body">
+        <div className="blog-wrap">
           <div className="blog-article">
             {toc.length > 1 && (
               <nav className="blog-toc" aria-label="On this page">
@@ -123,24 +128,24 @@ export default async function PostPage({ params }: Props) {
               <aside className="blog-cta">
                 <h2>Want this running in your business?</h2>
                 <p>Dorefin AI builds this kind of workflow on your own tools and data, with a human approving every important step. First workflow live in 2–3 weeks.</p>
-                <a className="ox-pill ox-pill--white" href={`/contact?product=${encodeURIComponent(post.service.label)}`}>
+                <a className="blog-btn" href={`/contact?product=${encodeURIComponent(post.service.label)}`}>
                   Book a 15-min call <i className="ph ph-arrow-up-right" aria-hidden="true" />
                 </a>
                 {" "}
-                <a className="ox-pill ox-pill--ghost-dark" href={post.service.href}>{post.service.label}</a>
+                <a className="blog-btn blog-btn--ghost" href={post.service.href}>{post.service.label}</a>
               </aside>
             </article>
           </div>
 
           {more.length > 0 && (
             <div style={{ marginTop: 72 }}>
-              <h2 style={{ fontSize: "1.6rem", fontWeight: 600, letterSpacing: "-.02em", marginBottom: 24, color: "var(--ink-light)" }}>Keep reading</h2>
+              <h2 className="blog-more-h">Keep reading</h2>
               <div className="blog-grid">
                 {more.map((p) => (
                   <a key={p.slug} href={`/blog/${p.slug}`} className="blog-card">
                     {p.image && <img className="blog-card__img" src={p.image} alt={p.imageAlt ?? ""} width={1200} height={630} loading="lazy" />}
                     <div className="blog-meta"><span className="blog-tag">{KIND_LABEL[p.kind]}</span><span>{formatDate(p.publishAt)}</span></div>
-                    <h3>{p.title}</h3>
+                    <h3>{p.metaTitle ?? p.title}</h3>
                     <p>{p.description}</p>
                   </a>
                 ))}
@@ -149,6 +154,6 @@ export default async function PostPage({ params }: Props) {
           )}
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { formatDate, getPosts, KIND_LABEL, readingMinutes, type PostKind } from "@/lib/blog";
+import { formatDate, getPosts, KIND_LABEL, readingMinutes, searchPosts, TOPIC_LABEL, topicOf, type PostKind } from "@/lib/blog";
 
-export const metadata: Metadata = {
-  title: { absolute: "AI Automation Blog | Dorefin AI" },
-  description:
-    "Guides and case studies on AI workflow automation, private RAG, newsroom automation and voice agents from the Dorefin AI team in Jaipur.",
-  alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
-  openGraph: {
-    type: "website",
-    siteName: "Dorefin AI",
-    locale: "en_IN",
-    title: "Dorefin AI Blog",
-    url: "https://dorefinai.com/blog",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
+const PAGE_SIZE = 12;
+type SP = Record<string, string | string[] | undefined>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
-const FILTERS: { key: PostKind | "all"; label: string }[] = [
+const KINDS: { key: PostKind | "all"; label: string }[] = [
   { key: "all", label: "All" },
   { key: "case-study", label: "Case studies" },
   { key: "guide", label: "Guides" },
@@ -24,71 +13,138 @@ const FILTERS: { key: PostKind | "all"; label: string }[] = [
   { key: "india", label: "India" },
 ];
 
-export default async function BlogIndex({ searchParams }: { searchParams: Promise<{ kind?: string }> }) {
-  const { kind } = await searchParams;
-  const active = FILTERS.find((f) => f.key === kind)?.key ?? "all";
+export async function generateMetadata({ searchParams }: { searchParams: Promise<SP> }): Promise<Metadata> {
+  const sp = await searchParams;
+  const filtered = Boolean(one(sp.q) || one(sp.topic));
+  return {
+    title: { absolute: "AI Automation Blog | Dorefin AI" },
+    description:
+      "Guides and case studies on AI workflow automation, private RAG, business agents and document AI from the Dorefin AI team in Jaipur.",
+    alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
+    robots: filtered ? { index: false, follow: true } : undefined,
+    openGraph: {
+      type: "website",
+      siteName: "Dorefin AI",
+      locale: "en_IN",
+      title: "Dorefin AI Blog",
+      url: "https://dorefinai.com/blog",
+      images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    },
+  };
+}
+
+export default async function BlogIndex({ searchParams }: { searchParams: Promise<SP> }) {
+  const sp = await searchParams;
+  const q = one(sp.q).trim().slice(0, 80);
+  const kind = KINDS.find((k) => k.key === one(sp.kind))?.key ?? "all";
   const all = await getPosts();
-  const posts = active === "all" ? all : all.filter((p) => p.kind === active);
+  const topics = Object.keys(TOPIC_LABEL).filter((t) => all.some((p) => topicOf(p) === t));
+  const topic = topics.includes(one(sp.topic)) ? one(sp.topic) : "";
+
+  let posts = all;
+  if (kind !== "all") posts = posts.filter((p) => p.kind === kind);
+  if (topic) posts = posts.filter((p) => topicOf(p) === topic);
+  if (q) posts = searchPosts(posts, q);
+
+  const pages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+  const page = Math.min(pages, Math.max(1, parseInt(one(sp.page), 10) || 1));
+  const shown = posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  const href = (over: Record<string, string>) => {
+    const u = new URLSearchParams();
+    const cur: Record<string, string> = { kind: kind === "all" ? "" : kind, topic, q, page: "" };
+    for (const [k, v] of Object.entries({ ...cur, ...over })) if (v) u.set(k, v);
+    const qs = u.toString();
+    return qs ? `/blog?${qs}` : "/blog";
+  };
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "CollectionPage", "@id": "https://dorefinai.com/blog#webpage", url: "https://dorefinai.com/blog", name: "Dorefin AI Blog", isPartOf: { "@id": "https://dorefinai.com/#website" }, about: { "@id": "https://dorefinai.com/#org" } },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://dorefinai.com/" },
+        { "@type": "ListItem", position: 2, name: "Blog", item: "https://dorefinai.com/blog" },
+      ] },
+    ],
+  };
 
   return (
-    <>
+    <div className="blog-page">
       <link rel="stylesheet" href="/site/blog.css" precedence="default" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          "@id": "https://dorefinai.com/blog#webpage",
-          url: "https://dorefinai.com/blog",
-          name: "Dorefin AI Blog",
-          description: "Guides and case studies on AI workflow automation, private RAG and newsroom automation.",
-          isPartOf: { "@id": "https://dorefinai.com/#website" },
-          about: { "@id": "https://dorefinai.com/#org" },
-        }) }}
-      />
-      <section className="page-hero ox-section--dark blog-hero" aria-labelledby="blog-h1">
-        <div className="wrap">
-          <span className="ox-eyebrow">{"{THE DOREFIN AI BLOG}"}</span>
-          <h1 className="ox-heading" id="blog-h1" style={{ marginTop: 14, maxWidth: "18ch" }}>
-            AI AUTOMATION, <span>EXPLAINED.</span>
-          </h1>
-          <p style={{ marginTop: 22, maxWidth: "62ch", fontSize: "clamp(17px,1.8vw,20px)", lineHeight: 1.58, color: "rgba(255,255,255,.82)" }}>
-            Practical guides and case studies from the team that builds company brains, newsroom automation and human-approved AI workflows.
-          </p>
-          <nav className="blog-filters" aria-label="Filter posts">
-            {FILTERS.map((f) => (
-              <a key={f.key} className="blog-chip" href={f.key === "all" ? "/blog" : `/blog?kind=${f.key}`} aria-current={active === f.key}>
-                {f.label}
-              </a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <div className="blog-navbar-bg" aria-hidden="true" />
+      <div className="blog-wrap">
+        <nav className="blog-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">Blog</span>
+        </nav>
+
+        <header className="blog-intro">
+          <h1>Blog</h1>
+          <p>Practical guides and case studies on company brains, AI agents, document AI and business automation.</p>
+          <form className="blog-search" role="search" action="/blog" method="get">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-3.6-3.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            <label htmlFor="blog-q" className="blog-sr">Search the blog</label>
+            <input id="blog-q" name="q" type="search" placeholder="Search here..." defaultValue={q} maxLength={80} autoComplete="off" />
+            <button type="submit">Search</button>
+          </form>
+        </header>
+
+        <nav className="blog-tabs" aria-label="Post type">
+          {KINDS.map((k) => (
+            <a key={k.key} href={href({ kind: k.key === "all" ? "" : k.key, page: "" })} aria-current={kind === k.key ? "page" : undefined}>{k.label}</a>
+          ))}
+        </nav>
+        {topics.length > 0 && (
+          <nav className="blog-topics" aria-label="Topic">
+            <span>Topic</span>
+            <a href={href({ topic: "", page: "" })} aria-current={topic === "" ? "page" : undefined}>All</a>
+            {topics.map((t) => (
+              <a key={t} href={href({ topic: t, page: "" })} aria-current={topic === t ? "page" : undefined}>{TOPIC_LABEL[t]}</a>
             ))}
           </nav>
-        </div>
-      </section>
+        )}
 
-      <section className="ox-section--light ox-pad" aria-label="Posts">
-        <div className="wrap">
-          {posts.length === 0 ? (
-            <p className="blog-empty">No posts here yet. New articles are published daily, so check back soon or <a href="/contact">talk to us</a> about your workflow.</p>
-          ) : (
-            <div className="blog-grid">
-              {posts.map((p, i) => (
-                <a key={p.slug} href={`/blog/${p.slug}`} className={`blog-card${i === 0 && active === "all" ? " blog-card--lead" : ""}`}>
-                  {p.image && (
-                    <img className="blog-card__img" src={p.image} alt={p.imageAlt ?? ""} width={1200} height={630} loading={i < 2 ? "eager" : "lazy"} />
-                  )}
-                  <div className="blog-meta">
-                    <span className="blog-tag">{KIND_LABEL[p.kind]}</span>
-                    <span>{formatDate(p.publishAt)}</span>
-                    <span>{readingMinutes(p)} min read</span>
-                  </div>
-                  {i === 0 && active === "all" ? <h2>{p.title}</h2> : <h3>{p.title}</h3>}
-                  <p>{p.description}</p>
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-    </>
+        <p className="blog-count" aria-live="polite">
+          {q ? `${posts.length} result${posts.length === 1 ? "" : "s"} for "${q}"` : `${posts.length} post${posts.length === 1 ? "" : "s"}`}
+          {(q || topic || kind !== "all") && <a href="/blog"> · Clear filters</a>}
+        </p>
+
+        {shown.length === 0 ? (
+          <div className="blog-empty">
+            <p>No posts match that yet. New articles go live every day.</p>
+            <a href="/blog">Show all posts</a>
+          </div>
+        ) : (
+          <div className="blog-grid">
+            {shown.map((p, i) => (
+              <a key={p.slug} href={`/blog/${p.slug}`} className="blog-card">
+                {p.image && (
+                  <img className="blog-card__img" src={p.image} alt={p.imageAlt ?? ""} width={1200} height={630} loading={i < 2 && page === 1 ? "eager" : "lazy"} />
+                )}
+                <div className="blog-meta">
+                  <span className="blog-tag">{KIND_LABEL[p.kind]}</span>
+                  <span>{formatDate(p.publishAt)}</span>
+                  <span>{readingMinutes(p)} min read</span>
+                </div>
+                <h2>{p.metaTitle ?? p.title}</h2>
+                <p>{p.description}</p>
+              </a>
+            ))}
+          </div>
+        )}
+
+        {pages > 1 && (
+          <nav className="blog-pager" aria-label="Pages">
+            {page > 1 && <a href={href({ page: String(page - 1) })} rel="prev">← Newer</a>}
+            <span>Page {page} of {pages}</span>
+            {page < pages && <a href={href({ page: String(page + 1) })} rel="next">Older →</a>}
+          </nav>
+        )}
+        <p className="blog-rss"><a href="/blog/rss.xml">RSS feed</a></p>
+      </div>
+    </div>
   );
 }

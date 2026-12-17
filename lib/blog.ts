@@ -121,3 +121,25 @@ export function related(post: Post, all: Post[], n = 3): Post[] {
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 }
+
+/** Topic tabs on the blog index: one per service page. The slug is the service path without the slash. */
+export const TOPIC_LABEL: Record<string, string> = {
+  "company-brain": "Company brain",
+  "ai-workflow-automation": "AI workflows",
+  "newsroom-automation": "Newsroom",
+  "social-media-automation": "Social",
+  "voice-ai-agents": "Voice agents",
+  "private-ai": "Private AI",
+};
+
+export const topicOf = (p: Post) => p.service.href.replace(/^\//, "");
+
+/** Case-insensitive match on title, description, keyword and tags. Every word must match. */
+export function searchPosts(posts: Post[], q: string): Post[] {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 8);
+  if (words.length === 0) return posts;
+  return posts.filter((p) => {
+    const hay = [p.title, p.metaTitle ?? "", p.description, p.keyword, ...p.tags].join(" ").toLowerCase();
+    return words.every((w) => hay.includes(w));
+  });
+}
