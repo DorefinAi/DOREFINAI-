@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/blog";
 
+// Rendered per request, so a post appears in the sitemap the moment its publishAt time passes (no rebuild needed).
+export const dynamic = "force-dynamic";
+
 const BASE = "https://dorefinai.com";
 type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
