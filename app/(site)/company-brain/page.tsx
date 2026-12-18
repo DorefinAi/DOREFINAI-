@@ -19,7 +19,6 @@ export default function CompanyBrainPage() {
   return (
     <IntentPage
       slug="/company-brain"
-      eyebrow="{COMPANY BRAIN · PRIVATE RAG KNOWLEDGE BASE}"
       h1="Company Brain"
       plainAnswer="A Company Brain built by Dorefin AI connects your internal Slack threads, Google Drive files, Notion pages, SOPs, and databases into one private AI knowledge layer. Your team and automated workflows ask questions in plain language and receive grounded answers with source citations, respecting role permissions, with full source code owned by you."
       ctaProduct="Company Brain"

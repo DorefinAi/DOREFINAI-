@@ -19,7 +19,6 @@ export default function PrivateAiPage() {
   return (
     <IntentPage
       slug="/private-ai"
-      eyebrow="{PRIVATE & HYBRID AI · ON-PREMISE LLM DEPLOYMENT}"
       h1="Private & Hybrid AI"
       plainAnswer="Dorefin AI deploys self-hosted and hybrid AI infrastructure for teams whose documents, customer records, or financial data cannot leave their own servers. We run open-weight models like Llama, DeepSeek, and Qwen on your hardware or private VPC, pair them with permission-aware vector databases, and support bring-your-own-key routing to curb API costs."
       ctaProduct="Private & Hybrid AI"

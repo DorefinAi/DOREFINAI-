@@ -19,7 +19,6 @@ export default function SocialMediaAutomationPage() {
   return (
     <IntentPage
       slug="/social-media-automation"
-      eyebrow="{DIGITAL DESK AUTOMATION · SOCIAL PUBLISHING & ANALYTICS}"
       h1="Social Media Automation"
       plainAnswer="Dorefin AI automates multi-platform social publishing for media houses and fast-moving digital desks. From one approved CMS story, our system generates native drafts for X, Instagram, YouTube, and Facebook, queues optimal publishing windows after human review, measures engagement and audience sentiment, and feeds high-performing patterns into future drafts."
       ctaProduct="Digital Desk Automation"

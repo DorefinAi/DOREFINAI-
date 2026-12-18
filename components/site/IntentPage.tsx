@@ -17,7 +17,6 @@ export interface IntentHighlight {
 
 export interface IntentPageProps {
   slug: string;
-  eyebrow: string;
   h1: string;
   plainAnswer: string;
   ctaProduct: string;
@@ -54,7 +53,6 @@ const ALL_INTENT_LINKS = [
 export default function IntentPage(props: IntentPageProps) {
   const {
     slug,
-    eyebrow,
     h1,
     plainAnswer,
     ctaProduct,
@@ -112,7 +110,6 @@ export default function IntentPage(props: IntentPageProps) {
       {/* 1. Dark Hero with single explicit H1 + 40-60 word plain answer */}
       <section className="page-hero ox-section--dark" aria-labelledby="intent-h1">
         <div className="wrap">
-          <span className="ox-eyebrow">{eyebrow}</span>
           <h1 className="ox-heading" id="intent-h1" style={{ marginTop: 14, maxWidth: "16ch" }}>
             {h1}
           </h1>
@@ -157,7 +154,6 @@ export default function IntentPage(props: IntentPageProps) {
         <div className="wrap">
           <div className="ox-head ox-head--split">
             <div>
-              <span className="ox-eyebrow">{"{HOW IT RUNS}"}</span>
               <h2 className="ox-heading" id="flow-section-h" style={{ marginTop: 14 }}>
                 WATCH THE WORK <span>MOVE.</span>
               </h2>
@@ -219,7 +215,6 @@ export default function IntentPage(props: IntentPageProps) {
       <section className="ox-section--dark ox-pad" style={{ paddingTop: 0 }} id="faq" aria-labelledby="intent-faq-h">
         <div className="wrap">
           <div className="ox-head">
-            <span className="ox-eyebrow">{"{QUESTIONS}"}</span>
             <h2 className="ox-heading" id="intent-faq-h">
               STRAIGHT <span>ANSWERS.</span>
             </h2>
@@ -243,7 +238,6 @@ export default function IntentPage(props: IntentPageProps) {
         <div className="wrap">
           <div className="ox-head ox-head--split">
             <div>
-              <span className="ox-eyebrow">{"{EXPLORE MORE CAPABILITIES}"}</span>
               <h2 className="ox-heading" id="other-services-h" style={{ marginTop: 14 }}>
                 OTHER WORKFLOWS <span>WE BUILD.</span>
               </h2>

@@ -19,7 +19,6 @@ export default function NewsroomAutomationPage() {
   return (
     <IntentPage
       slug="/newsroom-automation"
-      eyebrow="{NEWSROOM AUTOMATION · BROADCAST, OTT & DIGITAL}"
       h1="Newsroom Automation"
       plainAnswer="Dorefin AI builds end-to-end newsroom automation for broadcast channels, OTT desks, and digital publishers. Running live at a regional news network, our pipeline unifies reporter submissions from WhatsApp, email, FTP, and web portals, transcribes and matches footage, applies desk-level style editing, and waits for human editor approval before publishing."
       ctaProduct="Newsroom Automation"

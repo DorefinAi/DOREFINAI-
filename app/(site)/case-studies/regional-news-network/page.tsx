@@ -19,7 +19,6 @@ export default function RegionalNewsNetworkCaseStudyPage() {
   return (
     <IntentPage
       slug="/case-studies/regional-news-network"
-      eyebrow="{CASE STUDY · REGIONAL NEWS NETWORK}"
       h1="A Regional News Network"
       plainAnswer="For a regional news network, Dorefin AI built an automated newsroom and digital publishing system covering broadcast, OTT, and web. Reporter submissions from WhatsApp, email, FTP, and web portals land in one structured queue, get transcribed and matched with footage, and await desk approval before multi-platform distribution."
       ctaProduct="Newsroom Automation"

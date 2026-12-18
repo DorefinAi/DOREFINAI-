@@ -19,7 +19,6 @@ export default function AiWorkflowAutomationPage() {
   return (
     <IntentPage
       slug="/ai-workflow-automation"
-      eyebrow="{AI WORKFLOW AUTOMATION AGENCY · INDIA & GLOBAL}"
       h1="AI Workflow Automation"
       plainAnswer="Dorefin AI designs and deploys custom multi-agent AI workflows built around your real CRM, ERP, email, and database stack. Language models handle reading and drafting, deterministic code enforces validation and retries, and a person approves high-stakes actions with one click. First production workflow ships in two to three weeks."
       ctaProduct="AI Workflow Agents"

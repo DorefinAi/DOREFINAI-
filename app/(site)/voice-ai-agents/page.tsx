@@ -19,7 +19,6 @@ export default function VoiceAiAgentsPage() {
   return (
     <IntentPage
       slug="/voice-ai-agents"
-      eyebrow="{VOICE AI AGENTS · INBOUND, CALLBACK & CRM SYNC}"
       h1="Voice AI Agents"
       plainAnswer="Dorefin AI builds low-latency Voice AI Agents using Twilio, Retell AI, and custom backend logic so sales and service teams never lose leads to missed or after-hours calls. Our agents answer calls naturally, verify calendar availability, book appointments, log recordings and transcripts directly to your CRM, and transfer smoothly to humans anytime."
       ctaProduct="Voice AI Agents"

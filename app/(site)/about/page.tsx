@@ -40,7 +40,6 @@ export default async function AboutPage() {
         </div>
         <div className="wrap">
           <div className="section-head" style={{ marginBottom: 0 }}>
-            <p className="eyebrow caption-3">{"{ABOUT DOREFIN AI}"}</p>
             <h1 className="heading-2 m-heading-4" id="about-title">{about.header.heading}</h1>
             <p className="body-3 muted" style={{ maxWidth: 620, marginTop: 22 }}>{about.header.intro}</p>
           </div>
@@ -49,7 +48,6 @@ export default async function AboutPage() {
 
       <section className="ox-manifesto" aria-label="Engineering manifesto">
         <div className="wrap">
-          <span className="ox-eyebrow" style={{ color: "var(--ink-light-muted)", marginBottom: 20 }}>{"{WHAT WE EXIST TO DO}"}</span>
           <p className="ox-manifesto-text" data-word-reveal>
             WE SOLVE DIFFICULT TECHNICAL PROBLEMS THAT OFF-THE-SHELF SOFTWARE LEAVES BEHIND.
           </p>
