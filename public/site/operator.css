@@ -2002,7 +2002,7 @@ textarea.ox-input {
   transform: translateX(4px);
 }
 
-/* Rolling digit odometer strips ({ENGINEERING STANDARD}) */
+/* Rolling digit odometer strips (ENGINEERING STANDARD) */
 .ox-odo {
   display: inline-flex;
   align-items: baseline;
@@ -2453,7 +2453,7 @@ textarea.ox-input {
   max-width: none;
 }
 
-/* ---------- Answer Facts Grid ({WHAT IS DOREFIN AI}) ---------- */
+/* ---------- Answer Facts Grid (WHAT IS DOREFIN AI) ---------- */
 .ox-facts {
   margin-top: 32px;
   display: grid;
@@ -2487,7 +2487,7 @@ textarea.ox-input {
   color: var(--ink-light);
 }
 
-/* ---------- Interactive Flow Diagrams ({SEE IT RUN}) ---------- */
+/* ---------- Interactive Flow Diagrams (SEE IT RUN) ---------- */
 .ox-flow-tabs {
   display: flex;
   gap: 8px;
@@ -2800,7 +2800,7 @@ textarea.ox-input {
   to { stroke-dashoffset: 0; }
 }
 
-/* ---------- 9-Service Editorial Matrix ({WHAT WE BUILD}) ---------- */
+/* ---------- 9-Service Editorial Matrix (WHAT WE BUILD) ---------- */
 .ox-svc-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -3175,7 +3175,7 @@ textarea.ox-input {
   color: var(--ink-light-muted);
 }
 
-/* ---------- 5-Column Audience Strip ({WHO WE BUILD FOR}) ---------- */
+/* ---------- 5-Column Audience Strip (WHO WE BUILD FOR) ---------- */
 .ox-aud-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -3248,7 +3248,7 @@ textarea.ox-input {
   color: var(--accent);
 }
 
-/* ---------- 4-Step Animated Process Timeline ({HOW WE WORK}) ---------- */
+/* ---------- 4-Step Animated Process Timeline (HOW WE WORK) ---------- */
 .ox-proc {
   position: relative;
   display: grid;
@@ -3341,7 +3341,7 @@ textarea.ox-input {
   color: var(--ink-dark-muted);
 }
 
-/* ---------- Engineering Stack Chips ({OUR ENGINEERING STACK}) ---------- */
+/* ---------- Engineering Stack Chips (OUR ENGINEERING STACK) ---------- */
 .ox-stack-grid {
   display: grid;
   grid-template-columns: 1fr;

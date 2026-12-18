@@ -96,7 +96,7 @@
     }
   }
 
-  /* ---------- Scroll-linked word-by-word reveal ({WHO WE ARE}) ---------- */
+  /* ---------- Scroll-linked word-by-word reveal (WHO WE ARE) ---------- */
   const statement = document.querySelector("[data-word-reveal]");
   if (statement) {
     const tokens = statement.textContent.trim().split(/\s+/);
@@ -133,7 +133,7 @@
     paint();
   }
 
-  /* ---------- Rolling digit odometer setup ({ENGINEERING STANDARD}) ---------- */
+  /* ---------- Rolling digit odometer setup (ENGINEERING STANDARD) ---------- */
   document.querySelectorAll("[data-odo]").forEach((el) => {
     const value = (el.getAttribute("data-odo") || "").trim();
     const wrap = document.createElement("span");
@@ -231,7 +231,7 @@
     revealTargets.forEach((el) => el.classList.add("is-in"));
   }
 
-  /* ---------- Live pipeline chip pulse in {WHY DOREFIN} ---------- */
+  /* ---------- Live pipeline chip pulse in WHY DOREFIN ---------- */
   const bentoDiagrams = document.querySelectorAll(".ox-bento-diagram");
   if (bentoDiagrams.length) {
     let step = 0;
