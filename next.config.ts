@@ -27,7 +27,14 @@ const nextConfig: NextConfig = {
     };
   },
   async headers() {
+    const cache = (value: string) => [{ key: "Cache-Control", value }];
     return [
+      // Fonts and photos never change under the same name; covers, CSS and scripts can.
+      { source: "/site/fonts/:path*", headers: cache("public, max-age=31536000, immutable") },
+      { source: "/site/images/:path*", headers: cache("public, max-age=2592000") },
+      { source: "/site/screens/:path*", headers: cache("public, max-age=2592000") },
+      { source: "/site/:file(.*\\.(?:css|js))", headers: cache("public, max-age=600, stale-while-revalidate=86400") },
+      { source: "/blog/:file(.*\\.(?:png|webp))", headers: cache("public, max-age=86400") },
       {
         source: "/(.*)",
         headers: [

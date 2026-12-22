@@ -8,10 +8,8 @@
   <link rel="canonical" href="https://dorefinai.com/products">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="preload" href="/site/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/site/fonts/geist-latin.woff2) format("woff2")}@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(/site/fonts/geist-mono-latin.woff2) format("woff2")}@font-face{font-family:"Geist Fallback";src:local(Arial);ascent-override:95.94%;descent-override:28.16%;line-gap-override:0%;size-adjust:104.76%}</style>
   <link rel="stylesheet" href="/site/operator.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dorefin AI">
@@ -89,7 +87,7 @@
     <section class="ox-gallery" aria-label="Interactive solution showcase" data-gallery>
       <div class="wrap">
         <div class="ox-gallery-frame" data-gallery-frame>
-          <img src="/site/images/service-systems.jpg" alt="Custom enterprise modular software and API architecture" data-gallery-img>
+          <img src="/site/images/service-systems.webp" width="1024" height="1024" alt="Custom enterprise modular software and API architecture" fetchpriority="high" data-gallery-img>
         </div>
 
         <div class="ox-gallery-caption">
@@ -191,7 +189,7 @@
               </div>
             </div>
             <div class="ox-service-visual ox-service-visual--screen">
-              <img src="/site/screens/vartmaan-overview.webp" alt="Vartamaan AI assignment desk overview" loading="lazy">
+              <img width="1440" height="900" src="/site/screens/vartmaan-overview.webp" alt="Vartamaan AI assignment desk overview" loading="lazy">
             </div>
           </article>
 
@@ -212,7 +210,7 @@
               </div>
             </div>
             <div class="ox-service-visual ox-service-visual--screen">
-              <img src="/site/screens/socia-dashboard.webp" alt="Socia AI publishing analytics dashboard" loading="lazy">
+              <img width="1440" height="900" src="/site/screens/socia-dashboard.webp" alt="Socia AI publishing analytics dashboard" loading="lazy">
             </div>
           </article>
         </div>
@@ -279,26 +277,26 @@
             <div class="shots-bar" aria-hidden="true">
               <span class="caption-4" data-shots-url>vartmaan / desk / today</span>
             </div>
-            <figure class="shot is-active" role="tabpanel" id="shot-v-overview" aria-labelledby="tab-v-overview" data-url="vartmaan / desk / today">
+            <div class="shot is-active" role="tabpanel" id="shot-v-overview" aria-labelledby="tab-v-overview" data-url="vartmaan / desk / today">
               <img src="/site/screens/vartmaan-overview.webp" width="1440" height="900" alt="Vartamaan AI assignment desk overview">
-              <figcaption class="body-6 muted">The assignment desk at a glance: items received, matched assets, and active connected feeds.</figcaption>
-            </figure>
-            <figure class="shot" role="tabpanel" id="shot-v-intake" aria-labelledby="tab-v-intake" data-url="vartmaan / desk / intake" hidden>
+              <p class="body-6 muted">The assignment desk at a glance: items received, matched assets, and active connected feeds.</p>
+            </div>
+            <div class="shot" role="tabpanel" id="shot-v-intake" aria-labelledby="tab-v-intake" data-url="vartmaan / desk / intake" hidden>
               <img src="/site/screens/vartmaan-intake.webp" width="1440" height="900" loading="lazy" alt="Vartamaan AI intake inbox">
-              <figcaption class="body-6 muted">Every incoming message from WhatsApp and email in one queue, paired with shared storage files.</figcaption>
-            </figure>
-            <figure class="shot" role="tabpanel" id="shot-s-dashboard" aria-labelledby="tab-s-dashboard" data-url="socia / digital dashboard" hidden>
+              <p class="body-6 muted">Every incoming message from WhatsApp and email in one queue, paired with shared storage files.</p>
+            </div>
+            <div class="shot" role="tabpanel" id="shot-s-dashboard" aria-labelledby="tab-s-dashboard" data-url="socia / digital dashboard" hidden>
               <img src="/site/screens/socia-dashboard.webp" width="1440" height="900" loading="lazy" alt="Socia AI digital dashboard">
-              <figcaption class="body-6 muted">Reach, engagement, and growth across X, YouTube, Instagram, and Facebook.</figcaption>
-            </figure>
-            <figure class="shot" role="tabpanel" id="shot-s-queue" aria-labelledby="tab-s-queue" data-url="socia / post studio / x" hidden>
+              <p class="body-6 muted">Reach, engagement, and growth across X, YouTube, Instagram, and Facebook.</p>
+            </div>
+            <div class="shot" role="tabpanel" id="shot-s-queue" aria-labelledby="tab-s-queue" data-url="socia / post studio / x" hidden>
               <img src="/site/screens/socia-queue.webp" width="1440" height="900" loading="lazy" alt="Socia AI post queue">
-              <figcaption class="body-6 muted">Approved entries formatted as platform-ready drafts for rapid human review and publishing.</figcaption>
-            </figure>
-            <figure class="shot" role="tabpanel" id="shot-s-analytics" aria-labelledby="tab-s-analytics" data-url="socia / analytics" hidden>
+              <p class="body-6 muted">Approved entries formatted as platform-ready drafts for rapid human review and publishing.</p>
+            </div>
+            <div class="shot" role="tabpanel" id="shot-s-analytics" aria-labelledby="tab-s-analytics" data-url="socia / analytics" hidden>
               <img src="/site/screens/socia-analytics.webp" width="1440" height="900" loading="lazy" alt="Socia AI analytics">
-              <figcaption class="body-6 muted">Daily throughput tracking by received, approved, posted, and rejected volume.</figcaption>
-            </figure>
+              <p class="body-6 muted">Daily throughput tracking by received, approved, posted, and rejected volume.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -356,6 +354,6 @@
     <div class="ox-mega-wordmark" aria-hidden="true">DOREFIN<span>.</span>AI</div>
   </footer>
 
-  <script src="/site/operator.js"></script>
+  <script defer src="/site/operator.js"></script>
 </body>
 </html>

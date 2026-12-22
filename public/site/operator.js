@@ -100,12 +100,10 @@
   const statement = document.querySelector("[data-word-reveal]");
   if (statement) {
     const tokens = statement.textContent.trim().split(/\s+/);
-    statement.setAttribute("aria-label", tokens.join(" "));
     statement.textContent = "";
     const spans = tokens.map((word, i) => {
       const span = document.createElement("span");
       span.className = "reveal-w";
-      span.setAttribute("aria-hidden", "true");
       span.textContent = word;
       statement.appendChild(span);
       if (i < tokens.length - 1) statement.appendChild(document.createTextNode(" "));
@@ -399,7 +397,7 @@
   if (gallery) {
     const plates = {
       systems: {
-        img: "/site/images/service-systems.jpg",
+        img: "/site/images/service-systems.webp",
         alt: "Custom enterprise modular software and API architecture",
         title: "Custom Internal Consoles & Backends",
         desc: "When spreadsheets break or existing tools choke under load, we build fast internal platforms tailored to your rules.",
@@ -407,7 +405,7 @@
         cta: "Discuss a custom build"
       },
       bridges: {
-        img: "/site/images/service-cloud.jpg",
+        img: "/site/images/service-cloud.webp",
         alt: "Cross-system cloud and ERP integration architecture",
         title: "Cross-System ERP & API Bridges",
         desc: "Connect Tally, ERPs, CRMs, WhatsApp, email inboxes, and SQL databases cleanly without ripping out what already works.",

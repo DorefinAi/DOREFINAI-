@@ -25,10 +25,8 @@
   <meta name="twitter:image" content="https://dorefinai.com/og-image.png">
 
   <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="preload" href="/site/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/site/fonts/geist-latin.woff2) format("woff2")}@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(/site/fonts/geist-mono-latin.woff2) format("woff2")}@font-face{font-family:"Geist Fallback";src:local(Arial);ascent-override:95.94%;descent-override:28.16%;line-gap-override:0%;size-adjust:104.76%}</style>
   <link rel="stylesheet" href="/site/operator.css">
 
   <script type="application/ld+json">
@@ -159,7 +157,10 @@
     <!-- 1. Full-bleed Slate Studio Hero -->
     <section class="ox-hero" aria-labelledby="hero-title">
       <div class="ox-hero-media" aria-hidden="true">
-        <img src="/site/images/hero-studio.jpg" alt="" width="1440" height="810">
+        <picture>
+          <source media="(max-width: 700px)" srcset="/site/images/hero-studio-mobile.webp" type="image/webp">
+          <img src="/site/images/hero-studio.webp" alt="" width="1344" height="756" fetchpriority="high">
+        </picture>
       </div>
       <div class="wrap ox-hero-inner">
         <div>
@@ -241,7 +242,7 @@
           <button class="ox-flow-tab" type="button" role="tab" aria-selected="false" aria-controls="p-digital" data-flow-tab="digital" id="t-digital"><span>04</span>Digital Desk</button>
         </div>
 
-        <article class="ox-flow-panel is-active" id="p-brain" role="tabpanel" aria-labelledby="t-brain">
+        <div class="ox-flow-panel is-active" id="p-brain" role="tabpanel" aria-labelledby="t-brain">
           <div>
             <h3 id="company-brain">Company Brain</h3>
             <p class="ox-flow-hook">Ask it anything your company already knows.</p>
@@ -255,9 +256,9 @@
             <p class="ox-flow-outcome"><b>Result:</b> new hires onboard faster, and nobody asks the same question twice.</p>
           </div>
           <div class="ox-diagram" data-flow="brain"></div>
-        </article>
+        </div>
 
-        <article class="ox-flow-panel" id="p-agents" role="tabpanel" aria-labelledby="t-agents">
+        <div class="ox-flow-panel" id="p-agents" role="tabpanel" aria-labelledby="t-agents">
           <div>
             <h3 id="workflow-agents">AI Workflow Agents</h3>
             <p class="ox-flow-hook">Agents that plan, draft and check, then wait for your nod.</p>
@@ -272,9 +273,9 @@
             <p class="ox-flow-outcome"><b>Result:</b> your team reviews the work instead of doing it.</p>
           </div>
           <div class="ox-diagram" data-flow="agents"></div>
-        </article>
+        </div>
 
-        <article class="ox-flow-panel" id="p-news" role="tabpanel" aria-labelledby="t-news">
+        <div class="ox-flow-panel" id="p-news" role="tabpanel" aria-labelledby="t-news">
           <div>
             <h3 id="newsroom-automation">Newsroom Automation</h3>
             <p class="ox-flow-hook">From a reporter's WhatsApp to air, edited at every desk.</p>
@@ -288,9 +289,9 @@
             <p class="ox-flow-outcome"><b>Result:</b> editors spend their time on judgement, not copy-paste.</p>
           </div>
           <div class="ox-diagram" data-flow="news"></div>
-        </article>
+        </div>
 
-        <article class="ox-flow-panel" id="p-digital" role="tabpanel" aria-labelledby="t-digital">
+        <div class="ox-flow-panel" id="p-digital" role="tabpanel" aria-labelledby="t-digital">
           <div>
             <h3 id="digital-desk">Digital Desk Automation</h3>
             <p class="ox-flow-hook">Every story, every platform, on schedule and measured.</p>
@@ -304,7 +305,7 @@
             <p class="ox-flow-outcome"><b>Result:</b> consistent output across channels without a bigger team.</p>
           </div>
           <div class="ox-diagram" data-flow="digital"></div>
-        </article>
+        </div>
       </div>
     </section>
 
@@ -721,7 +722,7 @@
     <!-- 10. START SMALL CTA & Contact Form -->
     <section class="ox-contact-band" id="contact-start" aria-labelledby="cta-h">
       <div class="ox-contact-band-bg" aria-hidden="true">
-        <img src="/site/images/impact-monolith.jpg" alt="" loading="lazy">
+        <img src="/site/images/impact-monolith.webp" alt="" width="1344" height="756" loading="lazy">
       </div>
       <div class="wrap">
         <div class="ox-contact-card">
@@ -840,6 +841,6 @@
     <div class="ox-mega-wordmark" aria-hidden="true">DOREFIN<span>.</span>AI</div>
   </footer>
 
-  <script src="/site/operator.js"></script>
+  <script defer src="/site/operator.js"></script>
 </body>
 </html>

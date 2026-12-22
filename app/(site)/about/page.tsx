@@ -36,7 +36,7 @@ export default async function AboutPage() {
       />
       <section className="ox-about-hero" aria-labelledby="about-title">
         <div className="ox-about-hero-bg" aria-hidden="true">
-          <img src="/site/images/impact-monolith.jpg" alt="" />
+          <img src="/site/images/impact-monolith.webp" alt="" width={1344} height={756} fetchPriority="high" />
         </div>
         <div className="wrap">
           <div className="section-head" style={{ marginBottom: 0 }}>

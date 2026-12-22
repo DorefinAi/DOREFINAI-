@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { formatDate, getPosts, KIND_LABEL, readingMinutes, searchPosts, TOPIC_LABEL, topicOf, type PostKind } from "@/lib/blog";
+import Cover from "@/components/blog/Cover";
 
 const PAGE_SIZE = 12;
 type SP = Record<string, string | string[] | undefined>;
@@ -73,7 +74,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
     <div className="blog-page">
       <link rel="stylesheet" href="/site/blog.css" precedence="default" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <div className="blog-navbar-bg" aria-hidden="true" />
+      <div className="blog-top">
       <div className="blog-wrap">
         <nav className="blog-breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a>
@@ -107,6 +108,9 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
           </nav>
         )}
 
+      </div>
+      </div>
+      <div className="blog-wrap blog-list">
         <p className="blog-count" aria-live="polite">
           {q ? `${posts.length} result${posts.length === 1 ? "" : "s"} for "${q}"` : `${posts.length} post${posts.length === 1 ? "" : "s"}`}
           {(q || topic || kind !== "all") && <a href="/blog"> · Clear filters</a>}
@@ -122,7 +126,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
             {shown.map((p, i) => (
               <a key={p.slug} href={`/blog/${p.slug}`} className="blog-card">
                 {p.image && (
-                  <img className="blog-card__img" src={p.image} alt={p.imageAlt ?? ""} width={1200} height={630} loading={i < 2 && page === 1 ? "eager" : "lazy"} />
+                  <Cover className="blog-card__img" image={p.image} alt={p.imageAlt} sizes="(max-width: 760px) 92vw, 380px" priority={i === 0 && page === 1} />
                 )}
                 <div className="blog-meta">
                   <span className="blog-tag">{KIND_LABEL[p.kind]}</span>
@@ -143,7 +147,6 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
             {page < pages && <a href={href({ page: String(page + 1) })} rel="next">Older →</a>}
           </nav>
         )}
-        <p className="blog-rss"><a href="/blog/rss.xml">RSS feed</a></p>
       </div>
     </div>
   );

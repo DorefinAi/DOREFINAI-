@@ -5,18 +5,6 @@ import { SiteFooter, SiteNav } from "@/components/site/Chrome";
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
-        precedence="default"
-      />
-      <link
-        rel="stylesheet"
-        href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"
-        precedence="default"
-      />
       <link rel="stylesheet" href="/site/operator.css" precedence="default" />
       <link rel="icon" href="/site/favicon.svg" type="image/svg+xml" />
       <a className="skip-link" href="#main">

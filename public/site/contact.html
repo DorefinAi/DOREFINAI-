@@ -8,10 +8,8 @@
   <link rel="canonical" href="https://dorefinai.com/contact">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="preload" href="/site/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/site/fonts/geist-latin.woff2) format("woff2")}@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(/site/fonts/geist-mono-latin.woff2) format("woff2")}@font-face{font-family:"Geist Fallback";src:local(Arial);ascent-override:95.94%;descent-override:28.16%;line-gap-override:0%;size-adjust:104.76%}</style>
   <link rel="stylesheet" href="/site/operator.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dorefin AI">
@@ -74,7 +72,7 @@
   <main id="main">
     <section class="ox-contact-band" style="padding-top: clamp(128px, 14vw, 172px);" aria-labelledby="book-title">
       <div class="ox-contact-band-bg" aria-hidden="true">
-        <img src="/site/images/impact-monolith.jpg" alt="">
+        <img src="/site/images/impact-monolith.webp" alt="" width="1344" height="756">
       </div>
       <div class="wrap ox-contact-grid">
         <div class="ox-contact-stage">
@@ -103,7 +101,7 @@
         </div>
 
         <div class="ox-contact-card">
-          <span class="ox-eyebrow" style="color: var(--accent);">PROJECT INTAKE</span>
+          <span class="ox-eyebrow" style="color: var(--accent-deep);">PROJECT INTAKE</span>
           <h2 style="margin-top: 10px;">DESCRIBE YOUR REQUIREMENT</h2>
           <p class="ox-contact-lead">
             Share what needs to be engineered, automated, or fixed.
@@ -250,6 +248,6 @@
     <div class="ox-mega-wordmark" aria-hidden="true">DOREFIN<span>.</span>AI</div>
   </footer>
 
-  <script src="/site/operator.js"></script>
+  <script defer src="/site/operator.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Cover from "@/components/blog/Cover";
 import PostBody, { headings } from "@/components/blog/PostBody";
 import { formatDate, getPost, getPosts, KIND_LABEL, readingMinutes, related } from "@/lib/blog";
 
@@ -79,7 +80,7 @@ export default async function PostPage({ params }: Props) {
     <div className="blog-page">
       <link rel="stylesheet" href="/site/blog.css" precedence="default" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />
-      <div className="blog-navbar-bg" aria-hidden="true" />
+      <div className="blog-top">
       <div className="blog-wrap">
         <nav className="blog-breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a>
@@ -95,6 +96,7 @@ export default async function PostPage({ params }: Props) {
           <p className="blog-byline">{post.author} · <time dateTime={post.publishAt}>{formatDate(post.publishAt)}</time> · {readingMinutes(post)} min read</p>
         </header>
       </div>
+      </div>
 
       <section className="blog-body">
         <div className="blog-wrap">
@@ -107,7 +109,7 @@ export default async function PostPage({ params }: Props) {
             )}
             <article>
               {post.image && (
-                <img className="blog-cover" src={post.image} alt={post.imageAlt ?? ""} width={1200} height={630} fetchPriority="high" />
+                <Cover className="blog-cover" image={post.image} alt={post.imageAlt} sizes="(max-width: 800px) 92vw, 740px" priority />
               )}
               {post.illustrative && (
                 <p className="blog-note" style={{ marginBottom: 28 }}>
@@ -143,7 +145,7 @@ export default async function PostPage({ params }: Props) {
               <div className="blog-grid">
                 {more.map((p) => (
                   <a key={p.slug} href={`/blog/${p.slug}`} className="blog-card">
-                    {p.image && <img className="blog-card__img" src={p.image} alt={p.imageAlt ?? ""} width={1200} height={630} loading="lazy" />}
+                    {p.image && <Cover className="blog-card__img" image={p.image} alt={p.imageAlt} sizes="(max-width: 760px) 92vw, 380px" />}
                     <div className="blog-meta"><span className="blog-tag">{KIND_LABEL[p.kind]}</span><span>{formatDate(p.publishAt)}</span></div>
                     <h3>{p.metaTitle ?? p.title}</h3>
                     <p>{p.description}</p>
