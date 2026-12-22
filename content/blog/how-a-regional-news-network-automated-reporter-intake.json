@@ -52,6 +52,32 @@
       "text": "Editors had to hunt for the right video and copy across channels, then re-format the same story for TV, OTT, the website and four social networks. The time went on finding and reshaping material, not on editorial judgement."
     },
     {
+      "type": "visual",
+      "style": "windows",
+      "caption": "Before: four places to look for every story.",
+      "items": [
+        {
+          "title": "WhatsApp",
+          "text": "A clip from the field."
+        },
+        {
+          "title": "Email",
+          "text": "The script for the same story.",
+          "dark": true
+        },
+        {
+          "title": "FTP server",
+          "text": "The full footage, somewhere.",
+          "dark": true
+        },
+        {
+          "title": "Portal",
+          "text": "Another version of the copy.",
+          "button": "Search again"
+        }
+      ]
+    },
+    {
       "type": "h2",
       "text": "What we built"
     },
@@ -62,6 +88,23 @@
         "**Ingest:** each item is transcribed, tagged and matched with the right footage.",
         "**Department brain:** a department-specific AI edits for house style, facts and headlines.",
         "**Desk approves:** an editor signs off before anything goes to TV, OTT or digital."
+      ]
+    },
+    {
+      "type": "visual",
+      "style": "nodes",
+      "caption": "After: one queue in, and nothing goes out until the desk approves it.",
+      "center": "One queue. The desk approves.",
+      "top": [
+        "WhatsApp",
+        "Email",
+        "FTP",
+        "Web portal"
+      ],
+      "bottom": [
+        "TV",
+        "OTT",
+        "Digital"
       ]
     },
     {

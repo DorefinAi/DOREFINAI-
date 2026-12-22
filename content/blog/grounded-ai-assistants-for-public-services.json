@@ -80,12 +80,51 @@
       ]
     },
     {
+      "type": "visual",
+      "style": "chat",
+      "caption": "Three questions, three safe outcomes: an answer with its source, a request, or a person.",
+      "title": "Say it, or say “not sure”.",
+      "sub": "How a grounded assistant responds",
+      "items": [
+        {
+          "q": "Where do I pay my water bill?",
+          "a": "It finds the **Utility billing** page and answers with a link to it."
+        },
+        {
+          "q": "My bin wasn’t collected.",
+          "a": "It is tagged as a missed collection and **opens a service request**."
+        },
+        {
+          "q": "Something no reviewed page covers",
+          "a": "It says **it is not sure** and offers a person."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "Every channel into one conversation"
     },
     {
       "type": "p",
       "text": "Web chat, WhatsApp, email and phone feed one conversation record per person, with consent recorded."
+    },
+    {
+      "type": "visual",
+      "style": "nodes",
+      "caption": "Every channel joins one record, so nobody has to start from zero.",
+      "center": "One conversation per person",
+      "top": [
+        "Web chat",
+        "WhatsApp",
+        "Email",
+        "Phone"
+      ],
+      "bottom": [
+        "Answer",
+        "Service request",
+        "Referral",
+        "A person"
+      ]
     },
     {
       "type": "ul",

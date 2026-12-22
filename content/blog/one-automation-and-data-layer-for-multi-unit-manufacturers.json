@@ -59,6 +59,38 @@
       "text": "The goal is one shared data layer that every unit feeds, with automations and AI tools built on top of it rather than beside it. Six parts make that work."
     },
     {
+      "type": "visual",
+      "style": "layers",
+      "caption": "The six parts, from the first process map to controlled access.",
+      "title": "One shared layer.",
+      "items": [
+        {
+          "label": "Map",
+          "text": "Trace the work and score the first wins."
+        },
+        {
+          "label": "Pipelines",
+          "text": "ERP and spreadsheets into one warehouse."
+        },
+        {
+          "label": "Workflows",
+          "text": "Approvals and checklists run themselves."
+        },
+        {
+          "label": "Document AI",
+          "text": "Reads invoices; mismatches go to a person."
+        },
+        {
+          "label": "Live MIS",
+          "text": "Reports refresh on their own."
+        },
+        {
+          "label": "Access",
+          "text": "People see only what their role needs."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "Map the processes and pick the first wins"
     },
@@ -81,6 +113,40 @@
     {
       "type": "p",
       "text": "This follows ETL (extract, transform, load): pull the data out, fix it into one shape, then save it. Example: one plant writes “Kg” and another writes “KGS”; the transform step turns both into one unit."
+    },
+    {
+      "type": "visual",
+      "style": "glossary",
+      "caption": "ETL turns two spellings from two plants into one number.",
+      "path": "factory/glossary/etl",
+      "kicker": "Extract · transform · load",
+      "term": "ETL",
+      "text": "Pull the data out, fix it into one shape, then save it.",
+      "cards": [
+        {
+          "label": "Extract",
+          "text": "One plant writes Kg, another writes KGS"
+        },
+        {
+          "label": "Transform",
+          "text": "Both become one unit",
+          "hot": true
+        },
+        {
+          "label": "Load",
+          "text": "Saved in one warehouse"
+        }
+      ],
+      "notes": [
+        {
+          "label": "Why it matters",
+          "text": "Finance can compare cost per unit across plants without asking for files."
+        },
+        {
+          "label": "Runs",
+          "text": "On a schedule, for example every night."
+        }
+      ]
     },
     {
       "type": "p",

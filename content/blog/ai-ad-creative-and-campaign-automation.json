@@ -50,6 +50,34 @@
       "text": "The system has five stages: brief, generate, review, launch and learn. AI does the volume work in each stage; people approve the creative and the spend."
     },
     {
+      "type": "visual",
+      "style": "layers",
+      "caption": "The five stages. AI does the volume work in each one; people approve the creative and the spend.",
+      "title": "Brief to budget.",
+      "items": [
+        {
+          "label": "Brief",
+          "text": "One form: product, audience, budget, banned claims."
+        },
+        {
+          "label": "Generate",
+          "text": "AI drafts copy and visuals inside brand rules."
+        },
+        {
+          "label": "Review",
+          "text": "A marketer approves, edits or rejects."
+        },
+        {
+          "label": "Launch",
+          "text": "Built through the platform APIs, paused."
+        },
+        {
+          "label": "Learn",
+          "text": "Results shape the next round."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "Structured brief"
     },
@@ -100,6 +128,34 @@
       "items": [
         "**Rules engine**: a set of if-then checks the system runs before and after launch. Example: daily budget per ad set must stay under the approved cap; any campaign over ₹50,000 a day needs a second approver; ads stay paused until a person presses Launch.",
         "**Kill rules**: automatic actions when results cross a limit. Example: pause an ad whose cost per acquisition is twice the target after a set spend, and tell the owner."
+      ]
+    },
+    {
+      "type": "visual",
+      "style": "windows",
+      "caption": "What the rules engine checks before any money moves. The limits are examples; you set your own.",
+      "items": [
+        {
+          "title": "Budget check",
+          "text": "Daily budget is under the approved cap.",
+          "button": "Pass"
+        },
+        {
+          "title": "Second approver",
+          "text": "Over ₹50,000 a day? One more person signs.",
+          "button": "Approve",
+          "dark": true
+        },
+        {
+          "title": "Kill rule",
+          "text": "Cost is twice the target. Ad paused, owner told.",
+          "dark": true
+        },
+        {
+          "title": "Status",
+          "text": "Ads stay paused until a person presses it.",
+          "button": "Launch"
+        }
       ]
     },
     {

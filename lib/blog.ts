@@ -5,7 +5,17 @@ import path from "path";
 // Posts are JSON files in content/blog/. A post is public only once its publishAt time has passed,
 // so a batch can be written ahead of time and goes out one per day without a deploy.
 
+/** Graphics inside a post, drawn by components/blog/Visual.tsx. Every fact in them must also be in the post. */
+export type VisualBlock = { type: "visual"; caption: string } & (
+  | { style: "nodes"; center: string; top: string[]; bottom: string[] }
+  | { style: "windows"; items: { title: string; text: string; button?: string; dark?: boolean }[] }
+  | { style: "chat"; title: string; sub?: string; items: { q: string; a: string }[] }
+  | { style: "glossary"; path: string; kicker: string; term: string; text: string; cards: { label: string; text: string; hot?: boolean }[]; notes: { label: string; text: string }[] }
+  | { style: "layers"; title: string; items: { label: string; text: string }[] }
+);
+
 export type Block =
+  | VisualBlock
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
@@ -100,7 +110,8 @@ export async function getPost(slug: string): Promise<Post | null> {
 export function readingMinutes(post: Post): number {
   const text = post.body
     .map((b) =>
-      "text" in b ? b.text
+      b.type === "visual" ? ""
+      : "text" in b ? b.text
       : "items" in b ? b.items.map((i) => (typeof i === "string" ? i : i.value)).join(" ")
       : "rows" in b ? [...b.headers, ...b.rows.flat()].join(" ")
       : "",

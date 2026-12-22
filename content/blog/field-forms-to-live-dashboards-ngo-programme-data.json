@@ -51,6 +51,34 @@
       "text": "The goal is simple to state: enter data once, check it at the point of entry, and let every dashboard and report read from the same trusted store."
     },
     {
+      "type": "visual",
+      "style": "layers",
+      "caption": "Data is entered once, then every dashboard and report reads from the same store.",
+      "title": "Enter once.",
+      "items": [
+        {
+          "label": "Capture",
+          "text": "Offline-first app, or the tools you already use."
+        },
+        {
+          "label": "Check",
+          "text": "Rules at entry catch most errors on the phone."
+        },
+        {
+          "label": "Load",
+          "text": "Scheduled jobs clean data into one store."
+        },
+        {
+          "label": "Define",
+          "text": "One written formula per indicator."
+        },
+        {
+          "label": "Report",
+          "text": "Dashboards and funder templates fill themselves."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "Capture that works offline"
     },
@@ -127,6 +155,27 @@
       "type": "ul",
       "items": [
         "**Text-to-SQL**: turning a plain-language question into a database query. Example: “How many girls completed level 2 in Jaipur district this quarter?” becomes a query on approved tables, and the answer shows the query used so it can be checked."
+      ]
+    },
+    {
+      "type": "visual",
+      "style": "chat",
+      "caption": "Plain-language questions run only on approved tables.",
+      "title": "Ask your data.",
+      "sub": "No spreadsheet needed",
+      "items": [
+        {
+          "q": "How many girls completed level 2 in Jaipur district this quarter?",
+          "a": "The question becomes **a database query** on approved tables."
+        },
+        {
+          "q": "How do I know it is right?",
+          "a": "The answer shows **the query it used**, so anyone can check it."
+        },
+        {
+          "q": "Can everyone see everything?",
+          "a": "No. It follows **the same access rules** as the dashboards."
+        }
       ]
     },
     {

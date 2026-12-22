@@ -51,6 +51,22 @@
       "text": "The platform has four parts: a field app for survey teams, a drone imagery pipeline with AI detection, a risk and forecast model, and a map-based dashboard. A specialist reviews every AI finding before it drives a control decision."
     },
     {
+      "type": "visual",
+      "style": "nodes",
+      "caption": "Field, drone and satellite data feed one map. Experts check every AI finding before it is used.",
+      "center": "One risk map, checked by experts",
+      "top": [
+        "Field survey app",
+        "Drone imagery",
+        "Satellite data"
+      ],
+      "bottom": [
+        "Survey routes",
+        "Treated areas",
+        "District alerts"
+      ]
+    },
+    {
       "type": "h3",
       "text": "Field survey app"
     },
@@ -105,6 +121,40 @@
       "type": "ul",
       "items": [
         "**NDVI (Normalised Difference Vegetation Index)**: a satellite measure of how green and dense vegetation is. Example: a patch of steppe turning green after rain shows a rising NDVI, which can signal favourable conditions for hatching."
+      ]
+    },
+    {
+      "type": "visual",
+      "style": "glossary",
+      "caption": "NDVI is one of several inputs to the risk model.",
+      "path": "locust/glossary/ndvi",
+      "kicker": "Index · measured from satellites",
+      "term": "NDVI",
+      "text": "A satellite measure of how green and dense vegetation is.",
+      "cards": [
+        {
+          "label": "1",
+          "text": "Rain falls on dry steppe"
+        },
+        {
+          "label": "2",
+          "text": "The patch turns green, NDVI rises"
+        },
+        {
+          "label": "3",
+          "text": "Conditions may favour hatching",
+          "hot": true
+        }
+      ],
+      "notes": [
+        {
+          "label": "Why it matters",
+          "text": "It covers areas that are far from roads and survey teams."
+        },
+        {
+          "label": "Watch out",
+          "text": "It is a signal, not proof. A specialist can overrule the map."
+        }
       ]
     },
     {

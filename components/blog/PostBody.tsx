@@ -1,5 +1,6 @@
 import type { Block } from "@/lib/blog";
 import Inline from "./Inline";
+import Visual from "./Visual";
 
 export function slugify(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -39,6 +40,8 @@ export default function PostBody({ body }: { body: Block[] }) {
                 ))}
               </dl>
             );
+          case "visual":
+            return <Visual key={i} v={b} />;
           case "table":
             return (
               <div key={i} className="blog-table-wrap">

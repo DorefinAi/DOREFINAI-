@@ -66,6 +66,40 @@
       ]
     },
     {
+      "type": "visual",
+      "style": "glossary",
+      "caption": "A data-flow map, using the enrolment form example above.",
+      "path": "dpdp/glossary/data-flow-map",
+      "kicker": "Noun · a diagram of personal data",
+      "term": "Data-flow map",
+      "text": "Shows where personal data enters, where it is stored, who touches it and where it goes.",
+      "cards": [
+        {
+          "label": "Enters",
+          "text": "Enrolment form in a field app"
+        },
+        {
+          "label": "Stored",
+          "text": "District spreadsheet"
+        },
+        {
+          "label": "Goes to",
+          "text": "Donor report, names removed",
+          "hot": true
+        }
+      ],
+      "notes": [
+        {
+          "label": "Pairs with",
+          "text": "PII discovery: automated scanning that finds personal data you forgot about."
+        },
+        {
+          "label": "Leads to",
+          "text": "A risk register: each gap, how serious it is, who owns the fix and by when."
+        }
+      ]
+    },
+    {
       "type": "p",
       "text": "AI helps here: a language model can classify spreadsheet columns and documents by the kind of personal data they hold, for a person to confirm."
     },
@@ -104,6 +138,27 @@
         "**Pseudonymisation**: replacing names and IDs with codes in analysis and reports. Example: donor dashboards show “Learner 48213” instead of a name.",
         "**Rights request tracker**: a simple queue that logs each request, its deadline and its outcome, so nothing passes the time limit.",
         "**Breach runbook**: who decides, who tells the Data Protection Board and the people affected, with prepared message templates."
+      ]
+    },
+    {
+      "type": "visual",
+      "style": "chat",
+      "caption": "The controls sit inside tools staff already use.",
+      "title": "Consent, in the field.",
+      "sub": "What changes for staff and families",
+      "items": [
+        {
+          "q": "How does a parent give consent?",
+          "a": "The survey app plays a **short notice in Hindi** and records the answer."
+        },
+        {
+          "q": "Where is it kept?",
+          "a": "It is stored **with the child’s record**."
+        },
+        {
+          "q": "Can they change their mind?",
+          "a": "Yes. Every notice comes with **a clear way to withdraw**."
+        }
       ]
     },
     {
