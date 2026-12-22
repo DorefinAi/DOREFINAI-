@@ -263,12 +263,11 @@
     }
   ],
   "image": "/blog/grounded-ai-assistants-for-public-services.png",
-  "imageAlt": "Cover: a Source keyboard key with the line \"Answers that cite their source.\" for the Dorefin AI post Grounded AI Assistants for Public Services",
+  "imageAlt": "Cover: a retro computer with one highlighted line on its screen, with the line \"Answers that cite their source.\"",
   "cover": {
-    "object": "sheets",
-    "key": "Source",
-    "line": "Answers that cite their source.",
-    "sub": "AI that says \"not sure\" and hands over to a person.",
-    "theme": "sage"
+    "scene": "computer",
+    "bg": "orange",
+    "line": "Answers that *cite their source.*",
+    "sub": "AI that says “not sure” and hands over to a person."
   }
 }

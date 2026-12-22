@@ -20,15 +20,10 @@
     "label": "AI Workflow Automation"
   },
   "cover": {
-    "key": "MIS",
-    "line": "One layer. Every plant. One number.",
-    "sub": "From ERP and spreadsheets to live MIS.",
-    "extra": [
-      "ERP",
-      "XLS"
-    ],
-    "layout": "plate",
-    "theme": "sage"
+    "scene": "factory",
+    "bg": "light",
+    "line": "Every plant. *One layer.*",
+    "sub": "From ERP and spreadsheets to live MIS."
   },
   "body": [
     {
@@ -299,5 +294,5 @@
     }
   ],
   "image": "/blog/one-automation-and-data-layer-for-multi-unit-manufacturers.png",
-  "imageAlt": "Cover: a MIS keyboard key with the line \"One layer. Every plant. One number.\" for the Dorefin AI post Data Layer for Multi-Unit Manufacturers"
+  "imageAlt": "Cover: three small factories on one shared orange layer, with the line \"Every plant. One layer.\""
 }

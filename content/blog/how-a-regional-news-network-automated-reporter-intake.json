@@ -144,16 +144,11 @@
     }
   ],
   "image": "/blog/how-a-regional-news-network-automated-reporter-intake.png",
-  "imageAlt": "Cover: a Enter keyboard key with the line \"Four channels. One Enter.\" for the Dorefin AI post Newsroom Reporter Intake Case Study",
+  "imageAlt": "Cover: a cluster of keyboard keys around an orange Enter key, with the line \"Four channels. One Enter.\"",
   "cover": {
-    "key": "Enter",
-    "line": "Four channels. One Enter.",
-    "sub": "Reporter intake, with the desk pressing go.",
-    "extra": [
-      "WhatsApp",
-      "FTP"
-    ],
-    "layout": "stack",
-    "theme": "cream"
+    "scene": "keys",
+    "bg": "light",
+    "line": "Four channels. One *Enter.*",
+    "sub": "Reporter intake, with the desk pressing go."
   }
 }
