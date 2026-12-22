@@ -7,6 +7,16 @@ import { useEffect } from "react";
  * It does nothing for visitors who ask for reduced motion, and skips video for those saving data.
  */
 export default function BlogMotion() {
+  // The filter menu is a plain <details>; this only closes it on an outside click or Escape.
+  useEffect(() => {
+    const menu = document.querySelector<HTMLDetailsElement>(".blog-filter");
+    if (!menu) return;
+    const click = (e: Event) => { if (!menu.contains(e.target as Node)) menu.open = false; };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary")?.focus(); } };
+    document.addEventListener("click", click); document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("click", click); document.removeEventListener("keydown", key); };
+  }, []);
+
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const off = new AbortController();

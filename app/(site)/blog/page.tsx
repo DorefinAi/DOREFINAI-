@@ -40,6 +40,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
   const q = one(sp.q).trim().slice(0, 80);
   const kind = KINDS.find((k) => k.key === one(sp.kind))?.key ?? "all";
   const all = await getPosts();
+  const kinds = KINDS.filter((k) => k.key === "all" || k.key === kind || all.some((p) => p.kind === k.key)); // no empty tabs
   const topics = Object.keys(TOPIC_LABEL).filter((t) => all.some((p) => topicOf(p) === t));
   const topic = topics.includes(one(sp.topic)) ? one(sp.topic) : "";
 
@@ -95,21 +96,29 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
           </form>
         </header>
 
-        <nav className="blog-tabs" aria-label="Post type">
-          {KINDS.map((k) => (
-            <a key={k.key} href={href({ kind: k.key === "all" ? "" : k.key, page: "" })} aria-current={kind === k.key ? "page" : undefined}>{k.label}</a>
-          ))}
-        </nav>
-        {topics.length > 0 && (
-          <nav className="blog-topics" aria-label="Topic">
-            <span>Topic</span>
-            <a href={href({ topic: "", page: "" })} aria-current={topic === "" ? "page" : undefined}>All</a>
-            {topics.map((t) => (
-              <a key={t} href={href({ topic: t, page: "" })} aria-current={topic === t ? "page" : undefined}>{TOPIC_LABEL[t]}</a>
+        <div className="blog-bar">
+          <nav className="blog-tabs" aria-label="Post type">
+            {kinds.map((k) => (
+              <a key={k.key} href={href({ kind: k.key === "all" ? "" : k.key, page: "" })} aria-current={kind === k.key ? "page" : undefined}>{k.label}</a>
             ))}
           </nav>
-        )}
-
+          {topics.length > 1 && (
+            <details className="blog-filter">
+              <summary>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+                {topic ? TOPIC_LABEL[topic] : "Filter"}
+              </summary>
+              <nav aria-label="Topic">
+                <a href={href({ topic: "", page: "" })} aria-current={topic === "" ? "page" : undefined}>All topics</a>
+                {topics.map((t) => (
+                  <a key={t} href={href({ topic: t, page: "" })} aria-current={topic === t ? "page" : undefined}>
+                    {TOPIC_LABEL[t]} <span>{all.filter((p) => topicOf(p) === t && (kind === "all" || p.kind === kind)).length}</span>
+                  </a>
+                ))}
+              </nav>
+            </details>
+          )}
+        </div>
       </div>
       </div>
       <div className="blog-wrap blog-list">
