@@ -131,7 +131,7 @@ export default async function PostPage({ params }: Props) {
                 <h2>Want this running in your business?</h2>
                 <p>Dorefin AI builds this kind of workflow on your own tools and data, with a human approving every important step. First workflow live in 2–3 weeks.</p>
                 <a className="blog-btn" href={`/contact?product=${encodeURIComponent(post.service.label)}`}>
-                  Book a 15-min call <i className="ph ph-arrow-up-right" aria-hidden="true" />
+                  Start with us <i className="ph ph-arrow-up-right" aria-hidden="true" />
                 </a>
                 {" "}
                 <a className="blog-btn blog-btn--ghost" href={post.service.href}>{post.service.label}</a>

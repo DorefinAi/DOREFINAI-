@@ -126,7 +126,7 @@ export default function IntentPage(props: IntentPageProps) {
           </p>
           <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
             <a className="ox-pill ox-pill--white" href={`/contact?product=${encodeURIComponent(ctaProduct)}`}>
-              Book a 15-min call <i className="ph ph-arrow-up-right" aria-hidden="true" />
+              Start with us <i className="ph ph-arrow-up-right" aria-hidden="true" />
             </a>
             <a className="ox-pill ox-pill--ghost-dark" href="#workflow-diagram">
               See the workflow
