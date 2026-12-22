@@ -2,7 +2,7 @@
   "slug": "field-forms-to-live-dashboards-ngo-programme-data",
   "title": "From field forms to live dashboards: automating programme data for NGOs and funded programmes",
   "metaTitle": "NGO Programme Data: Forms to Live Dashboards",
-  "description": "Most programme teams already collect plenty of data. What they lack is a way for it to flow from the field to a trusted dashboard and a funder report...",
+  "description": "How NGOs can move data from offline field forms to live dashboards and funder reports, with checks at entry and one definition for every indicator.",
   "kind": "guide",
   "publishAt": "2026-12-19T09:00:00+05:30",
   "author": "Aditya Rathore",
@@ -25,7 +25,7 @@
     },
     {
       "type": "h2",
-      "text": "The problem"
+      "text": "Where programme data gets stuck"
     },
     {
       "type": "p",
@@ -44,7 +44,7 @@
     },
     {
       "type": "h2",
-      "text": "A theoretical approach"
+      "text": "Enter once, check at the door, report from one place"
     },
     {
       "type": "p",
@@ -99,7 +99,7 @@
     {
       "type": "ul",
       "items": [
-        "**ETL (extract, transform, load)**: automated jobs that pull data from each source, clean and reshape it, and load it into one central store. Example: every night the job pulls new attendance forms, maps old school codes to new ones, and loads them into the warehouse.",
+        "**ETL (extract, transform, load)**: [automated jobs that pull data from each source](/ai-workflow-automation), clean and reshape it, and load it into one central store. Example: every night the job pulls new attendance forms, maps old school codes to new ones, and loads them into the warehouse.",
         "**Data warehouse**: one database organised for reporting, where every number on every dashboard comes from. Example: the leadership dashboard and the district dashboard both read “sessions held” from the same table, so they always agree."
       ]
     },
@@ -154,7 +154,7 @@
     {
       "type": "ul",
       "items": [
-        "**Text-to-SQL**: turning a plain-language question into a database query. Example: “How many girls completed level 2 in Jaipur district this quarter?” becomes a query on approved tables, and the answer shows the query used so it can be checked."
+        "**Text-to-SQL**: [turning a plain-language question into a database query](/company-brain). Example: “How many girls completed level 2 in Jaipur district this quarter?” becomes a query on approved tables, and the answer shows the query used so it can be checked."
       ]
     },
     {
@@ -184,7 +184,7 @@
     },
     {
       "type": "h3",
-      "text": "How the parts connect"
+      "text": "The path of a single record"
     },
     {
       "type": "ol",
@@ -199,7 +199,7 @@
     },
     {
       "type": "h2",
-      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+      "text": "Building it in 8 to 10 weeks"
     },
     {
       "type": "p",
@@ -257,13 +257,13 @@
     },
     {
       "type": "h2",
-      "text": "IP protection and data security"
+      "text": "Keeping families’ records safe"
     },
     {
       "type": "ul",
       "items": [
         "**You own it.** Source code, data models, pipelines, dashboards and any models we train belong to you, with documentation to run them without us.",
-        "**Data stays where it should.** We deploy in your cloud account or a region you choose, so records of children, families and clients stay within the agreed jurisdiction.",
+        "**Data stays where it should.** We deploy in your cloud account or a region you choose, so [records of children, families and clients](/blog/dpdp-readiness-for-indian-ngos) stay within the agreed jurisdiction.",
         "**No training on your data.** Your records are never used to train third-party or Dorefin AI models. AI features use providers under terms that do not retain or train on your data, or models hosted in your environment.",
         "**Access control and audit.** Role-based access, single sign-on where you have it, and logs of who viewed or exported what.",
         "**Encryption.** In transit and at rest, including on the phone for offline records.",
@@ -273,7 +273,7 @@
     },
     {
       "type": "p",
-      "text": "If your team still rebuilds its numbers by hand every month, we would be glad to map a pipeline for your own programmes. Get in touch at dorefinai.com."
+      "text": "Still rebuilding the numbers by hand every month? [Show us one report](/contact) and we will map the pipeline behind it."
     }
   ],
   "image": "/blog/field-forms-to-live-dashboards-ngo-programme-data.png",
@@ -284,5 +284,6 @@
     "line": "From field form to *live dashboard.*",
     "sub": "Programme data without the monthly copy-paste."
   },
-  "motion": true
+  "motion": true,
+  "updatedAt": "2026-12-22T17:30:00+05:30"
 }

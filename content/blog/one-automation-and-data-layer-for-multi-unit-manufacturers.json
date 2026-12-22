@@ -2,7 +2,7 @@
   "slug": "one-automation-and-data-layer-for-multi-unit-manufacturers",
   "title": "One automation and data layer for multi-unit manufacturers: from ERP and spreadsheets to live MIS",
   "metaTitle": "Data Layer for Multi-Unit Manufacturers",
-  "description": "A manufacturing and packaging group with several plants usually runs on one ERP, hundreds of spreadsheets and a lot of retyping.",
+  "description": "How a manufacturing group can connect its ERP, spreadsheets and plants in one data layer, so reports refresh daily and approvals stop waiting on email.",
   "kind": "guide",
   "publishAt": "2026-12-23T09:00:00+05:30",
   "author": "Aditya Rathore",
@@ -32,7 +32,7 @@
     },
     {
       "type": "h2",
-      "text": "The problem"
+      "text": "One group, hundreds of spreadsheets"
     },
     {
       "type": "ul",
@@ -47,7 +47,7 @@
     },
     {
       "type": "h2",
-      "text": "A theoretical approach"
+      "text": "A shared layer under every unit"
     },
     {
       "type": "p",
@@ -113,8 +113,7 @@
       "type": "visual",
       "style": "glossary",
       "caption": "ETL turns two spellings from two plants into one number.",
-      "path": "factory/glossary/etl",
-      "kicker": "Extract · transform · load",
+      "kicker": "Extract, transform, load",
       "term": "ETL",
       "text": "Pull the data out, fix it into one shape, then save it.",
       "cards": [
@@ -145,7 +144,7 @@
     },
     {
       "type": "p",
-      "text": "All units then report into one data warehouse, a database built for reporting rather than daily entry. Example: the finance head can compare packaging material cost per unit across all plants without asking each plant for a file."
+      "text": "All units then report into [one data warehouse](/blog/field-forms-to-live-dashboards-ngo-programme-data), a database built for reporting rather than daily entry. Example: the finance head can compare packaging material cost per unit across all plants without asking each plant for a file."
     },
     {
       "type": "h3",
@@ -153,7 +152,7 @@
     },
     {
       "type": "p",
-      "text": "Workflow automation means software that runs a fixed sequence of steps when something happens. Example: when a new joiner is approved, the system creates their employee record, requests a laptop, schedules induction and tells payroll."
+      "text": "Workflow automation means [software that runs a fixed sequence of steps](/ai-workflow-automation) when something happens. Example: when a new joiner is approved, the system creates their employee record, requests a laptop, schedules induction and tells payroll."
     },
     {
       "type": "p",
@@ -173,7 +172,7 @@
     },
     {
       "type": "p",
-      "text": "Retrieval-augmented generation (RAG) means the model answers only from your own documents and shows where each answer came from. Example: a maintenance engineer asks how a line was reset last time, and the assistant answers from past service reports with links to them."
+      "text": "Retrieval-augmented generation (RAG) means the model [answers only from your own documents](/company-brain) and shows where each answer came from. Example: a maintenance engineer asks how a line was reset last time, and the assistant answers from past service reports with links to them."
     },
     {
       "type": "h3",
@@ -197,7 +196,7 @@
     },
     {
       "type": "h2",
-      "text": "How the parts connect"
+      "text": "How a number travels from plant to report"
     },
     {
       "type": "ol",
@@ -212,7 +211,7 @@
     },
     {
       "type": "h2",
-      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+      "text": "Phase one: one or two plants in 8 to 10 weeks"
     },
     {
       "type": "p",
@@ -274,13 +273,13 @@
     },
     {
       "type": "h2",
-      "text": "IP protection and data security"
+      "text": "Production, cost and payroll data stay yours"
     },
     {
       "type": "ul",
       "items": [
         "**You own it.** All code, pipelines, workflows, dashboards and documentation belong to you, delivered into your own repositories and accounts.",
-        "**Your data stays with you.** Pipelines, the warehouse and AI tools run in your environment or a cloud region you choose. Production, cost and payroll data is not copied to our systems.",
+        "**Your data stays with you.** Pipelines, the warehouse and AI tools [run in your environment or a cloud region you choose](/private-ai). Production, cost and payroll data is not copied to our systems.",
         "**No training on your data.** Nothing we see is used to train third-party or Dorefin AI models. Where an AI model reads documents, it runs on providers under terms that do not retain or train on your data, or inside your own environment.",
         "**Access control and audit.** Role-based access for every user, with a log of who viewed or changed what. Our team gets time-limited access, revoked at handover.",
         "**Encryption.** Data is encrypted in transit and at rest.",
@@ -290,7 +289,7 @@
     },
     {
       "type": "p",
-      "text": "If your group wants to stop moving data by hand and start running every plant from the same numbers, we would be glad to start with a short discovery call. Get in touch at dorefinai.com."
+      "text": "Running several plants on different numbers? [Tell us which report is always late](/contact) and we will start there."
     }
   ],
   "image": "/blog/one-automation-and-data-layer-for-multi-unit-manufacturers.png",

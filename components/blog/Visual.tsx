@@ -53,10 +53,9 @@ function Glossary({ v }: { v: Extract<VisualBlock, { style: "glossary" }> }) {
   return (
     <div className="vz vz-gloss">
       <div className="vz-gloss__card">
-        <p className="vz-gloss__bar"><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" /><span>{v.path}</span></p>
         <div className="vz-gloss__body">
-          <p className="vz-gloss__kick">{v.kicker}</p>
           <p className="vz-gloss__term">{v.term}</p>
+          <p className="vz-gloss__kick">{v.kicker}</p>
           <p className="vz-gloss__def">{v.text}</p>
           <ul className="vz-gloss__cells">
             {v.cards.map((c) => <li key={c.label} className={c.hot ? "is-hot" : undefined}><b>{c.label}</b>{c.text}</li>)}

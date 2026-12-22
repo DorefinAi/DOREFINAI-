@@ -21,7 +21,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   return {
     title: { absolute: "AI Automation Blog | Dorefin AI" },
     description:
-      "Guides and case studies on AI workflow automation, private RAG, business agents and document AI from the Dorefin AI team in Jaipur.",
+      "Practical guides from the Dorefin AI team in Jaipur on grounded AI assistants, data pipelines, DPDP readiness and automation with human approval.",
     alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
     robots: filtered ? { index: false, follow: true } : undefined,
     openGraph: {
@@ -52,6 +52,8 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
   const pages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
   const page = Math.min(pages, Math.max(1, parseInt(one(sp.page), 10) || 1));
   const shown = posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  const lead = page === 1 && !q && !topic && kind === "all"; // the newest post leads the unfiltered list
 
   const href = (over: Record<string, string>) => {
     const u = new URLSearchParams();
@@ -87,7 +89,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
 
         <header className="blog-intro">
           <h1>Blog</h1>
-          <p>Practical guides and case studies on company brains, AI agents, document AI and business automation.</p>
+          <p>How we would build grounded assistants, data pipelines and approval workflows, step by step.</p>
           <form className="blog-search" role="search" action="/blog" method="get">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-3.6-3.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
             <label htmlFor="blog-q" className="blog-sr">Search the blog</label>
@@ -135,9 +137,9 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
         ) : (
           <div className="blog-grid">
             {shown.map((p, i) => (
-              <a key={p.slug} href={`/blog/${p.slug}`} className="blog-card">
+              <a key={p.slug} href={`/blog/${p.slug}`} className={`blog-card${lead && i === 0 ? " blog-card--lead" : ""}`}>
                 {p.image && (
-                  <Cover className="blog-card__img" image={p.image} motion={p.motion} alt={p.imageAlt} sizes="(max-width: 760px) 92vw, 380px" priority={i === 0 && page === 1} />
+                  <Cover className="blog-card__img" image={p.image} motion={p.motion} alt={p.imageAlt} sizes={lead && i === 0 ? "(max-width: 900px) 92vw, 680px" : "(max-width: 760px) 92vw, 380px"} priority={i === 0 && page === 1} />
                 )}
                 <div className="blog-meta">
                   <span className="blog-tag">{KIND_LABEL[p.kind]}</span>

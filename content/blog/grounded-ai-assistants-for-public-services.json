@@ -2,7 +2,7 @@
   "slug": "grounded-ai-assistants-for-public-services",
   "title": "Grounded AI assistants for public services: answer, route and refer without losing the human",
   "metaTitle": "Grounded AI Assistants for Public Services",
-  "description": "Cities, NGOs and development programmes are now asking for the same thing: an AI front door that answers people on the channels they already use, sends them...",
+  "description": "How to design an AI assistant for public services that answers only from reviewed sources, works across channels and hands hard cases to a person.",
   "kind": "guide",
   "publishAt": "2026-12-18T09:00:00+05:30",
   "author": "Aditya Rathore",
@@ -25,7 +25,7 @@
     },
     {
       "type": "h2",
-      "text": "The problem"
+      "text": "The same questions, on every channel"
     },
     {
       "type": "p",
@@ -48,7 +48,7 @@
     },
     {
       "type": "h2",
-      "text": "A theoretical approach"
+      "text": "One rule: no source, no answer"
     },
     {
       "type": "p",
@@ -60,7 +60,7 @@
     },
     {
       "type": "p",
-      "text": "All content the assistant may use (service pages, FAQs, policies, provider directories) goes into one knowledge base with an owner and a review date per item. Structured facts such as provider name, location, hours and services offered sit in a proper database, not in free text."
+      "text": "All content the assistant may use (service pages, FAQs, policies, provider directories) [goes into one knowledge base](/company-brain) with an owner and a review date per item. Structured facts such as provider name, location, hours and services offered sit in a proper database, not in free text."
     },
     {
       "type": "ul",
@@ -129,7 +129,7 @@
     {
       "type": "ul",
       "items": [
-        "**Speech-to-text and text-to-speech**: converting a caller’s voice into text for the AI, and the AI’s reply back into a natural voice. Example: a resident calls about a pothole and the voice agent logs the street name it heard, then reads back the reference number.",
+        "**Speech-to-text and text-to-speech**: converting a caller’s voice into text for the AI, and the AI’s reply back into a natural voice. Example: a resident calls about a pothole and [the voice agent logs the street name](/voice-ai-agents) it heard, then reads back the reference number.",
         "**Intent classification**: tagging each message with what the person wants. Example: “my bin wasn’t collected” is tagged as a missed collection and opens a service request rather than a general answer."
       ]
     },
@@ -170,7 +170,7 @@
     },
     {
       "type": "h3",
-      "text": "How the parts connect"
+      "text": "What happens to one message"
     },
     {
       "type": "ol",
@@ -185,7 +185,23 @@
     },
     {
       "type": "h2",
-      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+      "text": "Residents’ data, and who controls it"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**You own it.** Full source code, prompts, evaluation sets, models we fine-tune and all outputs belong to you, with documentation to run them without us.",
+        "**Your data stays in your environment.** We deploy in your cloud account or a region you choose, so [personal data does not leave the agreed jurisdiction](/blog/dpdp-readiness-for-indian-ngos).",
+        "**No training on your data.** Your conversations and content are never used to train third-party or Dorefin AI models. We use model providers under terms that do not retain or train on your data.",
+        "**Least-privilege access.** Role-based access, single sign-on where you have it, and audit logs of who saw or changed what.",
+        "**Encryption.** Data is encrypted in transit and at rest; secrets are kept in a managed vault, not in code.",
+        "**Privacy by design.** We collect only what a flow needs, mask personal details in logs, and set retention periods with you.",
+        "**Contracts that match.** NDA before discovery, a data processing agreement, and clear ownership terms in the statement of work."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "First channel mid-project, the full service in 8 to 10 weeks"
     },
     {
       "type": "p",
@@ -242,24 +258,8 @@
       ]
     },
     {
-      "type": "h2",
-      "text": "IP protection and data security"
-    },
-    {
-      "type": "ul",
-      "items": [
-        "**You own it.** Full source code, prompts, evaluation sets, models we fine-tune and all outputs belong to you, with documentation to run them without us.",
-        "**Your data stays in your environment.** We deploy in your cloud account or a region you choose, so personal data does not leave the agreed jurisdiction.",
-        "**No training on your data.** Your conversations and content are never used to train third-party or Dorefin AI models. We use model providers under terms that do not retain or train on your data.",
-        "**Least-privilege access.** Role-based access, single sign-on where you have it, and audit logs of who saw or changed what.",
-        "**Encryption.** Data is encrypted in transit and at rest; secrets are kept in a managed vault, not in code.",
-        "**Privacy by design.** We collect only what a flow needs, mask personal details in logs, and set retention periods with you.",
-        "**Contracts that match.** NDA before discovery, a data processing agreement, and clear ownership terms in the statement of work."
-      ]
-    },
-    {
       "type": "p",
-      "text": "If your organisation is planning an AI front door for residents, beneficiaries or members, we would be glad to walk through this design against your own channels and content. Get in touch at dorefinai.com."
+      "text": "Planning an AI front door for residents, beneficiaries or members? [Send us your ten most common questions](/contact) and we will walk through this design with them."
     }
   ],
   "image": "/blog/grounded-ai-assistants-for-public-services.png",
@@ -270,5 +270,6 @@
     "line": "Answers that *cite their source.*",
     "sub": "AI that says “not sure” and hands over to a person."
   },
-  "motion": true
+  "motion": true,
+  "updatedAt": "2026-12-22T17:30:00+05:30"
 }

@@ -2,7 +2,7 @@
   "slug": "ai-ad-creative-and-campaign-automation",
   "title": "AI ad creative and campaign automation, with a person approving every rupee",
   "metaTitle": "AI Ad Creative and Campaign Automation",
-  "description": "Performance teams, agencies and digital media houses spend hours turning one brief into dozens of ad variants and then setting each one up by hand in Meta...",
+  "description": "How AI can draft and launch Meta and TikTok ads at volume, with budget rules, kill rules and a person approving every creative and every rupee.",
   "kind": "guide",
   "publishAt": "2026-12-22T09:00:00+05:30",
   "author": "Aditya Rathore",
@@ -25,7 +25,7 @@
     },
     {
       "type": "h2",
-      "text": "The problem"
+      "text": "Where ad teams lose the hours"
     },
     {
       "type": "p",
@@ -43,11 +43,11 @@
     },
     {
       "type": "h2",
-      "text": "A theoretical approach"
+      "text": "Five stages, with people at the two that matter"
     },
     {
       "type": "p",
-      "text": "The system has five stages: brief, generate, review, launch and learn. AI does the volume work in each stage; people approve the creative and the spend."
+      "text": "The system has five stages: brief, generate, review, launch and learn. AI does the volume work in each stage; [people approve the creative and the spend](/ai-workflow-automation)."
     },
     {
       "type": "visual",
@@ -164,7 +164,7 @@
     },
     {
       "type": "p",
-      "text": "Performance data flows back from both platforms into one dashboard, by creative angle, format and audience."
+      "text": "Performance data flows back from both platforms into [one dashboard, by creative angle](/blog/field-forms-to-live-dashboards-ngo-programme-data), format and audience."
     },
     {
       "type": "ul",
@@ -179,7 +179,7 @@
     },
     {
       "type": "h3",
-      "text": "How the parts connect"
+      "text": "From brief to launch, step by step"
     },
     {
       "type": "ol",
@@ -194,11 +194,27 @@
     },
     {
       "type": "p",
-      "text": "The same design fits digital media houses promoting shows, live events and subscriptions across their own social channels."
+      "text": "The same design fits [digital media houses promoting shows](/social-media-automation), live events and subscriptions across their own social channels."
     },
     {
       "type": "h2",
-      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+      "text": "Your accounts, your creatives, your data"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**You own it.** Source code, prompts, templates, generated creatives and performance data belong to you.",
+        "**Your accounts, your keys.** Platform access uses your own business accounts and tokens, kept in a managed vault, with the narrowest permissions the job needs.",
+        "**No training on your data.** Your briefs, creatives and results are never used to train third-party or Dorefin AI models. AI providers are used under terms that do not retain or train on your content.",
+        "**Spend safety.** Budget caps, two-person approval above set amounts, paused-by-default launches and a full log of who approved what.",
+        "**Encryption and access control.** Data encrypted in transit and at rest; role-based access for strategists, designers and approvers.",
+        "**Rights-safe assets.** Generation uses your licensed assets and approved models, and every creative keeps a record of how it was made.",
+        "**Contracts that match.** NDA before discovery and clear ownership terms in the statement of work."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "The 8 to 10 week build plan"
     },
     {
       "type": "p",
@@ -255,24 +271,8 @@
       ]
     },
     {
-      "type": "h2",
-      "text": "IP protection and data security"
-    },
-    {
-      "type": "ul",
-      "items": [
-        "**You own it.** Source code, prompts, templates, generated creatives and performance data belong to you.",
-        "**Your accounts, your keys.** Platform access uses your own business accounts and tokens, kept in a managed vault, with the narrowest permissions the job needs.",
-        "**No training on your data.** Your briefs, creatives and results are never used to train third-party or Dorefin AI models. AI providers are used under terms that do not retain or train on your content.",
-        "**Spend safety.** Budget caps, two-person approval above set amounts, paused-by-default launches and a full log of who approved what.",
-        "**Encryption and access control.** Data encrypted in transit and at rest; role-based access for strategists, designers and approvers.",
-        "**Rights-safe assets.** Generation uses your licensed assets and approved models, and every creative keeps a record of how it was made.",
-        "**Contracts that match.** NDA before discovery and clear ownership terms in the statement of work."
-      ]
-    },
-    {
       "type": "p",
-      "text": "If your team is spending more time in ads managers than on ideas, we would be glad to map the first workflow to automate. Get in touch at dorefinai.com."
+      "text": "Spending more time in ads managers than on ideas? [Tell us which step eats the most hours](/contact) and we will map that one first."
     }
   ],
   "image": "/blog/ai-ad-creative-and-campaign-automation.png",
@@ -283,5 +283,6 @@
     "line": "AI drafts. *A person approves.*",
     "sub": "Every rupee, signed off."
   },
-  "motion": true
+  "motion": true,
+  "updatedAt": "2026-12-22T17:30:00+05:30"
 }

@@ -92,7 +92,6 @@ export default async function PostPage({ params }: Props) {
           <span aria-current="page">{KIND_LABEL[post.kind]}</span>
         </nav>
         <header className="blog-post-head">
-          <p className="blog-meta"><span className="blog-tag">{KIND_LABEL[post.kind]}</span></p>
           <h1 id="post-h1">{post.title}</h1>
           <p className="blog-lede">{post.description}</p>
           <p className="blog-byline">{post.author} · <time dateTime={post.publishAt}>{formatDate(post.publishAt)}</time> · {readingMinutes(post)} min read</p>
@@ -131,9 +130,9 @@ export default async function PostPage({ params }: Props) {
 
               <aside className="blog-cta">
                 <h2>Want this running in your business?</h2>
-                <p>Dorefin AI builds this kind of workflow on your own tools and data, with a human approving every important step. First workflow live in 2–3 weeks.</p>
+                <p>Dorefin AI builds this kind of workflow on your own tools and data, with a human approving every important step.</p>
                 <a className="blog-btn" href={`/contact?product=${encodeURIComponent(post.service.label)}`}>
-                  Start with us <i className="ph ph-arrow-up-right" aria-hidden="true" />
+                  Tell us your workflow
                 </a>
                 {" "}
                 <a className="blog-btn blog-btn--ghost" href={post.service.href}>{post.service.label}</a>

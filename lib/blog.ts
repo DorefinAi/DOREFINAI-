@@ -10,7 +10,7 @@ export type VisualBlock = { type: "visual"; caption: string } & (
   | { style: "nodes"; center: string; top: string[]; bottom: string[] }
   | { style: "windows"; items: { title: string; text: string; button?: string; dark?: boolean }[] }
   | { style: "chat"; title: string; sub?: string; items: { q: string; a: string }[] }
-  | { style: "glossary"; path: string; kicker: string; term: string; text: string; cards: { label: string; text: string; hot?: boolean }[]; notes: { label: string; text: string }[] }
+  | { style: "glossary"; kicker: string; term: string; text: string; cards: { label: string; text: string; hot?: boolean }[]; notes: { label: string; text: string }[] }
   | { style: "layers"; title: string; items: { label: string; text: string }[] }
 );
 

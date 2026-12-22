@@ -2,7 +2,7 @@
   "slug": "dpdp-readiness-for-indian-ngos",
   "title": "DPDP readiness for Indian NGOs: from data audit to working controls",
   "metaTitle": "DPDP Readiness for Indian NGOs",
-  "description": "India’s Digital Personal Data Protection (DPDP) Act applies to NGOs as much as to companies, and the 18-month phase-in that began when the DPDP Rules were...",
+  "description": "A practical path to DPDP readiness for Indian NGOs: find the personal data, measure the gap, write short policies and build controls into daily tools.",
   "kind": "guide",
   "publishAt": "2026-12-21T09:00:00+05:30",
   "author": "Aditya Rathore",
@@ -25,7 +25,7 @@
     },
     {
       "type": "h2",
-      "text": "The problem"
+      "text": "Why NGO data is harder to protect"
     },
     {
       "type": "p",
@@ -44,7 +44,7 @@
     },
     {
       "type": "h2",
-      "text": "A theoretical approach"
+      "text": "Treat it as an engineering job, not only a policy one"
     },
     {
       "type": "p",
@@ -69,8 +69,7 @@
       "type": "visual",
       "style": "glossary",
       "caption": "A data-flow map, using the enrolment form example above.",
-      "path": "dpdp/glossary/data-flow-map",
-      "kicker": "Noun · a diagram of personal data",
+      "kicker": "A diagram of personal data",
       "term": "Data-flow map",
       "text": "Shows where personal data enters, where it is stored, who touches it and where it goes.",
       "cards": [
@@ -101,7 +100,7 @@
     },
     {
       "type": "p",
-      "text": "AI helps here: a language model can classify spreadsheet columns and documents by the kind of personal data they hold, for a person to confirm."
+      "text": "AI helps here: [a language model can classify spreadsheet columns](/private-ai) and documents by the kind of personal data they hold, for a person to confirm."
     },
     {
       "type": "h3",
@@ -132,7 +131,7 @@
     {
       "type": "ul",
       "items": [
-        "**Consent records**: digital notices and consent capture in field apps and forms, in local languages, with a clear way to withdraw. Example: the survey app plays a short notice in Hindi, records the parent’s consent and stores it with the child’s record.",
+        "**Consent records**: digital notices and consent capture in [field apps and forms](/blog/field-forms-to-live-dashboards-ngo-programme-data), in local languages, with a clear way to withdraw. Example: the survey app plays a short notice in Hindi, records the parent’s consent and stores it with the child’s record.",
         "**Role-based access**: staff see only the records their role needs. Example: a field facilitator sees their own centre’s learners; the donor team sees totals only.",
         "**Retention automation**: scheduled jobs that delete or anonymise records when their purpose ends. Example: survey contact details are removed 12 months after the study closes.",
         "**Pseudonymisation**: replacing names and IDs with codes in analysis and reports. Example: donor dashboards show “Learner 48213” instead of a name.",
@@ -177,7 +176,7 @@
     },
     {
       "type": "h2",
-      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+      "text": "A 10-week path to working controls"
     },
     {
       "type": "p",
@@ -235,13 +234,13 @@
     },
     {
       "type": "h2",
-      "text": "IP protection and data security"
+      "text": "What happens to your data while we work"
     },
     {
       "type": "ul",
       "items": [
         "**You own it.** All reports, policies, SOPs, scripts and configurations belong to you.",
-        "**Your data stays with you.** Discovery and scanning run inside your environment; personal data is not copied to our systems.",
+        "**Your data stays with you.** [Discovery and scanning run inside your environment](/private-ai); personal data is not copied to our systems.",
         "**No training on your data.** Nothing we see is used to train third-party or Dorefin AI models. Where AI classifies data, it runs on providers under terms that do not retain or train on it, or in your own environment, and on samples rather than full records.",
         "**Least-privilege access for us too.** Our team gets time-limited, read-only access where possible, logged and revoked at handover.",
         "**Encryption.** Any working files are encrypted in transit and at rest and deleted at the end of the engagement.",
@@ -250,7 +249,7 @@
     },
     {
       "type": "p",
-      "text": "If your organisation wants to move from a DPDP policy on paper to controls that work in the field, we would be glad to start with a short discovery call. Get in touch at dorefinai.com."
+      "text": "Have a DPDP policy on paper but not in the field? [Book a short discovery call](/contact) and bring one real form your teams use."
     },
     {
       "type": "h2",
@@ -271,5 +270,6 @@
     "line": "Keep what you must. *Delete the rest.*",
     "sub": "From data audit to working controls."
   },
-  "motion": true
+  "motion": true,
+  "updatedAt": "2026-12-22T17:30:00+05:30"
 }

@@ -2,7 +2,7 @@
   "slug": "drones-and-ai-for-locust-early-warning",
   "title": "Drones, field data and AI for locust early warning",
   "metaTitle": "Drones and AI for Locust Early Warning",
-  "description": "Locust control works when outbreaks are found early, while hopper bands are still small and treatable. That depends on survey teams covering huge areas, and...",
+  "description": "How a field app, drone imagery, satellite data and a risk map could help survey teams find locust bands early, with experts checking every AI finding.",
   "kind": "guide",
   "publishAt": "2026-12-20T09:00:00+05:30",
   "author": "Aditya Rathore",
@@ -25,7 +25,7 @@
     },
     {
       "type": "h2",
-      "text": "The problem"
+      "text": "Why outbreaks are found too late"
     },
     {
       "type": "p",
@@ -44,11 +44,11 @@
     },
     {
       "type": "h2",
-      "text": "A theoretical approach"
+      "text": "Four parts, and a specialist checks every finding"
     },
     {
       "type": "p",
-      "text": "The platform has four parts: a field app for survey teams, a drone imagery pipeline with AI detection, a risk and forecast model, and a map-based dashboard. A specialist reviews every AI finding before it drives a control decision."
+      "text": "The platform has four parts: a field app for survey teams, a drone imagery pipeline with AI detection, a risk and forecast model, and a map-based dashboard. [A specialist reviews every AI finding](/ai-workflow-automation) before it drives a control decision."
     },
     {
       "type": "visual",
@@ -72,7 +72,7 @@
     },
     {
       "type": "p",
-      "text": "An offline-first mobile app replaces paper forms with a standard survey record: GPS point, date, species, development stage, density, vegetation state and photos."
+      "text": "An [offline-first mobile app](/blog/field-forms-to-live-dashboards-ngo-programme-data) replaces paper forms with a standard survey record: GPS point, date, species, development stage, density, vegetation state and photos."
     },
     {
       "type": "ul",
@@ -127,8 +127,7 @@
       "type": "visual",
       "style": "glossary",
       "caption": "NDVI is one of several inputs to the risk model.",
-      "path": "locust/glossary/ndvi",
-      "kicker": "Index · measured from satellites",
+      "kicker": "Normalised Difference Vegetation Index",
       "term": "NDVI",
       "text": "A satellite measure of how green and dense vegetation is.",
       "cards": [
@@ -187,7 +186,7 @@
     },
     {
       "type": "h3",
-      "text": "How the parts connect"
+      "text": "From field record to control decision"
     },
     {
       "type": "ol",
@@ -202,7 +201,7 @@
     },
     {
       "type": "h2",
-      "text": "How Dorefin AI delivers this in 8 to 10 weeks"
+      "text": "A first version in the field in 8 to 10 weeks"
     },
     {
       "type": "p",
@@ -260,13 +259,13 @@
     },
     {
       "type": "h2",
-      "text": "IP protection and data security"
+      "text": "Who owns the models and the survey data"
     },
     {
       "type": "ul",
       "items": [
         "**You own it.** Source code, labelled datasets, trained models and all outputs belong to you, with documentation so your team can retrain and run them without us.",
-        "**Data stays in-country.** We deploy in your own servers or a cloud region you choose, so survey and imagery data stay within national jurisdiction.",
+        "**Data stays in-country.** We deploy in [your own servers or a cloud region you choose](/private-ai), so survey and imagery data stay within national jurisdiction.",
         "**No training on your data for anyone else.** Your imagery and survey records are used only to build your models, never to train third-party or Dorefin AI models.",
         "**Access control and audit.** Role-based access for national, district and field users, with logs of who viewed, edited or exported data.",
         "**Encryption.** In transit and at rest, including records stored on field devices.",
@@ -276,7 +275,7 @@
     },
     {
       "type": "p",
-      "text": "If your organisation is planning digital pest monitoring, we would be glad to work through this design with your specialists. Get in touch at dorefinai.com."
+      "text": "Planning digital pest monitoring? [Send us your current survey form](/contact) and we will work through this design with your specialists."
     }
   ],
   "image": "/blog/drones-and-ai-for-locust-early-warning.png",
@@ -287,5 +286,6 @@
     "line": "See the swarm *before it lands.*",
     "sub": "Drones, field data and expert review."
   },
-  "motion": true
+  "motion": true,
+  "updatedAt": "2026-12-22T17:30:00+05:30"
 }
