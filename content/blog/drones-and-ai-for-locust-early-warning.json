@@ -286,5 +286,6 @@
     "bg": "light",
     "line": "See the swarm *before it lands.*",
     "sub": "Drones, field data and expert review."
-  }
+  },
+  "motion": true
 }

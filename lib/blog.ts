@@ -37,6 +37,8 @@ export type Post = {
   /** Cover image path under /public, e.g. /blog/<slug>.png (1200x630). Made by tools/make-blog-covers.py */
   image?: string;
   imageAlt?: string;
+  /** true when /blog/<slug>.webm (a 3-second loop of the cover) exists */
+  motion?: boolean;
   kind: PostKind;
   publishAt: string; // ISO date or date-time; hidden until then
   updatedAt?: string;

@@ -150,5 +150,6 @@
     "bg": "light",
     "line": "Four channels. One *Enter.*",
     "sub": "Reporter intake, with the desk pressing go."
-  }
+  },
+  "motion": true
 }

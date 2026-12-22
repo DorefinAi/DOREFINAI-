@@ -269,5 +269,6 @@
     "bg": "orange",
     "line": "Answers that *cite their source.*",
     "sub": "AI that says “not sure” and hands over to a person."
-  }
+  },
+  "motion": true
 }

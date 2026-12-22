@@ -294,5 +294,6 @@
     }
   ],
   "image": "/blog/one-automation-and-data-layer-for-multi-unit-manufacturers.png",
-  "imageAlt": "Cover: three small factories on one shared orange layer, with the line \"Every plant. One layer.\""
+  "imageAlt": "Cover: three small factories on one shared orange layer, with the line \"Every plant. One layer.\"",
+  "motion": true
 }

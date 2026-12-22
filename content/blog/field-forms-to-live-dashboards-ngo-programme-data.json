@@ -283,5 +283,6 @@
     "bg": "black",
     "line": "From field form to *live dashboard.*",
     "sub": "Programme data without the monthly copy-paste."
-  }
+  },
+  "motion": true
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { formatDate, getPosts, KIND_LABEL, readingMinutes, searchPosts, TOPIC_LABEL, topicOf, type PostKind } from "@/lib/blog";
+import BlogMotion from "@/components/blog/BlogMotion";
 import Cover from "@/components/blog/Cover";
 
 const PAGE_SIZE = 12;
@@ -72,6 +73,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
 
   return (
     <div className="blog-page">
+      <BlogMotion />
       <link rel="stylesheet" href="/site/blog.css" precedence="default" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="blog-top">
@@ -126,7 +128,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
             {shown.map((p, i) => (
               <a key={p.slug} href={`/blog/${p.slug}`} className="blog-card">
                 {p.image && (
-                  <Cover className="blog-card__img" image={p.image} alt={p.imageAlt} sizes="(max-width: 760px) 92vw, 380px" priority={i === 0 && page === 1} />
+                  <Cover className="blog-card__img" image={p.image} motion={p.motion} alt={p.imageAlt} sizes="(max-width: 760px) 92vw, 380px" priority={i === 0 && page === 1} />
                 )}
                 <div className="blog-meta">
                   <span className="blog-tag">{KIND_LABEL[p.kind]}</span>

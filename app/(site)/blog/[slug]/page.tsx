@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import BlogMotion from "@/components/blog/BlogMotion";
 import Cover from "@/components/blog/Cover";
 import PostBody, { headings } from "@/components/blog/PostBody";
 import { formatDate, getPost, getPosts, KIND_LABEL, readingMinutes, related } from "@/lib/blog";
@@ -78,6 +79,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <div className="blog-page">
+      <BlogMotion />
       <link rel="stylesheet" href="/site/blog.css" precedence="default" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />
       <div className="blog-top">
@@ -109,7 +111,7 @@ export default async function PostPage({ params }: Props) {
             )}
             <article>
               {post.image && (
-                <Cover className="blog-cover" image={post.image} alt={post.imageAlt} sizes="(max-width: 800px) 92vw, 740px" priority />
+                <Cover className="blog-cover" image={post.image} motion={post.motion} alt={post.imageAlt} sizes="(max-width: 800px) 92vw, 740px" priority />
               )}
               {post.illustrative && (
                 <p className="blog-note" style={{ marginBottom: 28 }}>
@@ -145,7 +147,7 @@ export default async function PostPage({ params }: Props) {
               <div className="blog-grid">
                 {more.map((p) => (
                   <a key={p.slug} href={`/blog/${p.slug}`} className="blog-card">
-                    {p.image && <Cover className="blog-card__img" image={p.image} alt={p.imageAlt} sizes="(max-width: 760px) 92vw, 380px" />}
+                    {p.image && <Cover className="blog-card__img" image={p.image} motion={p.motion} alt={p.imageAlt} sizes="(max-width: 760px) 92vw, 380px" />}
                     <div className="blog-meta"><span className="blog-tag">{KIND_LABEL[p.kind]}</span><span>{formatDate(p.publishAt)}</span></div>
                     <h3>{p.metaTitle ?? p.title}</h3>
                     <p>{p.description}</p>

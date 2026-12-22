@@ -282,5 +282,6 @@
     "bg": "orange",
     "line": "AI drafts. *A person approves.*",
     "sub": "Every rupee, signed off."
-  }
+  },
+  "motion": true
 }

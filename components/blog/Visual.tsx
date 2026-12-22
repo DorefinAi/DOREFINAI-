@@ -1,5 +1,7 @@
 import type { VisualBlock } from "@/lib/blog";
 
+import type React from "react";
+
 // In-post graphics, drawn with HTML and SVG so the text is readable by search engines and sharp on phones.
 
 /** **text** inside a chat answer becomes a highlighter mark. */
@@ -83,13 +85,13 @@ function Layers({ v }: { v: Extract<VisualBlock, { style: "layers" }> }) {
           {v.items.map((it, n) => ({ it, n })).reverse().map(({ it, n }) => {
             const x = 12, y = 8 + n * STEP, hot = n === v.items.length - 1 || n === 0;
             return (
-              <g key={it.label} transform={`translate(${x} ${y})`}>
+              <g key={it.label} transform={`translate(${x} ${y})`}><g className="slab" data-n={n} style={{ "--n": v.items.length - 1 - n } as React.CSSProperties}>
                 <polygon points={`0,${H} ${W},${H * 2} ${W},${H * 2 + T} 0,${H + T}`} className={hot ? "f-left is-hot" : "f-left"} />
                 <polygon points={`${W},${H * 2} ${W * 2},${H} ${W * 2},${H + T} ${W},${H * 2 + T}`} className={hot ? "f-right is-hot" : "f-right"} />
                 <polygon points={`${W},0 ${W * 2},${H} ${W},${H * 2} 0,${H}`} className={hot ? "f-top is-hot" : "f-top"} />
                 <text transform={`matrix(1 .5 0 1 12 ${H + 34})`} className={hot ? "t-lab is-hot" : "t-lab"}>{it.label}</text>
                 {n === 0 && <text transform={`matrix(1 .5 -1 .5 ${W} ${H - 8})`} textAnchor="middle" className="t-num">01</text>}
-              </g>
+              </g></g>
             );
           })}
         </svg>
