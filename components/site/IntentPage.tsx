@@ -1,3 +1,6 @@
+import Inline from "@/components/blog/Inline";
+import { SERVICE_GUIDES } from "@/lib/service-guides";
+
 export type FlowDiagramKey = "brain" | "agents" | "news" | "digital";
 
 export interface IntentFaqItem {
@@ -64,10 +67,12 @@ export default function IntentPage(props: IntentPageProps) {
     flowOutcome,
     secondaryFlow,
     highlights,
-    faqs,
     serviceType,
     serviceName,
   } = props;
+
+  const guide = SERVICE_GUIDES[slug];
+  const faqs = guide ? [...props.faqs, ...guide.faqs] : props.faqs;
 
   const pageUrl = `https://dorefinai.com${slug}`;
   const siblingLinks = ALL_INTENT_LINKS.filter((item) => item.href !== slug);
@@ -211,8 +216,45 @@ export default function IntentPage(props: IntentPageProps) {
         </div>
       </section>
 
-      {/* 4. FAQ Accordion (Dark subtle separator or matching homepage #faq) */}
-      <section className="ox-section--dark ox-pad" style={{ paddingTop: 0 }} id="faq" aria-labelledby="intent-faq-h">
+      {/* 4. Longer reading text (Light), only on pages that have a guide */}
+      {guide && (
+        <section className="ox-section--light ox-pad" aria-labelledby="guide-h">
+          <div className="wrap">
+            <div className="ox-head">
+              <h2 className="ox-heading" id="guide-h">
+                {guide.heading} <span>{guide.accent}</span>
+              </h2>
+            </div>
+            <div className="ox-guide">
+              {guide.sections.map((section) => (
+                <div className="ox-guide-row" key={section.title}>
+                  <h3>{section.title}</h3>
+                  <div className="ox-guide-body">
+                    {section.body.map((block, i) =>
+                      typeof block === "string" ? (
+                        <p key={i}>
+                          <Inline text={block} />
+                        </p>
+                      ) : (
+                        <ul key={i}>
+                          {block.map((item) => (
+                            <li key={item}>
+                              <Inline text={item} />
+                            </li>
+                          ))}
+                        </ul>
+                      ),
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 5. FAQ Accordion (Dark subtle separator or matching homepage #faq) */}
+      <section className="ox-section--dark ox-pad" style={guide ? undefined : { paddingTop: 0 }} id="faq" aria-labelledby="intent-faq-h">
         <div className="wrap">
           <div className="ox-head">
             <h2 className="ox-heading" id="intent-faq-h">
@@ -233,7 +275,7 @@ export default function IntentPage(props: IntentPageProps) {
         </div>
       </section>
 
-      {/* 5. Cross-Links to Other Services (Light) */}
+      {/* 6. Cross-Links to Other Services (Light) */}
       <section className="ox-section--light ox-pad" aria-labelledby="other-services-h">
         <div className="wrap">
           <div className="ox-head ox-head--split">

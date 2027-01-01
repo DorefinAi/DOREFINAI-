@@ -3460,3 +3460,65 @@ textarea.ox-input {
 .ox-svc:not(.ox-svc--feature) .ox-svc-link {
   color: var(--accent-deep);
 }
+
+/* ---------- Service pages: longer reading text ---------- */
+.ox-guide {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.ox-guide-row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 16px 48px;
+  padding-block: clamp(28px, 3.4vw, 44px);
+  border-top: 1px solid rgba(10, 10, 10, 0.14);
+}
+
+.ox-guide-row h3 {
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.ox-guide-body {
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(10, 10, 10, 0.8);
+}
+
+.ox-guide-body > * + * {
+  margin-top: 16px;
+}
+
+.ox-guide-body ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.ox-guide-body li + li {
+  margin-top: 8px;
+}
+
+.ox-guide-body li::marker {
+  color: var(--accent);
+}
+
+.ox-guide-body strong {
+  font-weight: 600;
+  color: #0a0a0a;
+}
+
+.ox-guide-body a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .ox-guide-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
