@@ -88,7 +88,7 @@
       "items": [
         "**Collect:** WhatsApp, email, FTP and portal submissions land in one structured queue.",
         "**Ingest:** each item is transcribed, tagged and matched with the right footage.",
-        "**Department brain:** a department-specific AI edits for house style, facts and headlines.",
+        "**Department brain:** a [department-specific AI](/company-brain) edits for house style, facts and headlines.",
         "**Desk approves:** an editor signs off before anything goes to TV, OTT or digital."
       ]
     },
@@ -120,7 +120,7 @@
     },
     {
       "type": "p",
-      "text": "Approved stories feed platform-specific drafts for X, Instagram, YouTube and Facebook. Each post is scheduled for its channel's best time, and engagement and audience sentiment flow back to the editors so the next drafts improve."
+      "text": "Approved stories feed [platform-specific drafts](/social-media-automation) for X, Instagram, YouTube and Facebook. Each post is scheduled for its channel's best time, and engagement and audience sentiment flow back to the editors so the next drafts improve."
     },
     {
       "type": "h2",
@@ -128,7 +128,7 @@
     },
     {
       "type": "p",
-      "text": "The same intake, checking and approval pattern applies beyond news. See the [Newsroom Automation service](/newsroom-automation) or the full [newsroom automation case study](/case-studies/regional-news-network)."
+      "text": "The same intake, checking and approval pattern applies beyond news. Look at [our products](/products), or see the [Newsroom Automation service](/newsroom-automation) or the full [newsroom automation case study](/case-studies/regional-news-network)."
     }
   ],
   "faqs": [
