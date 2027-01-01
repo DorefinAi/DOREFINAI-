@@ -277,7 +277,7 @@ export const SERVICE_GUIDES: Partial<Record<string, ServiceGuide>> = {
       {
         question: "Will our accounts be at risk if posting is automated?",
         answer:
-          "We use the official connections that each platform offers, and a person approves the posts. We do not use fake engagement, automatic following or shared passwords.",
+          "A person approves every post before it goes out. We agree with you how posts are published and who has access to your accounts. We do not use fake engagement or automatic following.",
       },
       {
         question: "Can we start with only one platform?",
