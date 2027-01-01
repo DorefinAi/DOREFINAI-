@@ -4,7 +4,7 @@
 export const defaultContent = {
   company: {
     name: "Dorefin AI",
-    legalName: "Dorefin AI Pvt Ltd",
+    legalName: "Dorefin AI Technologies Private Limited",
     tagline: "AI automation systems and focused products for modern businesses.",
     email: "arathore@dorefinai.com",
     careersEmail: "arathore@dorefinai.com",
@@ -329,7 +329,7 @@ export const defaultContent = {
       sections: [
         {
           title: "Using this website",
-          text: "This website is provided by Dorefin AI Pvt Ltd to share information about the company and its products. By using it you agree to these terms.",
+          text: "This website is provided by Dorefin AI Technologies Private Limited to share information about the company and its products. By using it you agree to these terms.",
         },
         {
           title: "Product information",
@@ -337,7 +337,7 @@ export const defaultContent = {
         },
         {
           title: "Content",
-          text: "The text, design, and marks on this website belong to Dorefin AI Pvt Ltd. Please do not reproduce them without our permission.",
+          text: "The text, design, and marks on this website belong to Dorefin AI Technologies Private Limited. Please do not reproduce them without our permission.",
         },
         {
           title: "No warranty",

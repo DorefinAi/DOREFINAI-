@@ -454,6 +454,28 @@ button, input, select, textarea {
   color: #ffffff;
 }
 
+/* company name inside the headline: small, sentence case, above the big lines */
+.ox-hero-brand {
+  display: block;
+  margin-bottom: 14px;
+  font-size: clamp(19px, 1.7vw, 25px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-weight: 500;
+}
+
+.ox-hero-brand b {
+  font-weight: 700;
+}
+
+.ox-hero-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 /* small phones: the longest phrase (COMPLEX OPS) and the star must fit on one line */
 @media (max-width: 400px) {
   .ox-hero-title {

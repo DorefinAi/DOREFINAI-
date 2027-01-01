@@ -94,7 +94,7 @@ export default async function PostPage({ params }: Props) {
         <header className="blog-post-head">
           <h1 id="post-h1">{post.title}</h1>
           <p className="blog-lede">{post.description}</p>
-          <p className="blog-byline">{post.author} · <time dateTime={post.publishAt}>{formatDate(post.publishAt)}</time> · {readingMinutes(post)} min read</p>
+          <p className="blog-byline"><a href="/about">{post.author}</a> · <time dateTime={post.publishAt}>{formatDate(post.publishAt)}</time> · {readingMinutes(post)} min read</p>
         </header>
       </div>
       </div>

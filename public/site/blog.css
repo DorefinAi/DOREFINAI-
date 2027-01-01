@@ -63,7 +63,7 @@
 .blog-post-head { padding: clamp(24px, 5vw, 56px) 0 10px; max-width: 860px; }
 .blog-post-head h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; font-weight: 600; letter-spacing: -.035em; margin-top: 14px; }
 .blog-lede { margin-top: 18px; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.55; color: var(--muted); }
-.blog-byline { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.blog-byline { margin-top: 18px; font-size: 14px; color: var(--muted); } .blog-byline a { text-decoration: underline; text-underline-offset: 3px; }
 .blog-body { padding: 28px 0 80px; }
 .blog-article { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1000px) { .blog-article { grid-template-columns: 230px minmax(0, 740px); justify-content: start; } }

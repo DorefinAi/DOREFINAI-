@@ -20,10 +20,10 @@ const pages: { path: string; priority: number; freq: Freq; modified: string }[] 
   { path: "/blog", priority: 0.8, freq: "daily", modified: "2026-12-22" },
   { path: "/products", priority: 0.8, freq: "monthly", modified: "2026-12-22" },
   { path: "/how-it-works", priority: 0.8, freq: "monthly", modified: "2026-12-17" },
-  { path: "/about", priority: 0.7, freq: "monthly", modified: "2026-12-17" },
+  { path: "/about", priority: 0.7, freq: "monthly", modified: "2027-01-02" },
   { path: "/contact", priority: 0.7, freq: "yearly", modified: "2026-12-17" },
   { path: "/privacy", priority: 0.3, freq: "yearly", modified: "2026-12-17" },
-  { path: "/terms", priority: 0.3, freq: "yearly", modified: "2026-12-17" },
+  { path: "/terms", priority: 0.3, freq: "yearly", modified: "2027-01-02" },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

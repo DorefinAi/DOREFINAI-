@@ -313,7 +313,7 @@
       {
         quote: "\"You work directly with senior systems engineers who have built across supply chain, fintech, and DeFi. Zero fluff, clean IP handoff.\"",
         author: "Founder-Led Problem Solving",
-        role: "Dorefin AI Technologies Pvt Ltd"
+        role: "Dorefin AI Technologies Private Limited"
       }
     ];
 

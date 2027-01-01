@@ -5,7 +5,7 @@ import { SiteFooter, SiteNav } from "@/components/site/Chrome";
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <link rel="stylesheet" href="/site/operator.css" precedence="default" />
+      <link rel="stylesheet" href="/site/operator.css?v=20270102" precedence="default" />
       <link rel="icon" href="/site/favicon.svg" type="image/svg+xml" />
       <a className="skip-link" href="#main">
         Skip to content
