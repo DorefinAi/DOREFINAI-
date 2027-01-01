@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Post not found", robots: { index: false } };
   const url = `https://dorefinai.com/blog/${post.slug}`;
   return {
-    title: post.metaTitle ?? post.title,
-    description: post.description,
+    title: post.searchTitle ?? post.metaTitle ?? post.title,
+    description: post.metaDescription ?? post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     keywords: [post.keyword, ...post.tags],
     authors: [{ name: post.author }],

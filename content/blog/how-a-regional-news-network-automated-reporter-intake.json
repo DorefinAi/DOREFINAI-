@@ -1,6 +1,8 @@
 {
   "slug": "how-a-regional-news-network-automated-reporter-intake",
   "metaTitle": "Newsroom Reporter Intake Case Study",
+  "searchTitle": "First India News Reporter Intake",
+  "metaDescription": "How Dorefin AI merged WhatsApp, email, FTP and portal stories into one queue for First India News, with an editor approving every story.",
   "title": "How a Regional News Network Automated Reporter Intake Across Four Channels",
   "description": "How a regional news network merged WhatsApp, email, FTP and portal submissions into one queue, with a desk editor approving every story.",
   "kind": "case-study",
@@ -27,7 +29,7 @@
       "items": [
         {
           "label": "Client",
-          "value": "Regional news network (name withheld)"
+          "value": "Regional news network"
         },
         {
           "label": "Coverage",
@@ -152,5 +154,5 @@
     "sub": "Reporter intake, with the desk pressing go."
   },
   "motion": true,
-  "updatedAt": "2026-12-22T17:30:00+05:30"
+  "updatedAt": "2027-01-02T00:45:00+05:30"
 }

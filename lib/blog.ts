@@ -34,6 +34,10 @@ export type Post = {
   /** Shorter <title> text (aim for 45 characters or less); falls back to title */
   metaTitle?: string;
   description: string;
+  /** <title> text, when it should differ from metaTitle (which blog cards also show) */
+  searchTitle?: string;
+  /** Search result description, when it should differ from the one shown on the page; falls back to description */
+  metaDescription?: string;
   /** Cover image path under /public, e.g. /blog/<slug>.png (1200x630). Made by tools/make-blog-covers.py */
   image?: string;
   imageAlt?: string;

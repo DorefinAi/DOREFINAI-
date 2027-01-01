@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import IntentPage from "@/components/site/IntentPage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Newsroom Automation Case Study | Dorefin AI" },
+  title: { absolute: "First India News Newsroom Automation | Dorefin AI" },
   description:
-    "How Dorefin AI automated multi-channel newsroom intake and four-platform social publishing for a regional news network while keeping desk editors in control.",
+    "How Dorefin AI built newsroom intake and four-platform social publishing for First India News, with desk editors approving every story.",
   alternates: { canonical: "/case-studies/regional-news-network" },
   openGraph: {
     title: "Newsroom Automation Case Study | Dorefin AI",
@@ -49,7 +49,7 @@ export default function RegionalNewsNetworkCaseStudyPage() {
         outcome: "consistent multi-channel digital publishing without expanding headcount.",
       }}
       highlights={[
-        { label: "Client", value: "Regional news network (name withheld)" },
+        { label: "Client", value: "Regional news network" },
         { label: "Coverage", value: "Broadcast TV, OTT & Digital" },
         { label: "Input consolidation", value: "4 → 1 (WhatsApp, Email, FTP, Portal)" },
         { label: "Digital channels", value: "4 automated (X, IG, YT, FB)" },
