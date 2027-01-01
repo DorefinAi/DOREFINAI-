@@ -9,7 +9,7 @@ type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
 // lastModified is per page: bump a date only when that page's content really changes.
 const pages: { path: string; priority: number; freq: Freq; modified: string }[] = [
-  { path: "/", priority: 1, freq: "weekly", modified: "2026-12-22" },
+  { path: "/", priority: 1, freq: "weekly", modified: "2027-01-02" },
   { path: "/company-brain", priority: 0.9, freq: "monthly", modified: "2026-12-22" },
   { path: "/ai-workflow-automation", priority: 0.9, freq: "monthly", modified: "2026-12-22" },
   { path: "/newsroom-automation", priority: 0.9, freq: "monthly", modified: "2026-12-22" },

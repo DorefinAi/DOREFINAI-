@@ -454,6 +454,13 @@ button, input, select, textarea {
   color: #ffffff;
 }
 
+/* small phones: the longest phrase (COMPLEX OPS) and the star must fit on one line */
+@media (max-width: 400px) {
+  .ox-hero-title {
+    font-size: min(46px, 11.6vw);
+  }
+}
+
 .ox-hero-line {
   display: block;
   overflow: hidden;
@@ -480,7 +487,8 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 0.22em;
-  flex-wrap: wrap;
+  /* one line always: a wrap here moves the whole hero while the word changes */
+  white-space: nowrap;
 }
 
 .ox-hero-word {
